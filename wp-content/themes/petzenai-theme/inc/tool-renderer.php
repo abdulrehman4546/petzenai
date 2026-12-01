@@ -13544,6 +13544,13 @@ function pz_get_checker_questions($tool) {
             ['q' => 'Any physical signs to report?', 'opts' => ['none' => ['No visible signs', 0], 'discharge' => ['Runny nose or wet eyes', 1], 'wet' => ['Wet chin or dewlap', 1], 'tilt' => ['Tilted head or loss of balance', 3]]],
             ['q' => 'Does your rabbit\'s belly feel normal?', 'opts' => ['normal' => ['Feels normal when gently touched', 0], 'gassy' => ['Seems gassy or bloated', 1], 'pain' => ['Tooth grinding or signs of pain', 3], 'unchecked' => ['Haven\'t checked', 0]]],
         ],
+        'small' => [
+            ['q' => 'Is your small pet eating normally?', 'opts' => ['yes' => ['Yes, normal appetite', 0], 'less' => ['Eating less than usual', 1], 'no' => ['Refusing all food', 3], 'unknown' => ['Hard to tell', 0]]],
+            ['q' => 'How is your small pet\'s activity level?', 'opts' => ['normal' => ['Normal and active', 0], 'lower' => ['Slightly less active', 1], 'very_low' => ['Very lethargic or unresponsive', 3], 'unable' => ['Unable to move normally', 3]]],
+            ['q' => 'What do the droppings look like?', 'opts' => ['normal' => ['Normal for this pet', 0], 'changed' => ['Smaller, fewer, or different than usual', 1], 'none' => ['No droppings in a day or more', 3], 'unchecked' => ['Haven\'t checked', 0]]],
+            ['q' => 'Is your small pet breathing normally?', 'opts' => ['yes' => ['Yes, quiet and normal', 0], 'labored' => ['Visible effort, wheezing, or clicking sounds', 3], 'unsure' => ['Not sure', 0]]],
+            ['q' => 'Is your small pet hiding or acting withdrawn?', 'opts' => ['none' => ['No, acting normally', 0], 'some' => ['A bit more withdrawn than usual', 1], 'a_lot' => ['Hiding constantly or avoiding all interaction', 3]]],
+        ],
     ];
 
     // Default (dog, cat, general)
@@ -16179,6 +16186,11 @@ require_once __DIR__ . '/tool-content/chinchilla-care-guide.php';
 require_once __DIR__ . '/tool-content/hedgehog-care-guide.php';
 require_once __DIR__ . '/tool-content/mouse-rat-care-guide.php';
 require_once __DIR__ . '/tool-content/sugar-glider-care-guide.php';
+require_once __DIR__ . '/tool-content/guinea-pig-food-calculator.php';
+require_once __DIR__ . '/tool-content/small-pet-health-checker.php';
+require_once __DIR__ . '/tool-content/guinea-pig-lifespan-guide.php';
+require_once __DIR__ . '/tool-content/small-pet-cage-guide.php';
+require_once __DIR__ . '/tool-content/ferret-diet-guide.php';
 
 /** Static reference widget for the fish tank size guide — no JS/calculator logic, just a quick-reference card, so the page doesn't fall back to the generic mammal pet-profile form. */
 function pz_render_guide_aquarium_size_calculator( $tool ) {
@@ -17214,6 +17226,114 @@ function pz_render_guide_sugar_glider_care_guide( $tool ) {
         <div class="pz-int-field" style="grid-column:1/-1">
           <label class="pz-int-label-txt">Highly social and needs a specialized diet</label>
           <p style="margin:8px 0 0;color:#333">Keeping one alone can cause real stress or depression, and their diet needs are more research-intensive than a typical small pet's.</p>
+        </div>
+      </div>
+    </div>
+    <?php
+}
+
+/** Static reference widget for the guinea pig food portion guide — no JS/calculator logic, since portions
+ * are proportion-based (mostly hay) rather than a precise weight-based formula. */
+function pz_render_guide_guinea_pig_food_calculator( $tool ) {
+    $icon = $tool['icon'] ?? '🥬';
+    ?>
+    <div class="pz-int-header">
+      <div class="pz-int-header-left">
+        <span class="pz-int-big-icon"><?php echo $icon; ?></span>
+        <div><div class="pz-int-label">Guinea Pig Food Proportion Quick Reference</div><div class="pz-int-sublabel">Daily feeding structure · Free</div></div>
+      </div>
+      <div class="pz-int-badges"><span class="pz-int-badge pz-int-badge--green">✅ No Sign-Up</span></div>
+    </div>
+    <div class="pz-int-body">
+      <div class="pz-int-grid">
+        <div class="pz-int-field" style="grid-column:1/-1">
+          <label class="pz-int-label-txt">Hay should be the largest part, by far</label>
+          <p style="margin:8px 0 0;color:#333">Hay stays available all day long, while pellets and vegetables are the measured extras built around it, not the other way around.</p>
+        </div>
+        <div class="pz-int-field" style="grid-column:1/-1">
+          <label class="pz-int-label-txt">Pellets and vegetables are measured daily additions</label>
+          <p style="margin:8px 0 0;color:#333">A smaller, measured daily amount of guinea-pig-specific pellets plus a daily mix of fresh vegetables rounds out the diet and helps supply dietary vitamin C — there's no single fixed portion that fits every guinea pig, since size and activity vary.</p>
+        </div>
+      </div>
+    </div>
+    <?php
+}
+
+/** Static reference widget for the guinea pig lifespan guide — no age-input calculator logic, since
+ * lifespan here is a factors-based discussion, not a personalized calculated output. */
+function pz_render_guide_guinea_pig_lifespan_guide( $tool ) {
+    $icon = $tool['icon'] ?? '📅';
+    ?>
+    <div class="pz-int-header">
+      <div class="pz-int-header-left">
+        <span class="pz-int-big-icon"><?php echo $icon; ?></span>
+        <div><div class="pz-int-label">Guinea Pig Lifespan Quick Reference</div><div class="pz-int-sublabel">Typical range & key factors · Free</div></div>
+      </div>
+      <div class="pz-int-badges"><span class="pz-int-badge pz-int-badge--green">✅ No Sign-Up</span></div>
+    </div>
+    <div class="pz-int-body">
+      <div class="pz-int-grid">
+        <div class="pz-int-field" style="grid-column:1/-1">
+          <label class="pz-int-label-txt">Commonly cited range</label>
+          <p style="margin:8px 0 0;color:#333">Pet guinea pigs commonly live somewhere in the range of 5 to 8 years, noticeably longer than a hamster's typical lifespan.</p>
+        </div>
+        <div class="pz-int-field" style="grid-column:1/-1">
+          <label class="pz-int-label-txt">What shifts the outcome within that range</label>
+          <p style="margin:8px 0 0;color:#333">Diet quality, genetics and breed background, indoor versus outdoor housing, and access to veterinary care experienced with guinea pigs all play into where an individual guinea pig falls.</p>
+        </div>
+      </div>
+    </div>
+    <?php
+}
+
+/** Static reference widget for the general small-pet cage guide — no species-specific size-calculator
+ * logic, since species minimums vary too much for one general number. */
+function pz_render_guide_small_pet_cage_guide( $tool ) {
+    $icon = $tool['icon'] ?? '🏠';
+    ?>
+    <div class="pz-int-header">
+      <div class="pz-int-header-left">
+        <span class="pz-int-big-icon"><?php echo $icon; ?></span>
+        <div><div class="pz-int-label">Small Pet Cage Sizing Framework</div><div class="pz-int-sublabel">How to evaluate any small pet enclosure · Free</div></div>
+      </div>
+      <div class="pz-int-badges"><span class="pz-int-badge pz-int-badge--green">✅ No Sign-Up</span></div>
+    </div>
+    <div class="pz-int-body">
+      <div class="pz-int-grid">
+        <div class="pz-int-field" style="grid-column:1/-1">
+          <label class="pz-int-label-txt">Floor space usually matters more than height</label>
+          <p style="margin:8px 0 0;color:#333">Most small pets spend the majority of their time moving across a floor rather than climbing, so usable floor area is generally a better measure than overall cage height.</p>
+        </div>
+        <div class="pz-int-field" style="grid-column:1/-1">
+          <label class="pz-int-label-txt">Species-specific minimums vary a lot</label>
+          <p style="margin:8px 0 0;color:#333">A cage that's generous for one small pet species can be seriously undersized for another — check a dedicated guide for your specific animal, then go bigger than the minimum where you can.</p>
+        </div>
+      </div>
+    </div>
+    <?php
+}
+
+/** Static reference widget for the ferret diet guide — no JS/calculator logic, since the page covers
+ * ingredient quality criteria, not a weight-based portion formula or dosage amounts. */
+function pz_render_guide_ferret_diet_guide( $tool ) {
+    $icon = $tool['icon'] ?? '🍖';
+    ?>
+    <div class="pz-int-header">
+      <div class="pz-int-header-left">
+        <span class="pz-int-big-icon"><?php echo $icon; ?></span>
+        <div><div class="pz-int-label">Ferret Food Quality Quick Reference</div><div class="pz-int-sublabel">What to check on the label · Free</div></div>
+      </div>
+      <div class="pz-int-badges"><span class="pz-int-badge pz-int-badge--green">✅ No Sign-Up</span></div>
+    </div>
+    <div class="pz-int-body">
+      <div class="pz-int-grid">
+        <div class="pz-int-field" style="grid-column:1/-1">
+          <label class="pz-int-label-txt">Look for high animal-based protein, low carbohydrate</label>
+          <p style="margin:8px 0 0;color:#333">A named animal protein source should lead the ingredient list, with low carbohydrate and grain content, since a ferret's short digestive tract isn't well-suited to processing plant matter.</p>
+        </div>
+        <div class="pz-int-field" style="grid-column:1/-1">
+          <label class="pz-int-label-txt">Check the ingredient list, not the marketing claims</label>
+          <p style="margin:8px 0 0;color:#333">Terms like "natural" or "premium" aren't a substitute for actually reading the ingredient and composition breakdown on the label.</p>
         </div>
       </div>
     </div>
