@@ -5,7 +5,7 @@ return [
     'slug'        => 'cat-reverse-sneezing',
     'title'       => 'Reverse Sneezing in Cats: What It Looks Like and When to Worry',
     'status'      => 'publish',
-    'revision'    => 2,
+    'revision'    => 3,   // bump: added "reverse cough" colloquial-term line
     'featured'    => [ 'file' => 'assets/img/blog/cat-closeup-face-sneeze.jpg', 'alt' => "Close-up of a cat's face mid-sneeze" ],
     'publish_at'  => '2026-11-10 17:00',
     'category'    => 'Pet Health',

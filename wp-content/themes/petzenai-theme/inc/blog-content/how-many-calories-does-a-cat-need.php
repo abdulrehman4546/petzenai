@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 return [
     'slug'        => 'how-many-calories-does-a-cat-need',
     'title'       => "How Many Calories Does a Cat Need? Free Calculator + Chart",
-    'revision'    => 4,   // bump to push edited title/meta to the existing post
+    'revision'    => 5,   // bump: added kcal/weight-loss/daily-range FAQs
     'status'      => 'publish',
     'category'    => 'Cat Care',
     'keyword'     => 'how many calories does a cat need',

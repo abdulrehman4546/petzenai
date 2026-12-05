@@ -5,7 +5,7 @@ return [
     'slug'        => 'cat-vomiting-white-foam',
     'title'       => 'Why Is My Cat Throwing Up White Foam?',
     'status'      => 'publish',
-    'revision'    => 3,
+    'revision'    => 4,   // bump: added "throwing up white foam"/"clear foamy liquid" phrasing + FAQs, fixed vet-visit wording
     'featured'    => [ 'file' => 'assets/img/blog/cat-resting-unwell.jpg', 'alt' => 'Cat lying quietly on a cushion looking slightly unwell' ],
     'publish_at'  => '2026-11-11 08:00',
     'category'    => 'Pet Health',
