@@ -13,7 +13,7 @@ return [
     'description' => 'Cat throwing up white foam with nothing solid in it? That usually means an empty stomach, not food. How it differs from a hairball, and when repeat episodes need a vet.',
     'excerpt'     => 'Pure white foam, with no food and nothing solid, almost always means your cat\'s stomach was empty when she vomited. That\'s a different pattern than a hairball, and in cats it\'s worth knowing the difference, because vets say chronic vomiting gets written off as normal more often than it should.',
     'content'     => <<<'HTML'
-<p>White foam is one of the easier vomit patterns to read, once you know what you're looking at. No food. No hair. Just foam, usually a thin layer of it, sometimes tinged faintly yellow. That almost always means one specific thing: your cat's stomach was empty when she threw up.</p>
+<p>White foam is one of the easier vomit patterns to read, once you know what you're looking at. No food. No hair. Just foam, usually a thin layer of it, sometimes tinged faintly yellow. That almost always means one specific thing: your cat's stomach was empty when she threw up. If your cat is throwing up white foam, or what looks more like a clear foamy liquid, the underlying cause is usually the same empty-stomach pattern described below.</p>
 
 <p>This is a narrower question than "why is my cat vomiting" in general, which our <a href="/tools/cat-vomiting-guide/">full cat vomiting guide</a> covers in more depth. Here, the focus is just on the foam pattern itself: what it means, how it's different from a hairball even when both look foamy at a glance, and when a pattern that looks harmless on any single morning actually isn't.</p>
 
@@ -56,6 +56,14 @@ return [
 <li>Appetite and energy in between episodes &mdash; normal, or has something shifted</li>
 <li>Any weight loss, which can be easy to miss in a cat you see every day</li>
 </ul>
+
+<h2>Frequently Asked Questions</h2>
+
+<h3>Why is my cat throwing up clear foamy liquid?</h3>
+<p>A clear foamy liquid is the same pattern as white foam, just with less of the mucus that gives it an opaque, whiter look. Gastric fluid and bile are naturally clear to pale yellow, so when a cat's stomach is empty and she retches, what comes up can read as clear foamy liquid rather than solid white foam. The cause and the advice are the same either way: it's usually just an empty stomach, and it's worth a vet visit if it happens more than once a week, keeps recurring over weeks or months, or comes with the other warning signs described above.</p>
+
+<h3>What does it mean when a cat throws up white foam?</h3>
+<p>Most of the time it means her stomach was empty when she vomited, often from a longer-than-usual gap between meals. It's a different pattern from a hairball, which comes out as a damp, cylindrical wad rather than plain foam. An occasional episode in a cat who's otherwise eating and acting normal isn't a concern on its own.</p>
 
 <h2>The Short Version</h2>
 

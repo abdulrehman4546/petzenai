@@ -130,6 +130,15 @@ return [
 <h3>How often should I recalculate my cat’s calories?</h3>
 <p>Monthly for kittens, and every few months for adults. Do it again whenever her weight, activity or neuter status changes.</p>
 
+<h3>How many kcal does a cat need?</h3>
+<p>The same number, just a different unit: a “calorie” on a cat food label is actually a kilocalorie (kcal), so the figures above already are kcal. A healthy neutered adult cat generally needs about 20 to 30 kcal per pound of body weight a day, which works out to roughly 215 to 260 kcal for a 10 lb cat, more for kittens and intact cats, and less on a weight-loss plan.</p>
+
+<h3>How many calories should a cat eat to lose weight?</h3>
+<p>For gentle, safe weight loss, vets commonly start at around 80 percent of the cat’s RER calculated from her <em>ideal</em> weight, then adjust based on how she responds. See the “If Your Cat Needs to Lose Weight” section above for the full approach, and never cut her food drastically, since losing weight too fast can lead to a serious liver condition called hepatic lipidosis.</p>
+
+<h3>How many calories are in a cat’s daily diet?</h3>
+<p>It depends on her weight, age and activity, but most healthy adult cats land somewhere between about 150 and 370 kcal a day, with the table near the top of this guide showing the breakdown by weight. The exact number for your cat’s daily diet also depends on the kcal per cup or per can of the specific food you feed.</p>
+
 <h2>Work Out Your Cat’s Number</h2>
 <p>Enter your cat’s weight, age and food into our <a href="/tools/cat-calorie-calculator/">Cat Daily Calorie Calculator</a> to get a daily range and the amount of dry or wet food. For more on feeding, see our <a href="/blog/cat-nutrition-guide/">complete cat nutrition guide</a>, and our <a href="/tools/kitten-feeding-guide/">kitten feeding guide</a> if you have a young cat.</p>
 

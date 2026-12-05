@@ -107,6 +107,9 @@ return [
 <h3>Is it normal if I never find any of my puppy's or kitten's baby teeth?</h3>
 <p>Completely. Both puppies and kittens often swallow baby teeth while eating, and it's generally harmless.</p>
 
+<h3>Do dogs get a second set of teeth?</h3>
+<p>Yes. A puppy's 28 baby (deciduous) teeth are temporary, and starting at around three and a half to five months they're pushed out and replaced by a permanent, second set of 42 adult teeth, usually finishing by about six to eight months. That changeover is exactly what the "Teething Timeline" section above describes.</p>
+
 <p><em>Sources checked in November 2026.</em></p>
 
 <h2>Further Reading</h2>

@@ -15,7 +15,7 @@ return [
     'content'     => <<<'HTML'
 <p>It usually happens out of nowhere. Your cat stops, plants her feet, stretches her neck forward, and starts pulling air in through her nose in quick, loud snorts. It sounds like choking, or like she's about to throw up. A few seconds later it stops, and she walks off as if nothing happened.</p>
 
-<p>That's a reverse sneeze. A normal sneeze pushes air out of the nose to clear an irritant. A reverse sneeze pulls air in, fast and hard, to do the same job. PetMD describes the throat squeezing and the mouth muscles spasming during an episode, which makes a full breath hard to take. So you get a string of short, noisy inhales.</p>
+<p>That's a reverse sneeze. A normal sneeze pushes air out of the nose to clear an irritant. A reverse sneeze pulls air in, fast and hard, to do the same job. PetMD describes the throat squeezing and the mouth muscles spasming during an episode, which makes a full breath hard to take. So you get a string of short, noisy inhales. Some owners call this a "reverse cough," since the snorting, gagging sound can resemble a cough or gag more than a typical sneeze, even though medically it's the sneeze reflex running in reverse, not a cough.</p>
 
 <p>Our broader post on <a href="/blog/dog-cat-coughing-reverse-sneezing/">dog reverse sneezing and coughing</a> covers the dog version, and how a reverse sneeze differs from a true cough. Cats only get a short paragraph there. This is the longer cat version, and cats need one for two reasons. They reverse sneeze less often than dogs (PetMD says so directly), so fewer owners recognize it. And its most important lookalike, an asthma cough, is mostly a cat problem.</p>
 
