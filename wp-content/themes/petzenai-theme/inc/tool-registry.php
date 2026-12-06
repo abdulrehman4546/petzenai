@@ -246,7 +246,7 @@ function pz_get_all_tools() {
         ['slug'=>'aquarium-live-plants-guide','title'=>'Aquarium Live Plants Guide for Beginners','cat'=>'fish-aquarium','animal'=>'fish','type'=>'guide','kw'=>'aquarium live plants guide','icon'=>'🌿','calc'=>'aquarium_live_plants_guide'],
         ['slug'=>'fish-quarantine-guide','title'=>'Fish Quarantine Tank: How & Why Guide','cat'=>'fish-aquarium','animal'=>'fish','type'=>'guide','kw'=>'fish quarantine tank guide','icon'=>'🏥','calc'=>'fish_quarantine_guide'],
         ['slug'=>'aquarium-ammonia-guide','title'=>'Aquarium Ammonia: Causes, Effects & Fix','cat'=>'fish-aquarium','animal'=>'fish','type'=>'guide','kw'=>'aquarium ammonia guide','icon'=>'🧪','calc'=>'aquarium_ammonia_guide'],
-        ['slug'=>'oscar-fish-care-guide','title'=>'Oscar Fish Care Guide: Tank & Feeding','cat'=>'fish-aquarium','animal'=>'fish','type'=>'guide','kw'=>'oscar fish care guide','icon'=>'🐡'],
+        ['slug'=>'oscar-fish-care-guide','title'=>'Oscar Fish Care Guide: Tank & Feeding','cat'=>'fish-aquarium','animal'=>'fish','type'=>'guide','kw'=>'oscar fish care guide','icon'=>'🐡','calc'=>'oscar_fish_care_guide'],
 
         // ═══════════════════════════════════════════
         // REPTILE CARE (15)
@@ -258,7 +258,7 @@ function pz_get_all_tools() {
         ['slug'=>'reptile-temperature-guide','title'=>'Reptile Temperature & Humidity Guide','cat'=>'reptile-care','animal'=>'reptile','type'=>'guide','kw'=>'reptile temperature humidity guide','icon'=>'🌡️','calc'=>'reptile_temperature_guide'],
         ['slug'=>'reptile-uvb-lighting-guide','title'=>'Reptile UVB Lighting Guide: Types & Schedule','cat'=>'reptile-care','animal'=>'reptile','type'=>'guide','kw'=>'reptile uvb lighting guide','icon'=>'💡','calc'=>'reptile_uvb_lighting_guide'],
         ['slug'=>'reptile-feeding-calculator','title'=>'Reptile Feeding Calculator & Schedule','cat'=>'reptile-care','animal'=>'reptile','type'=>'guide','kw'=>'reptile feeding calculator','icon'=>'🦗','calc'=>'reptile_feeding_calculator'],
-        ['slug'=>'reptile-health-checker','title'=>'Reptile Health Symptoms Checker','cat'=>'reptile-care','animal'=>'reptile','type'=>'checker','kw'=>'reptile health symptoms checker','icon'=>'🔬'],
+        ['slug'=>'reptile-health-checker','title'=>'Reptile Health Symptoms Checker','cat'=>'reptile-care','animal'=>'reptile','type'=>'checker','kw'=>'reptile health symptoms checker','icon'=>'🔬','calc'=>'reptile_health_checker'],
         ['slug'=>'iguana-care-guide','title'=>'Green Iguana Care Guide: Housing & Diet','cat'=>'reptile-care','animal'=>'reptile','type'=>'guide','kw'=>'green iguana care guide','icon'=>'🦎','calc'=>'iguana_care_guide'],
         ['slug'=>'chameleon-care-guide','title'=>'Chameleon Care Guide: Humidity & Feeding','cat'=>'reptile-care','animal'=>'reptile','type'=>'guide','kw'=>'chameleon care guide','icon'=>'🦎','calc'=>'chameleon_care_guide'],
         ['slug'=>'tortoise-care-guide','title'=>'Tortoise Care Guide: Diet, Lighting & Habitat','cat'=>'reptile-care','animal'=>'reptile','type'=>'guide','kw'=>'tortoise care guide','icon'=>'🐢','calc'=>'tortoise_care_guide'],
@@ -285,10 +285,10 @@ function pz_get_all_tools() {
         ['slug'=>'guinea-pig-lifespan-guide','title'=>'Guinea Pig Lifespan & Health Guide','cat'=>'small-pets','animal'=>'guinea-pig','type'=>'guide','kw'=>'guinea pig lifespan guide','icon'=>'📅','calc'=>'guinea_pig_lifespan_guide'],
         ['slug'=>'small-pet-cage-guide','title'=>'Small Pet Cage Setup Guide','cat'=>'small-pets','animal'=>'small','type'=>'guide','kw'=>'small pet cage setup guide','icon'=>'🏠','calc'=>'small_pet_cage_guide'],
         ['slug'=>'ferret-diet-guide','title'=>'Ferret Diet Guide: What Can Ferrets Eat?','cat'=>'small-pets','animal'=>'ferret','type'=>'guide','kw'=>'ferret diet guide','icon'=>'🍖','calc'=>'ferret_diet_guide'],
-        ['slug'=>'chinchilla-dust-bath-guide','title'=>'Chinchilla Dust Bath Guide: How Often & Which Dust','cat'=>'small-pets','animal'=>'chinchilla','type'=>'guide','kw'=>'chinchilla dust bath guide','icon'=>'🧹'],
+        ['slug'=>'chinchilla-dust-bath-guide','title'=>'Chinchilla Dust Bath Guide: How Often & Which Dust','cat'=>'small-pets','animal'=>'chinchilla','type'=>'guide','kw'=>'chinchilla dust bath guide','icon'=>'🧹','calc'=>'chinchilla_dust_bath_guide'],
         ['slug'=>'hamster-wheel-size-guide','title'=>'Hamster Wheel Size Guide by Breed','cat'=>'small-pets','animal'=>'hamster','type'=>'guide','kw'=>'hamster wheel size guide','icon'=>'⚙️','calc'=>'hamster_wheel_size_guide'],
-        ['slug'=>'guinea-pig-vitamin-c-guide','title'=>'Guinea Pig Vitamin C: Sources & Requirements','cat'=>'small-pets','animal'=>'guinea-pig','type'=>'guide','kw'=>'guinea pig vitamin c guide','icon'=>'🍊'],
-        ['slug'=>'hedgehog-hibernation-guide','title'=>'Hedgehog Hibernation Dangers & Prevention','cat'=>'small-pets','animal'=>'hedgehog','type'=>'guide','kw'=>'hedgehog hibernation dangers','icon'=>'❄️'],
+        ['slug'=>'guinea-pig-vitamin-c-guide','title'=>'Guinea Pig Vitamin C: Sources & Requirements','cat'=>'small-pets','animal'=>'guinea-pig','type'=>'guide','kw'=>'guinea pig vitamin c guide','icon'=>'🍊','calc'=>'guinea_pig_vitamin_c_guide'],
+        ['slug'=>'hedgehog-hibernation-guide','title'=>'Hedgehog Hibernation Dangers & Prevention','cat'=>'small-pets','animal'=>'hedgehog','type'=>'guide','kw'=>'hedgehog hibernation dangers','icon'=>'❄️','calc'=>'hedgehog_hibernation_guide'],
         ['slug'=>'small-pet-bonding-guide','title'=>'How to Bond with Your Small Pet Guide','cat'=>'small-pets','animal'=>'small','type'=>'guide','kw'=>'how to bond with small pet','icon'=>'❤️'],
 
         // ═══════════════════════════════════════════

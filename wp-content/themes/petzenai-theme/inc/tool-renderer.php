@@ -16191,6 +16191,11 @@ require_once __DIR__ . '/tool-content/small-pet-health-checker.php';
 require_once __DIR__ . '/tool-content/guinea-pig-lifespan-guide.php';
 require_once __DIR__ . '/tool-content/small-pet-cage-guide.php';
 require_once __DIR__ . '/tool-content/ferret-diet-guide.php';
+require_once __DIR__ . '/tool-content/oscar-fish-care-guide.php';
+require_once __DIR__ . '/tool-content/reptile-health-checker.php';
+require_once __DIR__ . '/tool-content/chinchilla-dust-bath-guide.php';
+require_once __DIR__ . '/tool-content/guinea-pig-vitamin-c-guide.php';
+require_once __DIR__ . '/tool-content/hedgehog-hibernation-guide.php';
 
 /** Static reference widget for the fish tank size guide — no JS/calculator logic, just a quick-reference card, so the page doesn't fall back to the generic mammal pet-profile form. */
 function pz_render_guide_aquarium_size_calculator( $tool ) {
@@ -16531,6 +16536,32 @@ function pz_render_guide_fish_compatibility_guide( $tool ) {
 }
 
 /** Static reference widget for guppy care — no JS/calculator logic, just the livebearer/breeding points. */
+/** Static reference widget for Oscar fish care — no JS/calculator logic, just tank-size/temperament points. */
+function pz_render_guide_oscar_fish_care_guide( $tool ) {
+    $icon = $tool['icon'] ?? '🐡';
+    ?>
+    <div class="pz-int-header">
+      <div class="pz-int-header-left">
+        <span class="pz-int-big-icon"><?php echo $icon; ?></span>
+        <div><div class="pz-int-label">Oscar Fish Quick Reference</div><div class="pz-int-sublabel">Tank size & temperament basics · Free</div></div>
+      </div>
+      <div class="pz-int-badges"><span class="pz-int-badge pz-int-badge--green">✅ No Sign-Up</span></div>
+    </div>
+    <div class="pz-int-body">
+      <div class="pz-int-grid">
+        <div class="pz-int-field" style="grid-column:1/-1">
+          <label class="pz-int-label-txt">55-gallon minimum once grown</label>
+          <p style="margin:8px 0 0;color:#333">An adult Oscar can reach 12-16 inches, so a tank that looked fine as a juvenile setup is quickly outgrown — plan for at least 55 gallons.</p>
+        </div>
+        <div class="pz-int-field" style="grid-column:1/-1">
+          <label class="pz-int-label-txt">Territorial, messy, and a digger</label>
+          <p style="margin:8px 0 0;color:#333">Oscars are territorial toward their own species, produce a fair amount of waste needing strong filtration, and are known for rearranging substrate and décor.</p>
+        </div>
+      </div>
+    </div>
+    <?php
+}
+
 function pz_render_guide_guppy_care_guide( $tool ) {
     $icon = $tool['icon'] ?? '🐠';
     ?>
@@ -17334,6 +17365,84 @@ function pz_render_guide_ferret_diet_guide( $tool ) {
         <div class="pz-int-field" style="grid-column:1/-1">
           <label class="pz-int-label-txt">Check the ingredient list, not the marketing claims</label>
           <p style="margin:8px 0 0;color:#333">Terms like "natural" or "premium" aren't a substitute for actually reading the ingredient and composition breakdown on the label.</p>
+        </div>
+      </div>
+    </div>
+    <?php
+}
+
+/** Static reference widget for chinchilla dust baths — no JS/calculator logic, just dust/frequency points. */
+function pz_render_guide_chinchilla_dust_bath_guide( $tool ) {
+    $icon = $tool['icon'] ?? '🧹';
+    ?>
+    <div class="pz-int-header">
+      <div class="pz-int-header-left">
+        <span class="pz-int-big-icon"><?php echo $icon; ?></span>
+        <div><div class="pz-int-label">Dust Bath Quick Reference</div><div class="pz-int-sublabel">Dust type & schedule basics · Free</div></div>
+      </div>
+      <div class="pz-int-badges"><span class="pz-int-badge pz-int-badge--green">✅ No Sign-Up</span></div>
+    </div>
+    <div class="pz-int-body">
+      <div class="pz-int-grid">
+        <div class="pz-int-field" style="grid-column:1/-1">
+          <label class="pz-int-label-txt">Use chinchilla-specific pumice dust, not sand</label>
+          <p style="margin:8px 0 0;color:#333">A labeled chinchilla bath dust works through the dense coat the way plain sand or household dust can't.</p>
+        </div>
+        <div class="pz-int-field" style="grid-column:1/-1">
+          <label class="pz-int-label-txt">A few short sessions a week, not daily</label>
+          <p style="margin:8px 0 0;color:#333">A few minutes, a few times a week, is the usual pattern — daily bathing or long sessions tend to dry out the skin rather than help it.</p>
+        </div>
+      </div>
+    </div>
+    <?php
+}
+
+/** Static reference widget for guinea pig vitamin C — no JS/calculator logic, just source/deficiency points. */
+function pz_render_guide_guinea_pig_vitamin_c_guide( $tool ) {
+    $icon = $tool['icon'] ?? '🍊';
+    ?>
+    <div class="pz-int-header">
+      <div class="pz-int-header-left">
+        <span class="pz-int-big-icon"><?php echo $icon; ?></span>
+        <div><div class="pz-int-label">Vitamin C Quick Reference</div><div class="pz-int-sublabel">Sources & deficiency basics · Free</div></div>
+      </div>
+      <div class="pz-int-badges"><span class="pz-int-badge pz-int-badge--green">✅ No Sign-Up</span></div>
+    </div>
+    <div class="pz-int-body">
+      <div class="pz-int-grid">
+        <div class="pz-int-field" style="grid-column:1/-1">
+          <label class="pz-int-label-txt">Fresh vegetables are the most reliable source</label>
+          <p style="margin:8px 0 0;color:#333">Bell peppers, kale, and parsley deliver vitamin C more reliably than water drops, which degrade fast, or pellets alone, which lose potency in storage. Orange is a fine occasional extra, not a daily staple.</p>
+        </div>
+        <div class="pz-int-field" style="grid-column:1/-1">
+          <label class="pz-int-label-txt">Deficiency looks like a scurvy-like illness</label>
+          <p style="margin:8px 0 0;color:#333">Lethargy, joint pain or swelling, a poor coat, slow wound healing, and reduced appetite are the signs commonly tied to not getting enough.</p>
+        </div>
+      </div>
+    </div>
+    <?php
+}
+
+/** Static reference widget for hedgehog hibernation risk — no JS/calculator logic, just temp/warning-sign points. */
+function pz_render_guide_hedgehog_hibernation_guide( $tool ) {
+    $icon = $tool['icon'] ?? '❄️';
+    ?>
+    <div class="pz-int-header">
+      <div class="pz-int-header-left">
+        <span class="pz-int-big-icon"><?php echo $icon; ?></span>
+        <div><div class="pz-int-label">Hibernation Risk Quick Reference</div><div class="pz-int-sublabel">Temperature & warning-sign basics · Free</div></div>
+      </div>
+      <div class="pz-int-badges"><span class="pz-int-badge pz-int-badge--green">✅ No Sign-Up</span></div>
+    </div>
+    <div class="pz-int-body">
+      <div class="pz-int-grid">
+        <div class="pz-int-field" style="grid-column:1/-1">
+          <label class="pz-int-label-txt">Keep ambient temperature 72-80°F</label>
+          <p style="margin:8px 0 0;color:#333">Pet African pygmy hedgehogs come from a tropical background and shouldn't hibernate — staying in this range is the main way to prevent a dangerous hibernation attempt.</p>
+        </div>
+        <div class="pz-int-field" style="grid-column:1/-1">
+          <label class="pz-int-label-txt">Know the warning signs</label>
+          <p style="margin:8px 0 0;color:#333">Cool to the touch, curled tight, unresponsive, and breathing slowly or shallowly together signal a hibernation attempt needing immediate warming and a vet.</p>
         </div>
       </div>
     </div>
