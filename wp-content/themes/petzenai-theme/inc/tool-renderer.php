@@ -16196,6 +16196,141 @@ require_once __DIR__ . '/tool-content/reptile-health-checker.php';
 require_once __DIR__ . '/tool-content/chinchilla-dust-bath-guide.php';
 require_once __DIR__ . '/tool-content/guinea-pig-vitamin-c-guide.php';
 require_once __DIR__ . '/tool-content/hedgehog-hibernation-guide.php';
+require_once __DIR__ . '/tool-content/small-pet-bonding-guide.php';
+require_once __DIR__ . '/tool-content/pet-adoption-guide.php';
+require_once __DIR__ . '/tool-content/pet-insurance-guide.php';
+require_once __DIR__ . '/tool-content/pet-microchipping-guide.php';
+require_once __DIR__ . '/tool-content/pet-travel-guide.php';
+
+/** Static reference widget for small-pet bonding — no JS/calculator logic, just a quick-reference card. */
+function pz_render_guide_small_pet_bonding_guide( $tool ) {
+    $icon = $tool['icon'] ?? '❤️';
+    ?>
+    <div class="pz-int-header">
+      <div class="pz-int-header-left">
+        <span class="pz-int-big-icon"><?php echo $icon; ?></span>
+        <div><div class="pz-int-label">Small Pet Bonding Quick Reference</div><div class="pz-int-sublabel">Trust-building basics · Free</div></div>
+      </div>
+      <div class="pz-int-badges"><span class="pz-int-badge pz-int-badge--green">✅ No Sign-Up</span></div>
+    </div>
+    <div class="pz-int-body">
+      <div class="pz-int-grid">
+        <div class="pz-int-field" style="grid-column:1/-1">
+          <label class="pz-int-label-txt">Let them approach first</label>
+          <p style="margin:8px 0 0;color:#333">Hand-feeding and quiet floor time let a small pet choose to come to you, which builds trust faster than reaching in to pick it up.</p>
+        </div>
+        <div class="pz-int-field" style="grid-column:1/-1">
+          <label class="pz-int-label-txt">Short, frequent sessions, paced to the species</label>
+          <p style="margin:8px 0 0;color:#333">Rabbits and guinea pigs tend to bond faster than a more solitary, skittish hamster, so match your expectations to the animal in front of you.</p>
+        </div>
+      </div>
+    </div>
+    <?php
+}
+
+/** Static reference widget for pet adoption — no JS/calculator logic, just a quick-reference card. */
+function pz_render_guide_pet_adoption_guide( $tool ) {
+    $icon = $tool['icon'] ?? '🏠';
+    ?>
+    <div class="pz-int-header">
+      <div class="pz-int-header-left">
+        <span class="pz-int-big-icon"><?php echo $icon; ?></span>
+        <div><div class="pz-int-label">Pet Adoption Quick Reference</div><div class="pz-int-sublabel">Pre-adoption & settling-in basics · Free</div></div>
+      </div>
+      <div class="pz-int-badges"><span class="pz-int-badge pz-int-badge--green">✅ No Sign-Up</span></div>
+    </div>
+    <div class="pz-int-body">
+      <div class="pz-int-grid">
+        <div class="pz-int-field" style="grid-column:1/-1">
+          <label class="pz-int-label-txt">Ask before you adopt</label>
+          <p style="margin:8px 0 0;color:#333">Medical history, behavior notes, and the reason for surrender all help set expectations before the pet comes home.</p>
+        </div>
+        <div class="pz-int-field" style="grid-column:1/-1">
+          <label class="pz-int-label-txt">Give the adjustment period time</label>
+          <p style="margin:8px 0 0;color:#333">A newly adopted pet often feels overwhelmed at first, settles in over the following weeks, and is fully comfortable within a few months.</p>
+        </div>
+      </div>
+    </div>
+    <?php
+}
+
+/** Static reference widget for pet insurance — no JS/calculator logic, just a quick-reference card. */
+function pz_render_guide_pet_insurance_guide( $tool ) {
+    $icon = $tool['icon'] ?? '🛡️';
+    ?>
+    <div class="pz-int-header">
+      <div class="pz-int-header-left">
+        <span class="pz-int-big-icon"><?php echo $icon; ?></span>
+        <div><div class="pz-int-label">Pet Insurance Quick Reference</div><div class="pz-int-sublabel">How the model works · Free</div></div>
+      </div>
+      <div class="pz-int-badges"><span class="pz-int-badge pz-int-badge--green">✅ No Sign-Up</span></div>
+    </div>
+    <div class="pz-int-body">
+      <div class="pz-int-grid">
+        <div class="pz-int-field" style="grid-column:1/-1">
+          <label class="pz-int-label-txt">Pay first, get reimbursed later</label>
+          <p style="margin:8px 0 0;color:#333">Most plans require paying the vet upfront, then submitting a claim for a percentage reimbursement, rather than paying the clinic directly.</p>
+        </div>
+        <div class="pz-int-field" style="grid-column:1/-1">
+          <label class="pz-int-label-txt">Compare deductible, reimbursement %, and annual limit</label>
+          <p style="margin:8px 0 0;color:#333">These three numbers together determine what a plan actually pays out, more than the premium alone does.</p>
+        </div>
+      </div>
+    </div>
+    <?php
+}
+
+/** Static reference widget for pet microchipping — no JS/calculator logic, just a quick-reference card. */
+function pz_render_guide_pet_microchipping_guide( $tool ) {
+    $icon = $tool['icon'] ?? '📡';
+    ?>
+    <div class="pz-int-header">
+      <div class="pz-int-header-left">
+        <span class="pz-int-big-icon"><?php echo $icon; ?></span>
+        <div><div class="pz-int-label">Pet Microchipping Quick Reference</div><div class="pz-int-sublabel">How it works · Free</div></div>
+      </div>
+      <div class="pz-int-badges"><span class="pz-int-badge pz-int-badge--green">✅ No Sign-Up</span></div>
+    </div>
+    <div class="pz-int-body">
+      <div class="pz-int-grid">
+        <div class="pz-int-field" style="grid-column:1/-1">
+          <label class="pz-int-label-txt">Passive, not a GPS tracker</label>
+          <p style="margin:8px 0 0;color:#333">A rice-grain-sized chip under the skin only transmits an ID number when a scanner is held close — it cannot show real-time location.</p>
+        </div>
+        <div class="pz-int-field" style="grid-column:1/-1">
+          <label class="pz-int-label-txt">Registration is what makes it useful</label>
+          <p style="margin:8px 0 0;color:#333">Register the chip with current contact details and keep them updated after a move, or it cannot help reunite you with a lost pet.</p>
+        </div>
+      </div>
+    </div>
+    <?php
+}
+
+/** Static reference widget for pet travel — no JS/calculator logic, just a quick-reference card. */
+function pz_render_guide_pet_travel_guide( $tool ) {
+    $icon = $tool['icon'] ?? '✈️';
+    ?>
+    <div class="pz-int-header">
+      <div class="pz-int-header-left">
+        <span class="pz-int-big-icon"><?php echo $icon; ?></span>
+        <div><div class="pz-int-label">Pet Travel Quick Reference</div><div class="pz-int-sublabel">Car & air travel basics · Free</div></div>
+      </div>
+      <div class="pz-int-badges"><span class="pz-int-badge pz-int-badge--green">✅ No Sign-Up</span></div>
+    </div>
+    <div class="pz-int-body">
+      <div class="pz-int-grid">
+        <div class="pz-int-field" style="grid-column:1/-1">
+          <label class="pz-int-label-txt">Acclimate to the carrier before travel day</label>
+          <p style="margin:8px 0 0;color:#333">Weeks of relaxed carrier time at home makes the actual trip far less stressful than a first-time introduction on travel day.</p>
+        </div>
+        <div class="pz-int-field" style="grid-column:1/-1">
+          <label class="pz-int-label-txt">Secure in the car, confirm requirements for the air</label>
+          <p style="margin:8px 0 0;color:#333">Use a crate or pet seatbelt harness for car rides, and check health certificate timing directly with the airline and your vet since policies vary.</p>
+        </div>
+      </div>
+    </div>
+    <?php
+}
 
 /** Static reference widget for the fish tank size guide — no JS/calculator logic, just a quick-reference card, so the page doesn't fall back to the generic mammal pet-profile form. */
 function pz_render_guide_aquarium_size_calculator( $tool ) {

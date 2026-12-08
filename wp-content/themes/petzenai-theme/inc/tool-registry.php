@@ -289,15 +289,15 @@ function pz_get_all_tools() {
         ['slug'=>'hamster-wheel-size-guide','title'=>'Hamster Wheel Size Guide by Breed','cat'=>'small-pets','animal'=>'hamster','type'=>'guide','kw'=>'hamster wheel size guide','icon'=>'⚙️','calc'=>'hamster_wheel_size_guide'],
         ['slug'=>'guinea-pig-vitamin-c-guide','title'=>'Guinea Pig Vitamin C: Sources & Requirements','cat'=>'small-pets','animal'=>'guinea-pig','type'=>'guide','kw'=>'guinea pig vitamin c guide','icon'=>'🍊','calc'=>'guinea_pig_vitamin_c_guide'],
         ['slug'=>'hedgehog-hibernation-guide','title'=>'Hedgehog Hibernation Dangers & Prevention','cat'=>'small-pets','animal'=>'hedgehog','type'=>'guide','kw'=>'hedgehog hibernation dangers','icon'=>'❄️','calc'=>'hedgehog_hibernation_guide'],
-        ['slug'=>'small-pet-bonding-guide','title'=>'How to Bond with Your Small Pet Guide','cat'=>'small-pets','animal'=>'small','type'=>'guide','kw'=>'how to bond with small pet','icon'=>'❤️'],
+        ['slug'=>'small-pet-bonding-guide','title'=>'How to Bond with Your Small Pet Guide','cat'=>'small-pets','animal'=>'small','type'=>'guide','kw'=>'how to bond with small pet','icon'=>'❤️','calc'=>'small_pet_bonding_guide'],
 
         // ═══════════════════════════════════════════
         // GENERAL PET CARE (30)
         // ═══════════════════════════════════════════
-        ['slug'=>'pet-adoption-guide','title'=>'Pet Adoption Guide: First-Time Owner Checklist','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'pet adoption guide checklist','icon'=>'🏠'],
-        ['slug'=>'pet-insurance-guide','title'=>'Pet Insurance Guide: Is It Worth It?','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'pet insurance guide worth it','icon'=>'🛡️'],
-        ['slug'=>'pet-microchipping-guide','title'=>'Pet Microchipping Guide: Cost, Process & Benefits','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'pet microchipping guide','icon'=>'📡'],
-        ['slug'=>'pet-travel-guide','title'=>'Traveling with Pets: Complete Safety Guide','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'traveling with pets guide','icon'=>'✈️'],
+        ['slug'=>'pet-adoption-guide','title'=>'Pet Adoption Guide: First-Time Owner Checklist','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'pet adoption guide checklist','icon'=>'🏠','calc'=>'pet_adoption_guide'],
+        ['slug'=>'pet-insurance-guide','title'=>'Pet Insurance Guide: Is It Worth It?','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'pet insurance guide worth it','icon'=>'🛡️','calc'=>'pet_insurance_guide'],
+        ['slug'=>'pet-microchipping-guide','title'=>'Pet Microchipping Guide: Cost, Process & Benefits','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'pet microchipping guide','icon'=>'📡','calc'=>'pet_microchipping_guide'],
+        ['slug'=>'pet-travel-guide','title'=>'Traveling with Pets: Complete Safety Guide','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'traveling with pets guide','icon'=>'✈️','calc'=>'pet_travel_guide'],
         ['slug'=>'new-pet-checklist','title'=>'New Pet Checklist: Everything You Need','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'new pet checklist','icon'=>'✅','calc'=>'new_pet_checklist'],
         ['slug'=>'pet-cost-calculator','title'=>'Annual Pet Cost Calculator','cat'=>'general-pet','animal'=>'all','type'=>'calculator','kw'=>'annual pet cost calculator','icon'=>'💰'],
         ['slug'=>'pet-proof-home-guide','title'=>'How to Pet-Proof Your Home: Room-by-Room Guide','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'how to pet proof home','icon'=>'🏠'],
