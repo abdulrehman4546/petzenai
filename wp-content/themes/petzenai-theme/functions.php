@@ -443,7 +443,8 @@ function petzenai_seo_meta() {
         ];
         echo '<script type="application/ld+json">' . wp_json_encode($wp_s, JSON_UNESCAPED_SLASHES) . '</script>' . "\n";
 
-        if ( ! pz_get_original_tool_guide( $post->post_name ) ) {
+        $tool_has_own_content = $tool_data && function_exists( 'pz_tool_has_own_content' ) && pz_tool_has_own_content( $tool_data );
+        if ( ! $tool_has_own_content ) {
             // HowTo Schema
             $howto = [
                 '@context'    => 'https://schema.org',
@@ -481,27 +482,27 @@ function petzenai_seo_meta() {
                 ],
             ];
             echo '<script type="application/ld+json">' . wp_json_encode($faq_schema, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
-
-            // SoftwareApplication (for tool pages)
-            $app_schema = [
-                '@context'            => 'https://schema.org',
-                '@type'               => 'SoftwareApplication',
-                'name'                => $tool_title,
-                'url'                 => $tool_url,
-                'description'         => $desc,
-                'applicationCategory' => 'LifestyleApplication',
-                'operatingSystem'     => 'Web Browser',
-                'browserRequirements' => 'Requires JavaScript',
-                'offers'              => [
-                    '@type'        => 'Offer',
-                    'price'        => '0',
-                    'priceCurrency'=> 'USD',
-                    'availability' => 'https://schema.org/InStock',
-                ],
-                'provider'            => ['@type'=>'Organization','name'=>$site_name,'url'=>$site_url],
-            ];
-            echo '<script type="application/ld+json">' . wp_json_encode($app_schema, JSON_UNESCAPED_SLASHES) . '</script>' . "\n";
         }
+
+        // SoftwareApplication (for tool pages) — always safe to emit, no claims/duplication risk.
+        $app_schema = [
+            '@context'            => 'https://schema.org',
+            '@type'               => 'SoftwareApplication',
+            'name'                => $tool_title,
+            'url'                 => $tool_url,
+            'description'         => $desc,
+            'applicationCategory' => 'LifestyleApplication',
+            'operatingSystem'     => 'Web Browser',
+            'browserRequirements' => 'Requires JavaScript',
+            'offers'              => [
+                '@type'        => 'Offer',
+                'price'        => '0',
+                'priceCurrency'=> 'USD',
+                'availability' => 'https://schema.org/InStock',
+            ],
+            'provider'            => ['@type'=>'Organization','name'=>$site_name,'url'=>$site_url],
+        ];
+        echo '<script type="application/ld+json">' . wp_json_encode($app_schema, JSON_UNESCAPED_SLASHES) . '</script>' . "\n";
     }
 
     // ════════════════════════════════════════

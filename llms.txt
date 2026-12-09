@@ -1,11 +1,11 @@
 # PetZenAI
-> Free AI-powered pet care tools and research-based guides for dogs, cats, and other pets, built from sources like ASPCA, Cornell Feline Health Center, AVMA and AAFCO to help pet owners make informed decisions.
+> Free pet care tools and source-cited guides for dogs, cats, and other pets, built from sources like ASPCA, Cornell Feline Health Center, AVMA and AAFCO to help pet owners make informed decisions.
 
 ## Free Pet Care Tools
 - [Pet Food Portion Calculator](https://petzenai.com/tools/pet-food-portion-calculator/): Calculate daily food portions for dogs, cats, rabbits, birds based on weight, age and activity level
-- [Pet Age Calculator](https://petzenai.com/tools/pet-age-calculator/): Convert your pet's age to human years using breed-specific, DNA-based scientific formulas
+- [Pet Age Calculator](https://petzenai.com/tools/pet-age-calculator/): Convert your pet's age to human years using breed- and size-adjusted formulas
 - [Pet Vaccination Schedule](https://petzenai.com/tools/pet-vaccination-schedule/): Get a complete immunization schedule tailored to your pet's age and type, based on AVMA/AAHA guidelines
-- [AI Pet Name Generator](https://petzenai.com/tools/ai-pet-name-generator/): Generate unique pet names filtered by species, gender, personality and meaning
+- [Pet Name Generator](https://petzenai.com/tools/ai-pet-name-generator/): Browse pet name ideas by vibe, gender and starting letter
 - [Pet Exercise Calculator](https://petzenai.com/tools/pet-exercise-calculator/): Calculate daily exercise needs based on breed energy level, age, weight and health
 - [What Pet Should I Get?](https://petzenai.com/tools/what-pet-should-i-get/): 10-question lifestyle quiz to find your perfect pet match
 
