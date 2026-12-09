@@ -384,7 +384,7 @@ function pz_get_all_tools() {
         // ═══════════════════════════════════════════
         // BONUS — GENERAL PET EXTRA (5)
         // ═══════════════════════════════════════════
-        ['slug'=>'pet-grooming-at-home-guide','title'=>'Complete At-Home Pet Grooming Guide','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'at home pet grooming guide','icon'=>'🪮'],
+        ['slug'=>'pet-grooming-at-home-guide','title'=>'Complete At-Home Pet Grooming Guide','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'at home pet grooming guide','icon'=>'🪮','calc'=>'pet_grooming_at_home_guide'],
         ['slug'=>'pet-birthday-ideas-guide','title'=>'Pet Birthday Ideas: Celebrating Your Pet','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'pet birthday ideas guide','icon'=>'🎂'],
         ['slug'=>'pet-boarding-guide','title'=>'Pet Boarding vs Pet Sitter: Which Is Better?','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'pet boarding vs pet sitter','icon'=>'🏨'],
         ['slug'=>'how-to-find-good-vet','title'=>'How to Find a Good Veterinarian: Complete Guide','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'how to find a good veterinarian','icon'=>'🏥'],

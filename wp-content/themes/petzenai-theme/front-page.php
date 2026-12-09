@@ -64,17 +64,17 @@ $why_img  = pz_url( 'petzenai_why_image'  ) ?: 'https://images.unsplash.com/phot
       ?>
       <div class="hero-stats">
         <div class="hero-stat">
-          <span class="hero-stat-num" data-count="<?php echo (int) $pz_stat_tools; ?>">0</span>
+          <span class="hero-stat-num"><?php echo (int) $pz_stat_tools; ?></span>
           <span class="hero-stat-label">Free Tools</span>
         </div>
         <div class="hero-stat-divider" aria-hidden="true"></div>
         <div class="hero-stat">
-          <span class="hero-stat-num" data-count="<?php echo (int) $pz_stat_cats; ?>">0</span>
+          <span class="hero-stat-num"><?php echo (int) $pz_stat_cats; ?></span>
           <span class="hero-stat-label">Categories</span>
         </div>
         <div class="hero-stat-divider" aria-hidden="true"></div>
         <div class="hero-stat">
-          <span class="hero-stat-num" data-count="<?php echo (int) $pz_stat_pets; ?>">0</span>
+          <span class="hero-stat-num"><?php echo (int) $pz_stat_pets; ?></span>
           <span class="hero-stat-label">Pet Types</span>
         </div>
       </div>
@@ -143,7 +143,7 @@ $why_img  = pz_url( 'petzenai_why_image'  ) ?: 'https://images.unsplash.com/phot
     <div class="tools-grid">
       <?php
       $tools = [
-        ['🍽️','Pet Food Portion Calculator','Calculate the perfect daily food portions for dogs, cats, birds, rabbits and more based on weight & activity.','Try Calculator →','/tools/pet-food-portion-calculator/','food'],
+        ['🍽️','Pet Food Portion Calculator','Estimate maintenance calories and food portions for healthy adult dogs and cats.','Try Calculator →','/tools/pet-food-portion-calculator/','food'],
         ['🎂','Pet Age Calculator','Convert your pet\'s age to human years with our breed-specific, science-backed formula.','Check Age →','/tools/pet-age-calculator/','age'],
         ['💉','Vaccination Schedule Tracker','Never miss a vaccine. Get a full immunization schedule tailored to your pet\'s age and type.','Track Vaccines →','/tools/pet-vaccination-schedule/','vaccine'],
         ['✨','Pet Name Generator','Name ideas filtered by gender, breed, and personality traits.','Get Names →','/tools/ai-pet-name-generator/','names'],
@@ -173,7 +173,7 @@ $why_img  = pz_url( 'petzenai_why_image'  ) ?: 'https://images.unsplash.com/phot
   <div class="container">
     <div class="section-header" data-aos>
       <span class="section-tag">Browse by Category</span>
-      <h2 class="section-title">300+ Tools Across <span>15 Categories</span></h2>
+      <h2 class="section-title"><?php echo (int) $pz_stat_tools; ?> Tools Across <span><?php echo (int) $pz_stat_cats; ?> Categories</span></h2>
       <p class="section-desc">Find the perfect care guide for every pet — dogs, cats, birds, fish, reptiles and more.</p>
     </div>
     <?php
@@ -225,7 +225,7 @@ $why_img  = pz_url( 'petzenai_why_image'  ) ?: 'https://images.unsplash.com/phot
       <?php endforeach; ?>
     </div>
     <div class="section-cta-wrap" data-aos style="margin-top:48px">
-      <a href="<?php echo home_url('/tools/'); ?>" class="btn-primary">Browse All 300 Tools →</a>
+      <a href="<?php echo home_url('/tools/'); ?>" class="btn-primary">Browse All Tools →</a>
     </div>
   </div>
 </section>
@@ -350,8 +350,8 @@ $why_img  = pz_url( 'petzenai_why_image'  ) ?: 'https://images.unsplash.com/phot
       <?php
       $trust_stats = [
         ['📚', '30+', 'Blog Articles', 'Pet care guides covering nutrition, health, grooming, and training.'],
-        ['🛠️', '300+',    'Free Tools',         'Calculators, trackers, and guides covering nutrition, health, grooming, training, and more.'],
-        ['🐶', '6',       'Pet Species Covered', 'Dogs, cats, birds, rabbits, fish, and reptiles — care tools for every companion.'],
+        ['🛠️', $pz_stat_tools, 'Free Tools',         'Calculators, trackers, and guides covering nutrition, health, grooming, training, and more.'],
+        ['🐶', $pz_stat_pets, 'Pet Types Covered', 'Including dogs, cats, birds, rabbits, fish, and reptiles.'],
         ['✅', '100%',    'Free, Always',        'No subscriptions, no hidden fees, no sign-up required. Every tool on PetZenAI is completely free.'],
       ];
       foreach($trust_stats as $i => $s): ?>

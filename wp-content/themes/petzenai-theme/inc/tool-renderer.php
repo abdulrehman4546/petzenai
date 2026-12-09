@@ -250,8 +250,8 @@ function pz_render_tool_page( $tool ) {
             <?php endif; ?>
           </div>
           <div class="hero-btns" style="margin-top:24px">
-            <a href="<?php echo home_url('/contact/'); ?>" class="btn-primary">📞 Get a Free Consultation</a>
-            <a href="<?php echo home_url('/#reviews'); ?>" class="btn-secondary">⭐ Check Our Success Stories</a>
+            <a href="<?php echo esc_url( home_url( '/tools/' . $tool['cat'] . '/' ) ); ?>" class="btn-primary">Browse <?php echo esc_html( $cat['label'] ); ?> Tools</a>
+            <a href="<?php echo esc_url( home_url( '/about/' ) ); ?>" class="btn-secondary">How We Create Our Guides</a>
           </div>
         </div>
         <div class="pz-tool-hero-toolcard" id="pz-tool-interactive">
@@ -263,7 +263,7 @@ function pz_render_tool_page( $tool ) {
     <!-- ══ AD SLOT — TOP ══ -->
     <?php petzenai_ad('petzenai_adsense_ad_tools','tool-top'); ?>
 
-    <article class="pz-auto-tool-article">
+    <article class="pz-auto-tool-article" id="pz-tool-guide">
 
       <!-- PRINT-ONLY HEADER — branded PDF banner, hidden on screen -->
       <div class="pz-print-header">
@@ -557,6 +557,9 @@ function pz_tool_intro( $tool ) {
     $type_label = $type_labels[$tool['type']] ?? 'guide';
     $kw = !empty($tool['kw']) ? $tool['kw'] : "{$a} care";
     $suffix = (stripos($kw, $type_label) !== false) ? '' : " {$type_label}";
+    if ( $tool['type'] === 'guide' ) {
+        return "Free {$kw}{$suffix}. Read the steps and see when to get professional help.";
+    }
     return "Free {$kw}{$suffix} — instant results, no sign-up required.";
 }
 
@@ -730,7 +733,17 @@ function pz_render_interactive( $tool ) {
 
     <?php elseif (!empty($tool['calc']) && function_exists('pz_render_guide_' . $tool['calc'])):
         call_user_func('pz_render_guide_' . $tool['calc'], $tool);
-    else: /* guide / tracker */ ?>
+    elseif ( $type === 'guide' ): ?>
+    <div class="pz-int-header">
+      <div class="pz-int-header-left">
+        <span class="pz-int-big-icon" aria-hidden="true"><?php echo esc_html( $icon ); ?></span>
+        <div class="pz-int-label">Read the <?php echo esc_html( $animal ); ?> Guide</div>
+      </div>
+    </div>
+    <div class="pz-int-body">
+      <a class="btn-primary" href="#pz-tool-guide">Jump to the Guide ↓</a>
+    </div>
+    <?php else: /* tracker */ ?>
     <!-- ══ GUIDE / TRACKER ══ -->
     <div class="pz-int-header">
       <div class="pz-int-header-left">
@@ -16201,6 +16214,7 @@ require_once __DIR__ . '/tool-content/pet-adoption-guide.php';
 require_once __DIR__ . '/tool-content/pet-insurance-guide.php';
 require_once __DIR__ . '/tool-content/pet-microchipping-guide.php';
 require_once __DIR__ . '/tool-content/pet-travel-guide.php';
+require_once __DIR__ . '/tool-content/pet-grooming-at-home-guide.php';
 
 /** Static reference widget for small-pet bonding — no JS/calculator logic, just a quick-reference card. */
 function pz_render_guide_small_pet_bonding_guide( $tool ) {

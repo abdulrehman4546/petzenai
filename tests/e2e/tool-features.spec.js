@@ -75,6 +75,6 @@ test('progress bar and back-to-top react to scrolling', async ({ page }) => {
 test('footer links to every category hub and home stats are real', async ({ page }) => {
   await go(page, '');
   expect(await page.locator('.footer-cats a').count()).toBeGreaterThanOrEqual(15);
-  await expect(page.locator('.hero-stat-num').first()).toHaveAttribute('data-count', '300');
+  await expect(page.locator('.hero-stat-num').first()).toHaveText('300');
   await expect(page.locator('body')).not.toContainText('50,000');
 });
