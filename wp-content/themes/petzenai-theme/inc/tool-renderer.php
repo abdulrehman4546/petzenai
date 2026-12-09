@@ -13772,7 +13772,7 @@ function pz_section_steps($tool) {
 
     ob_start();
     ?>
-    <p>Follow these vet-recommended steps for the best results with your <?php echo strtolower($a); ?>:</p>
+    <p>Follow these steps for your <?php echo strtolower($a); ?>:</p>
     <ol class="pz-steps-list">
       <?php foreach($steps as $i=>$step): ?>
       <li>

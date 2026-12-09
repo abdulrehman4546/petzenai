@@ -10,7 +10,8 @@ function pz_what_is_pet_grooming_at_home_guide() {
 }
 
 function pz_why_important_pet_grooming_at_home_guide() {
-    return '<p>Checking the same areas regularly helps you spot changes. Look behind the ears and under the collar or harness, where rubbing can hide tangles. Check each paw for debris and compare the left and right sides. A new sore spot or sudden resistance to a familiar touch can be a reason to stop and look closer.</p>';
+    return '<p>Checking the same areas regularly helps you spot changes. Look behind the ears and under the collar or harness, where rubbing can hide tangles. Check each paw for debris and compare the left and right sides. A new sore spot or sudden resistance to a familiar touch can be a reason to stop and look closer.</p>'
+        . '<p>See the <a href="https://www.aspca.org/pet-care/dog-care/dog-grooming-tips">ASPCA dog grooming guide</a> and <a href="https://www.aspca.org/pet-care/cat-care/cat-grooming-tips">ASPCA cat grooming guide</a> for coat, paw and bathing guidance.</p>';
 }
 
 function pz_steps_pet_grooming_at_home_guide() {
@@ -26,7 +27,6 @@ function pz_tips_pet_grooming_at_home_guide() {
     return [
         ['Split the routine across the week', 'For a pet that dislikes having its paws handled, do a short brushing session today and practice one gentle paw touch on a different day.'],
         ['Pick one area to recheck', 'If tangles keep appearing under a dog’s harness or on a long-haired cat’s chest, check that spot during each brush. Track where the coat is tangling before changing products.'],
-        ['Read the guidance for your species', 'See the <a href="https://www.aspca.org/pet-care/dog-care/dog-grooming-tips">ASPCA dog grooming guide</a> and <a href="https://www.aspca.org/pet-care/cat-care/cat-grooming-tips">ASPCA cat grooming guide</a> for coat, paw and bathing guidance.'],
     ];
 }
 
