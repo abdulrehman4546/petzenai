@@ -187,6 +187,11 @@ add_filter( 'rank_math/frontend/title', function ( $title ) {
         $t = trim( wp_strip_all_tags( html_entity_decode( get_the_title( get_queried_object_id() ), ENT_QUOTES, 'UTF-8' ) ) );
         if ( $t !== '' ) return mb_strlen( $t . ' | PetZenAI' ) <= 60 ? $t . ' | PetZenAI' : $t;
     }
+    if ( is_page() && ( $post = get_queried_object() ) && pz_get_original_tool_guide( $post->post_name ) ) {
+        $tool = pz_seo_tools_by_slug()[ $post->post_name ];
+        $name = $tool['title'];
+        return mb_strlen( $name . ' | PetZenAI' ) <= 60 ? $name . ' | PetZenAI' : $name;
+    }
     // Tool pages: "<Title> | <Category> | PetZenAI" is often > 60 chars; drop the category segment first.
     if ( is_page() && mb_strlen( $title ) > 60 ) {
         $parts = array_map( 'trim', explode( '|', $title ) );
@@ -275,6 +280,8 @@ function pz_is_boilerplate_tool_desc( $desc ) {
 /** Final meta description for a tool page (also reused for the tool's JSON-LD description, inc/schema-graph.php). */
 function pz_tool_meta_description( $tool, $stored ) {
     if ( ( $ov = pz_current_tool_override() ) && $ov['description'] !== '' ) return $ov['description'];
+    $guide = pz_get_original_tool_guide( $tool['slug'] );
+    if ( $guide ) return pz_trim_chars( $guide['intro'], 158 );
     return pz_trim_chars( pz_is_boilerplate_tool_desc( $stored ) ? pz_tool_description( $tool ) : (string) $stored, 158 );
 }
 
@@ -367,9 +374,8 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 /* ============================================================
    Optional: noindex tools that still run on the shared template
    ------------------------------------------------------------
-   About 190 tools have no content of their own (no 'calc' hook in the registry), so most of their text is
-   identical on many pages. While PZ_NOINDEX_GENERIC is true they send "noindex, follow" and are left out of
-   the sitemap. Giving a tool its own content (adding a 'calc' hook) re-indexes it automatically.
+   Tools without dedicated content send "noindex, follow" and are left out of the sitemap.
+   Adding a dedicated guide or calculator makes the tool eligible for indexing.
    Default is ON (owner chose to fix content quality before applying to AdSense). It can now be switched, and each tool
    overridden, from WordPress admin > PetZenAI SEO (inc/seo-panel.php); the constant is only the fallback.
    ============================================================ */

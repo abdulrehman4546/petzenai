@@ -177,6 +177,7 @@ function pz_render_tool_page( $tool ) {
     $type   = $tool['type'];
     $kw     = esc_html( $tool['kw'] );
     $slug   = $tool['slug'];
+    $guide  = pz_get_original_tool_guide( $slug );
 
     // ── Breadcrumb ──
     $bc_schema = [
@@ -232,7 +233,7 @@ function pz_render_tool_page( $tool ) {
             <span><?php echo $cat['icon']; ?></span> <?php echo esc_html($cat['label']); ?>
           </div>
           <h1 class="pz-tool-hero-title"><?php echo $icon; ?> <?php echo $title; ?></h1>
-          <p class="pz-tool-hero-desc"><?php echo esc_html( pz_tool_intro($tool) ); ?></p>
+          <p class="pz-tool-hero-desc"><?php echo esc_html( $guide['intro'] ?? pz_tool_intro($tool) ); ?></p>
           <?php
             $pz_qa_override = pz_get_content_override('pz_ov_quickanswer');
             if ( $pz_qa_override !== '' ): ?>
@@ -283,6 +284,22 @@ function pz_render_tool_page( $tool ) {
             <ul id="pz-auto-toc-list"></ul>
           </details>
 
+          <?php if ( $guide ): ?>
+            <?php foreach ( $guide['sections'] as [ $heading, $paragraph ] ): ?>
+              <section class="pz-tool-section pz-original-guide-section">
+                <h2><?php echo esc_html( $heading ); ?></h2>
+                <p><?php echo esc_html( $paragraph ); ?></p>
+              </section>
+            <?php endforeach; ?>
+            <section class="pz-tool-section">
+              <h2>Sources and further reading</h2>
+              <ul>
+                <?php foreach ( $guide['sources'] as [ $label, $url ] ): ?>
+                  <li><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $label ); ?></a></li>
+                <?php endforeach; ?>
+              </ul>
+            </section>
+          <?php else: ?>
           <!-- LEARN MORE DIVIDER — marks the shift from tool (above, in hero) to article (below) -->
           <div class="pz-learn-more-divider">
             <span>📚 Everything Else You Need to Know</span>
@@ -364,6 +381,8 @@ function pz_render_tool_page( $tool ) {
             <h2>❓ Frequently Asked Questions</h2>
             <?php echo pz_section_faq($tool); ?>
           </section>
+
+          <?php endif; ?>
 
           <!-- PRINT-ONLY FOOTER — branded PDF footer with contact info, hidden on screen -->
           <div class="pz-print-footer">
@@ -587,7 +606,9 @@ function pz_render_interactive( $tool ) {
     ?>
     <div class="pz-int-wrap" id="pz-int-tool">
 
-    <?php if ($type === 'calculator' && !empty($tool['calc']) && function_exists('pz_render_calc_' . $tool['calc'])):
+    <?php if ( $tool['slug'] === 'pet-cost-calculator' && is_readable( __DIR__ . '/tools/pet-cost-calculator.php' ) ):
+        require __DIR__ . '/tools/pet-cost-calculator.php';
+    elseif ($type === 'calculator' && !empty($tool['calc']) && function_exists('pz_render_calc_' . $tool['calc'])):
         call_user_func('pz_render_calc_' . $tool['calc'], $tool);
     elseif ($type === 'calculator'): ?>
     <!-- ══ CALCULATOR (generic food/calorie) ══ -->
@@ -14333,6 +14354,9 @@ function pz_section_faq($tool) {
    Called from functions.php for tool pages
 ───────────────────────────────────────────── */
 function pz_get_meta_description($tool) {
+    $guide = pz_get_original_tool_guide( $tool['slug'] );
+    if ( $guide ) return $guide['intro'];
+
     $t    = $tool['title'];
     $kw   = $tool['kw'] ?? strtolower($t);
     $a    = $tool['animal'] === 'all' ? 'pet' : $tool['animal'];

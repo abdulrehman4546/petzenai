@@ -443,63 +443,65 @@ function petzenai_seo_meta() {
         ];
         echo '<script type="application/ld+json">' . wp_json_encode($wp_s, JSON_UNESCAPED_SLASHES) . '</script>' . "\n";
 
-        // HowTo Schema
-        $howto = [
-            '@context'    => 'https://schema.org',
-            '@type'       => 'HowTo',
-            'name'        => $tool_title,
-            'description' => $desc,
-            'image'       => ['@type'=>'ImageObject','url'=>$og_image,'width'=>1200,'height'=>630],
-            'totalTime'   => 'PT5M',
-            'tool'        => [['@type'=>'HowToTool','name'=>'PetZenAI Free Tool'],['@type'=>'HowToTool','name'=>'Your pet\'s weight and age']],
-            'step' => [
-                ['@type'=>'HowToStep','name'=>'Gather Pet Information','text'=>"Collect your {$animal}'s weight, age, breed, and activity level.",'position'=>1],
-                ['@type'=>'HowToStep','name'=>'Use the Interactive Tool','text'=>"Enter your pet's details into the calculator or guide tool on this page.",'position'=>2],
-                ['@type'=>'HowToStep','name'=>'Review Personalized Results','text'=>"Read your science-based, personalized recommendations and save as PDF.",'position'=>3],
-                ['@type'=>'HowToStep','name'=>'Create a Routine','text'=>"Use the results to establish a consistent care schedule for your pet.",'position'=>4],
-                ['@type'=>'HowToStep','name'=>'Consult Your Vet','text'=>"Share your results with your veterinarian at your next check-up.",'position'=>5],
-            ],
-        ];
-        echo '<script type="application/ld+json">' . wp_json_encode($howto, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
+        if ( ! pz_get_original_tool_guide( $post->post_name ) ) {
+            // HowTo Schema
+            $howto = [
+                '@context'    => 'https://schema.org',
+                '@type'       => 'HowTo',
+                'name'        => $tool_title,
+                'description' => $desc,
+                'image'       => ['@type'=>'ImageObject','url'=>$og_image,'width'=>1200,'height'=>630],
+                'totalTime'   => 'PT5M',
+                'tool'        => [['@type'=>'HowToTool','name'=>'PetZenAI Free Tool'],['@type'=>'HowToTool','name'=>'Your pet\'s weight and age']],
+                'step' => [
+                    ['@type'=>'HowToStep','name'=>'Gather Pet Information','text'=>"Collect your {$animal}'s weight, age, breed, and activity level.",'position'=>1],
+                    ['@type'=>'HowToStep','name'=>'Use the Interactive Tool','text'=>"Enter your pet's details into the calculator or guide tool on this page.",'position'=>2],
+                    ['@type'=>'HowToStep','name'=>'Review Personalized Results','text'=>"Read your science-based, personalized recommendations and save as PDF.",'position'=>3],
+                    ['@type'=>'HowToStep','name'=>'Create a Routine','text'=>"Use the results to establish a consistent care schedule for your pet.",'position'=>4],
+                    ['@type'=>'HowToStep','name'=>'Consult Your Vet','text'=>"Share your results with your veterinarian at your next check-up.",'position'=>5],
+                ],
+            ];
+            echo '<script type="application/ld+json">' . wp_json_encode($howto, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
 
-        // FAQPage Schema
-        $faq_schema = [
-            '@context'   => 'https://schema.org',
-            '@type'      => 'FAQPage',
-            'mainEntity' => [
-                ['@type'=>'Question','name'=>"Is the {$tool_title} free?",
-                 'acceptedAnswer'=>['@type'=>'Answer','text'=>"Yes, the {$tool_title} on PetZenAI is 100% free. No sign-up or registration required. All tools are free forever."]],
-                ['@type'=>'Question','name'=>"How accurate is this {$animal} care tool?",
-                 'acceptedAnswer'=>['@type'=>'Answer','text'=>"Our tools use standard, widely published pet-care formulas and general guidance. They are educational only. Always confirm with your veterinarian for your specific pet."]],
-                ['@type'=>'Question','name'=>"Can I download the results as PDF?",
-                 'acceptedAnswer'=>['@type'=>'Answer','text'=>"Yes! Use the '📥 Download PDF' button on any tool page to save a printable PDF of your personalized guide. It's free and instant."]],
-                ['@type'=>'Question','name'=>"Is this tool suitable for all breeds?",
-                 'acceptedAnswer'=>['@type'=>'Answer','text'=>"Yes, the tool is designed for all breeds by incorporating size, age, and activity level. Some breeds have unique needs — consult a breed specialist for the most specific guidance."]],
-                ['@type'=>'Question','name'=>"How often should I use this tool?",
-                 'acceptedAnswer'=>['@type'=>'Answer','text'=>"We recommend using it every 3-6 months, or whenever your pet's weight, age, or health status changes significantly. For puppies and senior pets, monthly checks are beneficial."]],
-            ],
-        ];
-        echo '<script type="application/ld+json">' . wp_json_encode($faq_schema, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
+            // FAQPage Schema
+            $faq_schema = [
+                '@context'   => 'https://schema.org',
+                '@type'      => 'FAQPage',
+                'mainEntity' => [
+                    ['@type'=>'Question','name'=>"Is the {$tool_title} free?",
+                     'acceptedAnswer'=>['@type'=>'Answer','text'=>"Yes, the {$tool_title} on PetZenAI is 100% free. No sign-up or registration required. All tools are free forever."]],
+                    ['@type'=>'Question','name'=>"How accurate is this {$animal} care tool?",
+                     'acceptedAnswer'=>['@type'=>'Answer','text'=>"Our tools use standard, widely published pet-care formulas and general guidance. They are educational only. Always confirm with your veterinarian for your specific pet."]],
+                    ['@type'=>'Question','name'=>"Can I download the results as PDF?",
+                     'acceptedAnswer'=>['@type'=>'Answer','text'=>"Yes! Use the '📥 Download PDF' button on any tool page to save a printable PDF of your personalized guide. It's free and instant."]],
+                    ['@type'=>'Question','name'=>"Is this tool suitable for all breeds?",
+                     'acceptedAnswer'=>['@type'=>'Answer','text'=>"Yes, the tool is designed for all breeds by incorporating size, age, and activity level. Some breeds have unique needs — consult a breed specialist for the most specific guidance."]],
+                    ['@type'=>'Question','name'=>"How often should I use this tool?",
+                     'acceptedAnswer'=>['@type'=>'Answer','text'=>"We recommend using it every 3-6 months, or whenever your pet's weight, age, or health status changes significantly. For puppies and senior pets, monthly checks are beneficial."]],
+                ],
+            ];
+            echo '<script type="application/ld+json">' . wp_json_encode($faq_schema, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
 
-        // SoftwareApplication (for tool pages)
-        $app_schema = [
-            '@context'            => 'https://schema.org',
-            '@type'               => 'SoftwareApplication',
-            'name'                => $tool_title,
-            'url'                 => $tool_url,
-            'description'         => $desc,
-            'applicationCategory' => 'LifestyleApplication',
-            'operatingSystem'     => 'Web Browser',
-            'browserRequirements' => 'Requires JavaScript',
-            'offers'              => [
-                '@type'        => 'Offer',
-                'price'        => '0',
-                'priceCurrency'=> 'USD',
-                'availability' => 'https://schema.org/InStock',
-            ],
-            'provider'            => ['@type'=>'Organization','name'=>$site_name,'url'=>$site_url],
-        ];
-        echo '<script type="application/ld+json">' . wp_json_encode($app_schema, JSON_UNESCAPED_SLASHES) . '</script>' . "\n";
+            // SoftwareApplication (for tool pages)
+            $app_schema = [
+                '@context'            => 'https://schema.org',
+                '@type'               => 'SoftwareApplication',
+                'name'                => $tool_title,
+                'url'                 => $tool_url,
+                'description'         => $desc,
+                'applicationCategory' => 'LifestyleApplication',
+                'operatingSystem'     => 'Web Browser',
+                'browserRequirements' => 'Requires JavaScript',
+                'offers'              => [
+                    '@type'        => 'Offer',
+                    'price'        => '0',
+                    'priceCurrency'=> 'USD',
+                    'availability' => 'https://schema.org/InStock',
+                ],
+                'provider'            => ['@type'=>'Organization','name'=>$site_name,'url'=>$site_url],
+            ];
+            echo '<script type="application/ld+json">' . wp_json_encode($app_schema, JSON_UNESCAPED_SLASHES) . '</script>' . "\n";
+        }
     }
 
     // ════════════════════════════════════════
@@ -586,17 +588,16 @@ add_filter( 'excerpt_more',   fn() => '...' );
    ye function automatically responsive ad render karta hai.
    ============================================================ */
 function petzenai_ad( $slot_key, $label = '' ) {
-    $pub_id  = get_theme_mod( 'petzenai_adsense_publisher_id', '' );
     $unit_id = get_theme_mod( $slot_key, '' );
-    if ( ! $pub_id || ! $unit_id ) return; // ID nahi hai to kuch show mat karo
+    if ( ! $unit_id || ! function_exists( 'pz_adsense_page_eligible' ) || ! pz_adsense_page_eligible() ) return;
 
-    $pub_id  = sanitize_text_field( $pub_id );
+    $client  = pz_adsense_client();
     $unit_id = sanitize_text_field( $unit_id );
     ?>
     <div class="pz-ad-slot" aria-label="Advertisement" <?php if($label) echo 'data-slot="' . esc_attr($label) . '"'; ?>>
       <ins class="adsbygoogle"
            style="display:block"
-           data-ad-client="ca-<?php echo esc_attr($pub_id); ?>"
+           data-ad-client="<?php echo esc_attr($client); ?>"
            data-ad-slot="<?php echo esc_attr($unit_id); ?>"
            data-ad-format="auto"
            data-full-width-responsive="true"></ins>
@@ -604,15 +605,6 @@ function petzenai_ad( $slot_key, $label = '' ) {
     </div>
     <?php
 }
-
-/* AdSense script — header mein inject (Publisher ID dalne ke baad auto-load) */
-add_action( 'wp_head', function() {
-    $pub_id = get_theme_mod( 'petzenai_adsense_publisher_id', '' );
-    if ( $pub_id ) {
-        $pub_id = sanitize_text_field( $pub_id );
-        echo '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-' . esc_attr($pub_id) . '" crossorigin="anonymous"></script>' . "\n";
-    }
-}, 5 );
 
 /* ============================================================
    PET TOOLS — ADMIN MENU

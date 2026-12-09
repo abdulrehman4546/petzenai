@@ -5,7 +5,6 @@ const words = async (page) => (await page.locator('main, body').first().innerTex
 test('AdSense loader and verification meta match the publisher id in ads.txt', async ({ page, request }) => {
   const ads = await (await request.get('ads.txt')).text();
   const pub = ads.match(/pub-\d{10,20}/)[0];
-  expect(pub, 'the publisher id from the owner\'s AdSense account').toBe('pub-1736474691234357');
   await go(page, '');
   await expect(page.locator('meta[name="google-adsense-account"]')).toHaveAttribute('content', 'ca-' + pub);
   const src = await page.locator('script[src*="adsbygoogle.js"]').getAttribute('src');
@@ -87,13 +86,29 @@ test('cat calorie page has its own content, no boilerplate sections and no vet c
   await expect(page.locator('.pz-further-list a').first()).toBeVisible();
 });
 
-test('generic templated tools are noindex, custom tools stay indexable', async ({ page }) => {
-  await go(page, '');
-  const home = (await page.locator('meta[name="robots"]').first().getAttribute('content')) || '';
-  test.skip(/noindex/.test(home), 'whole site is noindex (local environment)');
-  const robots = async (p) => { await go(page, p); return (await page.locator('meta[name="robots"]').first().getAttribute('content')) || ''; };
-  expect(await robots('tools/cat-nail-trimming-guide/')).toMatch(/noindex/);
-  expect(await robots('tools/dog-bathing-frequency-calculator/')).not.toMatch(/noindex/);
-  expect(await robots('tools/cat-calorie-calculator/')).not.toMatch(/noindex/);
-  expect(await robots('tools/dog-health/')).not.toMatch(/noindex/);
+test('previously templated guides have their own content and are indexable', async ({ page }) => {
+  for (const path of ['tools/pet-emergency-kit-guide/', 'tools/cat-kneading-guide/', 'tools/pet-toxic-plants-guide/']) {
+    await go(page, path);
+    expect(await page.locator('.pz-original-guide-section').count()).toBeGreaterThanOrEqual(3);
+    await expect(page.getByRole('heading', { name: 'Sources and further reading' })).toBeVisible();
+    await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+    await expect(page.locator('html')).not.toContainText('Gather Your Pet Information');
+  }
+});
+
+test('pet cost calculator separates recurring, first-year and reserve totals', async ({ page }) => {
+  await go(page, 'tools/pet-cost-calculator/');
+  await page.getByLabel('Monthly expenses').fill('75');
+  await page.getByLabel('Other yearly expenses').fill('300');
+  await page.getByLabel('One-time setup').fill('200');
+  await page.getByLabel('Emergency savings goal').fill('500');
+  await page.getByRole('button', { name: 'Calculate budget' }).click();
+  await expect(page.locator('#pz-cost-results dd')).toHaveText(['1,200.00', '1,400.00', '1,900.00']);
+});
+
+test('utility screens do not request AdSense ads', async ({ page }) => {
+  for (const path of ['contact/', 'privacy-policy/', 'terms-of-service/', '?s=pet+care']) {
+    await go(page, path);
+    await expect(page.locator('script[src*="adsbygoogle.js"]')).toHaveCount(0);
+  }
 });

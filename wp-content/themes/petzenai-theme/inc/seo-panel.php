@@ -134,7 +134,7 @@ function pz_seo_render_page() {
 
     $n_custom = $n_generic = $n_noindex = 0; $rows = [];
     foreach ( $tools as $slug => $t ) {
-        $custom  = ! empty( $t['calc'] );
+        $custom  = pz_tool_has_own_content( $t );
         $stub    = (object) [ 'post_name' => $slug, 'post_type' => 'page' ];
         $noindex = pz_tool_is_noindexed( $stub );
         $custom ? $n_custom++ : $n_generic++;
