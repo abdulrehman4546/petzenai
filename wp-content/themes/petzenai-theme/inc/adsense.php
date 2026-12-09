@@ -2,7 +2,7 @@
 /**
  * Google AdSense site code.
  *
- * Adds the AdSense loader and the "google-adsense-account" verification meta to every front-end page so
+ * Adds the AdSense loader and verification meta to eligible content pages so
  * Google can verify the site and, once approved, serve Auto ads / the consent message configured in AdSense.
  * No ad is displayed by this file; manual slots still come from petzenai_ad() and need slot ids.
  *
@@ -24,11 +24,22 @@ function pz_adsense_client() {
     return 'ca-' . $id;
 }
 
+/** Keep ad requests off utility pages and tool pages without dedicated content. */
+function pz_adsense_page_eligible() {
+    if ( defined( 'PZ_DISABLE_ADSENSE' ) && PZ_DISABLE_ADSENSE ) return false;
+    if ( is_admin() || is_preview() || is_customize_preview() || is_404() || is_search() ) return false;
+    if ( ! is_page() ) return true;
+    if ( is_page( [ 'contact', 'privacy-policy', 'terms-of-service' ] ) ) return false;
+
+    $post = get_queried_object();
+    if ( ! $post || empty( $post->post_name ) ) return true;
+    $tool = pz_seo_tools_by_slug()[ $post->post_name ] ?? null;
+    return ! $tool || ( pz_tool_has_own_content( $tool ) && ! pz_tool_is_noindexed( $post ) );
+}
+
 add_action( 'wp_head', function () {
-    if ( defined( 'PZ_DISABLE_ADSENSE' ) && PZ_DISABLE_ADSENSE ) return;
-    if ( is_admin() || is_preview() || is_customize_preview() || is_404() ) return;
+    if ( ! pz_adsense_page_eligible() ) return;
     $client = pz_adsense_client();
-    if ( ! $client ) return;
     echo '<meta name="google-adsense-account" content="' . esc_attr( $client ) . '">' . "\n";
     echo '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' . esc_attr( $client ) . '" crossorigin="anonymous"></script>' . "\n";
 }, 2 );

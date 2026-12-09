@@ -177,6 +177,7 @@ function pz_render_tool_page( $tool ) {
     $type   = $tool['type'];
     $kw     = esc_html( $tool['kw'] );
     $slug   = $tool['slug'];
+    $guide  = pz_get_original_tool_guide( $slug );
 
     // ── Breadcrumb ──
     $bc_schema = [
@@ -232,7 +233,7 @@ function pz_render_tool_page( $tool ) {
             <span><?php echo $cat['icon']; ?></span> <?php echo esc_html($cat['label']); ?>
           </div>
           <h1 class="pz-tool-hero-title"><?php echo $icon; ?> <?php echo $title; ?></h1>
-          <p class="pz-tool-hero-desc"><?php echo esc_html( pz_tool_intro($tool) ); ?></p>
+          <p class="pz-tool-hero-desc"><?php echo esc_html( $guide['intro'] ?? pz_tool_intro($tool) ); ?></p>
           <?php
             $pz_qa_override = pz_get_content_override('pz_ov_quickanswer');
             if ( $pz_qa_override !== '' ): ?>
@@ -250,8 +251,8 @@ function pz_render_tool_page( $tool ) {
             <?php endif; ?>
           </div>
           <div class="hero-btns" style="margin-top:24px">
-            <a href="<?php echo home_url('/contact/'); ?>" class="btn-primary">📞 Get a Free Consultation</a>
-            <a href="<?php echo home_url('/#reviews'); ?>" class="btn-secondary">⭐ Check Our Success Stories</a>
+            <a href="<?php echo esc_url( home_url( '/tools/' . $tool['cat'] . '/' ) ); ?>" class="btn-primary">Browse <?php echo esc_html( $cat['label'] ); ?> Tools</a>
+            <a href="<?php echo esc_url( home_url( '/about/' ) ); ?>" class="btn-secondary">How We Create Our Guides</a>
           </div>
         </div>
         <div class="pz-tool-hero-toolcard" id="pz-tool-interactive">
@@ -263,7 +264,7 @@ function pz_render_tool_page( $tool ) {
     <!-- ══ AD SLOT — TOP ══ -->
     <?php petzenai_ad('petzenai_adsense_ad_tools','tool-top'); ?>
 
-    <article class="pz-auto-tool-article">
+    <article class="pz-auto-tool-article" id="pz-tool-guide">
 
       <!-- PRINT-ONLY HEADER — branded PDF banner, hidden on screen -->
       <div class="pz-print-header">
@@ -283,6 +284,22 @@ function pz_render_tool_page( $tool ) {
             <ul id="pz-auto-toc-list"></ul>
           </details>
 
+          <?php if ( $guide ): ?>
+            <?php foreach ( $guide['sections'] as [ $heading, $paragraph ] ): ?>
+              <section class="pz-tool-section pz-original-guide-section">
+                <h2><?php echo esc_html( $heading ); ?></h2>
+                <p><?php echo esc_html( $paragraph ); ?></p>
+              </section>
+            <?php endforeach; ?>
+            <section class="pz-tool-section">
+              <h2>Sources and further reading</h2>
+              <ul>
+                <?php foreach ( $guide['sources'] as [ $label, $url ] ): ?>
+                  <li><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $label ); ?></a></li>
+                <?php endforeach; ?>
+              </ul>
+            </section>
+          <?php else: ?>
           <!-- LEARN MORE DIVIDER — marks the shift from tool (above, in hero) to article (below) -->
           <div class="pz-learn-more-divider">
             <span>📚 Everything Else You Need to Know</span>
@@ -364,6 +381,8 @@ function pz_render_tool_page( $tool ) {
             <h2>❓ Frequently Asked Questions</h2>
             <?php echo pz_section_faq($tool); ?>
           </section>
+
+          <?php endif; ?>
 
           <!-- PRINT-ONLY FOOTER — branded PDF footer with contact info, hidden on screen -->
           <div class="pz-print-footer">
@@ -557,6 +576,9 @@ function pz_tool_intro( $tool ) {
     $type_label = $type_labels[$tool['type']] ?? 'guide';
     $kw = !empty($tool['kw']) ? $tool['kw'] : "{$a} care";
     $suffix = (stripos($kw, $type_label) !== false) ? '' : " {$type_label}";
+    if ( $tool['type'] === 'guide' ) {
+        return "Free {$kw}{$suffix}. Read the steps and see when to get professional help.";
+    }
     return "Free {$kw}{$suffix} — instant results, no sign-up required.";
 }
 
@@ -584,7 +606,9 @@ function pz_render_interactive( $tool ) {
     ?>
     <div class="pz-int-wrap" id="pz-int-tool">
 
-    <?php if ($type === 'calculator' && !empty($tool['calc']) && function_exists('pz_render_calc_' . $tool['calc'])):
+    <?php if ( $tool['slug'] === 'pet-cost-calculator' && is_readable( __DIR__ . '/tools/pet-cost-calculator.php' ) ):
+        require __DIR__ . '/tools/pet-cost-calculator.php';
+    elseif ($type === 'calculator' && !empty($tool['calc']) && function_exists('pz_render_calc_' . $tool['calc'])):
         call_user_func('pz_render_calc_' . $tool['calc'], $tool);
     elseif ($type === 'calculator'): ?>
     <!-- ══ CALCULATOR (generic food/calorie) ══ -->
@@ -730,7 +754,17 @@ function pz_render_interactive( $tool ) {
 
     <?php elseif (!empty($tool['calc']) && function_exists('pz_render_guide_' . $tool['calc'])):
         call_user_func('pz_render_guide_' . $tool['calc'], $tool);
-    else: /* guide / tracker */ ?>
+    elseif ( $type === 'guide' ): ?>
+    <div class="pz-int-header">
+      <div class="pz-int-header-left">
+        <span class="pz-int-big-icon" aria-hidden="true"><?php echo esc_html( $icon ); ?></span>
+        <div class="pz-int-label">Read the <?php echo esc_html( $animal ); ?> Guide</div>
+      </div>
+    </div>
+    <div class="pz-int-body">
+      <a class="btn-primary" href="#pz-tool-guide">Jump to the Guide ↓</a>
+    </div>
+    <?php else: /* tracker */ ?>
     <!-- ══ GUIDE / TRACKER ══ -->
     <div class="pz-int-header">
       <div class="pz-int-header-left">
@@ -13759,7 +13793,7 @@ function pz_section_steps($tool) {
 
     ob_start();
     ?>
-    <p>Follow these vet-recommended steps for the best results with your <?php echo strtolower($a); ?>:</p>
+    <p>Follow these steps for your <?php echo strtolower($a); ?>:</p>
     <ol class="pz-steps-list">
       <?php foreach($steps as $i=>$step): ?>
       <li>
@@ -14320,6 +14354,9 @@ function pz_section_faq($tool) {
    Called from functions.php for tool pages
 ───────────────────────────────────────────── */
 function pz_get_meta_description($tool) {
+    $guide = pz_get_original_tool_guide( $tool['slug'] );
+    if ( $guide ) return $guide['intro'];
+
     $t    = $tool['title'];
     $kw   = $tool['kw'] ?? strtolower($t);
     $a    = $tool['animal'] === 'all' ? 'pet' : $tool['animal'];
@@ -16201,6 +16238,7 @@ require_once __DIR__ . '/tool-content/pet-adoption-guide.php';
 require_once __DIR__ . '/tool-content/pet-insurance-guide.php';
 require_once __DIR__ . '/tool-content/pet-microchipping-guide.php';
 require_once __DIR__ . '/tool-content/pet-travel-guide.php';
+require_once __DIR__ . '/tool-content/pet-grooming-at-home-guide.php';
 
 /** Static reference widget for small-pet bonding — no JS/calculator logic, just a quick-reference card. */
 function pz_render_guide_small_pet_bonding_guide( $tool ) {

@@ -305,7 +305,7 @@ function pz_get_all_tools() {
         ['slug'=>'pet-loss-grief-guide','title'=>'Coping with Pet Loss: Grief Support Guide','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'coping with pet loss guide','icon'=>'💔','calc'=>'pet_loss_grief_guide'],
         ['slug'=>'pet-emergency-kit-guide','title'=>'Pet Emergency Kit: Complete Checklist','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'pet emergency kit checklist','icon'=>'🚑'],
         ['slug'=>'multiple-pet-household-guide','title'=>'Multiple Pet Household: Introduction & Harmony Guide','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'multiple pet household guide','icon'=>'🐾','calc'=>'multiple_pet_household_guide'],
-        ['slug'=>'pet-vaccination-guide','title'=>'Core Vaccines for Pets: Complete Schedule Guide','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'core vaccines for pets guide','icon'=>'💉'],
+        ['slug'=>'pet-vaccination-guide','title'=>'Core Vaccines for Dogs and Cats: Planning Vet Visits','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'core vaccines for pets guide','icon'=>'💉'],
         ['slug'=>'pet-weight-management-guide','title'=>'Pet Obesity: Weight Management & Diet Guide','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'pet obesity weight management','icon'=>'⚖️'],
         ['slug'=>'zoonotic-diseases-guide','title'=>'Zoonotic Diseases: Diseases Pets Can Give Humans','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'zoonotic diseases pets guide','icon'=>'🔬'],
         ['slug'=>'pet-sleep-guide','title'=>'How Much Should Pets Sleep? Guide by Animal','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'how much should pets sleep','icon'=>'😴'],
@@ -313,12 +313,12 @@ function pz_get_all_tools() {
         ['slug'=>'pet-water-safety-guide','title'=>'Pet Water Safety: Lakes, Pools & Beaches','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'pet water safety guide','icon'=>'🏊'],
         ['slug'=>'apartment-pets-guide','title'=>'Best Pets for Apartment Living Guide','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'best pets for apartments guide','icon'=>'🏢'],
         ['slug'=>'pet-noise-phobia-guide','title'=>'Pet Noise Phobia: Fireworks & Thunderstorm Guide','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'pet noise phobia guide','icon'=>'💥'],
-        ['slug'=>'senior-pet-care-guide','title'=>'Senior Pet Care Guide: All Animals 8+ Years','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'senior pet care guide','icon'=>'🐾'],
+        ['slug'=>'senior-pet-care-guide','title'=>'Senior Pet Care Guide for Dogs and Cats','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'senior pet care guide','icon'=>'🐾'],
         ['slug'=>'exotic-pet-guide','title'=>'Exotic Pets Guide: Legal, Care & Considerations','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'exotic pets guide','icon'=>'🦁'],
-        ['slug'=>'pet-dental-care-guide','title'=>'Pet Dental Care Guide: All Animals','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'pet dental care guide','icon'=>'🦷'],
+        ['slug'=>'pet-dental-care-guide','title'=>'Dental Care Guide for Dogs and Cats','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'pet dental care guide','icon'=>'🦷'],
         ['slug'=>'raw-vs-commercial-pet-food','title'=>'Raw vs Commercial Pet Food: Complete Comparison','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'raw vs commercial pet food guide','icon'=>'⚖️'],
-        ['slug'=>'pet-stomach-upset-guide','title'=>'Pet Stomach Upset: Causes & Home Remedies','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'pet stomach upset guide','icon'=>'🤢'],
-        ['slug'=>'pet-eye-problems-guide','title'=>'Common Pet Eye Problems: Signs & Treatment','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'pet eye problems guide','icon'=>'👁️'],
+        ['slug'=>'pet-stomach-upset-guide','title'=>'Upset Stomach in Dogs and Cats: When to Call the Vet','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'pet stomach upset guide','icon'=>'🤢'],
+        ['slug'=>'pet-eye-problems-guide','title'=>'Eye Problems in Dogs and Cats: Signs and When to Get Help','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'pet eye problems guide','icon'=>'👁️'],
         ['slug'=>'how-to-give-pet-medicine','title'=>'How to Give Your Pet Medicine: Tips & Tricks','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'how to give pet medicine','icon'=>'💊'],
         ['slug'=>'pet-reproduction-guide','title'=>'Pet Reproduction Guide: Mating, Pregnancy & Birth','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'pet reproduction guide','icon'=>'🐾'],
         ['slug'=>'pet-enrichment-guide','title'=>'Pet Enrichment Ideas: Mental Stimulation Guide','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'pet enrichment ideas guide','icon'=>'🧩'],
@@ -330,7 +330,7 @@ function pz_get_all_tools() {
         // ═══════════════════════════════════════════
         ['slug'=>'dog-body-language-guide','title'=>'Dog Body Language: Complete Guide','cat'=>'pet-behavior','animal'=>'dog','type'=>'guide','kw'=>'dog body language guide','icon'=>'🐕','calc'=>'dog_body_language_guide'],
         ['slug'=>'cat-body-language-guide','title'=>'Cat Body Language & Communication Guide','cat'=>'pet-behavior','animal'=>'cat','type'=>'guide','kw'=>'cat body language guide','icon'=>'🐱','calc'=>'cat_body_language_guide'],
-        ['slug'=>'why-do-cats-purr-guide','title'=>'Why Do Cats Purr? Meanings & Science Guide','cat'=>'pet-behavior','animal'=>'cat','type'=>'guide','kw'=>'why do cats purr guide','icon'=>'💭'],
+        ['slug'=>'why-do-cats-purr-guide','title'=>'Why Do Cats Purr? What to Notice','cat'=>'pet-behavior','animal'=>'cat','type'=>'guide','kw'=>'why do cats purr guide','icon'=>'💭'],
         ['slug'=>'dog-tail-wagging-guide','title'=>'Dog Tail Wagging Meanings: What It Tells You','cat'=>'pet-behavior','animal'=>'dog','type'=>'guide','kw'=>'dog tail wagging meanings','icon'=>'🐕'],
         ['slug'=>'cat-kneading-guide','title'=>'Why Do Cats Knead? Behavior Explained','cat'=>'pet-behavior','animal'=>'cat','type'=>'guide','kw'=>'why do cats knead guide','icon'=>'🐱'],
         ['slug'=>'why-dogs-eat-grass','title'=>'Why Do Dogs Eat Grass? Science Explained','cat'=>'pet-behavior','animal'=>'dog','type'=>'guide','kw'=>'why do dogs eat grass','icon'=>'🌱'],
@@ -347,7 +347,7 @@ function pz_get_all_tools() {
         // ═══════════════════════════════════════════
         // PET SAFETY (15)
         // ═══════════════════════════════════════════
-        ['slug'=>'pet-toxic-plants-guide','title'=>'Plants Toxic to Pets: Complete Home Safety List','cat'=>'pet-safety','animal'=>'all','type'=>'guide','kw'=>'plants toxic to pets guide','icon'=>'🌿'],
+        ['slug'=>'pet-toxic-plants-guide','title'=>'Plants Toxic to Pets: A Home Safety Guide','cat'=>'pet-safety','animal'=>'all','type'=>'guide','kw'=>'plants toxic to pets guide','icon'=>'🌿'],
         ['slug'=>'pet-poison-emergency-guide','title'=>'Pet Poisoning Emergency Guide: What to Do','cat'=>'pet-safety','animal'=>'all','type'=>'guide','kw'=>'pet poisoning emergency guide','icon'=>'🚑'],
         ['slug'=>'dog-car-safety-guide','title'=>'Dog Car Safety Guide: Harnesses & Crates','cat'=>'pet-safety','animal'=>'dog','type'=>'guide','kw'=>'dog car safety guide','icon'=>'🚗'],
         ['slug'=>'pet-heat-safety-guide','title'=>'Pet Heat Safety Guide: Summer & Hot Cars','cat'=>'pet-safety','animal'=>'all','type'=>'guide','kw'=>'pet heat safety guide','icon'=>'☀️'],
@@ -384,7 +384,7 @@ function pz_get_all_tools() {
         // ═══════════════════════════════════════════
         // BONUS — GENERAL PET EXTRA (5)
         // ═══════════════════════════════════════════
-        ['slug'=>'pet-grooming-at-home-guide','title'=>'Complete At-Home Pet Grooming Guide','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'at home pet grooming guide','icon'=>'🪮'],
+        ['slug'=>'pet-grooming-at-home-guide','title'=>'Complete At-Home Pet Grooming Guide','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'at home pet grooming guide','icon'=>'🪮','calc'=>'pet_grooming_at_home_guide'],
         ['slug'=>'pet-birthday-ideas-guide','title'=>'Pet Birthday Ideas: Celebrating Your Pet','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'pet birthday ideas guide','icon'=>'🎂'],
         ['slug'=>'pet-boarding-guide','title'=>'Pet Boarding vs Pet Sitter: Which Is Better?','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'pet boarding vs pet sitter','icon'=>'🏨'],
         ['slug'=>'how-to-find-good-vet','title'=>'How to Find a Good Veterinarian: Complete Guide','cat'=>'general-pet','animal'=>'all','type'=>'guide','kw'=>'how to find a good veterinarian','icon'=>'🏥'],

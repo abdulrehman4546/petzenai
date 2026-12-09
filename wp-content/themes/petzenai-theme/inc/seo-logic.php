@@ -59,6 +59,28 @@ function pz_seo_tools_by_slug() {
     return $map;
 }
 
+function pz_get_original_tool_guide( $slug ) {
+    static $guides = null;
+
+    if ( $guides === null ) {
+        $guides = [];
+        foreach ( [ 'general', 'care', 'behavior', 'safety' ] as $group ) {
+            $file = __DIR__ . '/tool-content/noindex-' . $group . '-guides.php';
+            // The hosting deploy copies files individually. Preserve the old page until its data arrives.
+            if ( is_readable( $file ) ) {
+                $guides += require $file;
+            }
+        }
+    }
+
+    return $guides[ $slug ] ?? null;
+}
+
+/** A tool can have a dedicated calculator or article independently of either editing workflow. */
+function pz_tool_has_own_content( $tool ) {
+    return ! empty( $tool['calc'] ) || pz_get_original_tool_guide( $tool['slug'] ) !== null;
+}
+
 /**
  * Should this page send noindex? Per-tool override wins; otherwise the global "templated tools" switch applies.
  * Only registry tool pages are ever affected.
@@ -70,7 +92,7 @@ function pz_tool_is_noindexed( $post ) {
     $mode = pz_seo_override_for( $post->post_name )['index'];
     if ( $mode === 'noindex' ) return true;
     if ( $mode === 'index' )   return false;
-    return pz_noindex_generic_enabled() && empty( $tools[ $post->post_name ]['calc'] );
+    return pz_noindex_generic_enabled() && ! pz_tool_has_own_content( $tools[ $post->post_name ] );
 }
 
 /* ---------- Ahrefs CSV import ---------- */
