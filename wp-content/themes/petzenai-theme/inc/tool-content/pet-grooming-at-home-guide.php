@@ -2,6 +2,11 @@
 /** At-home grooming guide for dogs and cats. */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
+function pz_hero_quickanswer_pet_grooming_at_home_guide() { ?>
+    <div class="pz-hero-quickanswer"><strong>Quick answer:</strong> At-home grooming for a dog or cat comes down to four habits: brush on a schedule that matches the coat, check skin and paws while you brush, bathe a dog only when actually dirty (most cats rarely need it), and leave tight mats, dark nails, or anything that upsets your pet to a groomer or vet rather than forcing it through.</div>
+    <?php
+}
+
 function pz_what_is_pet_grooming_at_home_guide() {
     ob_start(); ?>
     <p>Start with a short brush and an inspection of the coat, skin and paws. For a pet that is new to grooming, one comfortable step is enough for the first session. Set out a brush or comb that suits the coat, a towel, a nonslip mat and a small reward before you begin.</p>

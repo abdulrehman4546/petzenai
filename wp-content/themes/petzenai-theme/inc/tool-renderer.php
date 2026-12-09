@@ -16240,6 +16240,32 @@ require_once __DIR__ . '/tool-content/pet-microchipping-guide.php';
 require_once __DIR__ . '/tool-content/pet-travel-guide.php';
 require_once __DIR__ . '/tool-content/pet-grooming-at-home-guide.php';
 
+/** Static reference widget for at-home grooming — no JS/calculator logic, just a quick-reference card. */
+function pz_render_guide_pet_grooming_at_home_guide( $tool ) {
+    $icon = $tool['icon'] ?? '🪮';
+    ?>
+    <div class="pz-int-header">
+      <div class="pz-int-header-left">
+        <span class="pz-int-big-icon"><?php echo $icon; ?></span>
+        <div><div class="pz-int-label">At-Home Grooming Quick Reference</div><div class="pz-int-sublabel">Brushing &amp; paw checks · Free</div></div>
+      </div>
+      <div class="pz-int-badges"><span class="pz-int-badge pz-int-badge--green">✅ No Sign-Up</span></div>
+    </div>
+    <div class="pz-int-body">
+      <div class="pz-int-grid">
+        <div class="pz-int-field" style="grid-column:1/-1">
+          <label class="pz-int-label-txt">Match the brush to the coat, not the calendar</label>
+          <p style="margin:8px 0 0;color:#333">A short, smooth coat needs less frequent brushing than a long or double coat. Let how fast tangles reappear set the schedule, not a fixed weekly rule.</p>
+        </div>
+        <div class="pz-int-field" style="grid-column:1/-1">
+          <label class="pz-int-label-txt">Leave mats, dark nails, and distressed pets to a professional</label>
+          <p style="margin:8px 0 0;color:#333">A tight mat can hide folded skin underneath, and a nail with a hard-to-see quick is easy to cut too short. When in doubt, a groomer or vet can demonstrate safely.</p>
+        </div>
+      </div>
+    </div>
+    <?php
+}
+
 /** Static reference widget for small-pet bonding — no JS/calculator logic, just a quick-reference card. */
 function pz_render_guide_small_pet_bonding_guide( $tool ) {
     $icon = $tool['icon'] ?? '❤️';
