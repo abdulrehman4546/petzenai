@@ -16239,6 +16239,51 @@ require_once __DIR__ . '/tool-content/pet-insurance-guide.php';
 require_once __DIR__ . '/tool-content/pet-microchipping-guide.php';
 require_once __DIR__ . '/tool-content/pet-travel-guide.php';
 require_once __DIR__ . '/tool-content/pet-grooming-at-home-guide.php';
+require_once __DIR__ . '/tool-content/dog-heat-cycle-calculator.php';
+require_once __DIR__ . '/tool-content/budgie-gender-age-checker.php';
+
+/* ══ Dog Heat Cycle Calculator (dog_heat_cycle_calc) — interactive widget ══ */
+function pz_render_calc_dog_heat_cycle_calc( $tool ) {
+    $icon = $tool['icon'] ?? '🩷';
+    ?>
+    <div class="pz-int-header">
+      <div class="pz-int-header-left">
+        <span class="pz-int-big-icon"><?php echo $icon; ?></span>
+        <div>
+          <div class="pz-int-label">Dog Heat Cycle Calculator</div>
+          <div class="pz-int-sublabel">Estimate her next heat-cycle window by breed size</div>
+        </div>
+      </div>
+      <div class="pz-int-badges">
+        <span class="pz-int-badge pz-int-badge--green">✅ No Sign-Up</span>
+        <span class="pz-int-badge pz-int-badge--blue">📅 Breed-Size Estimate</span>
+      </div>
+    </div>
+    <div class="pz-int-body">
+      <div class="pz-int-grid">
+        <div class="pz-int-field">
+          <label class="pz-int-label-txt">Start Date of Most Recent Heat Cycle</label>
+          <input type="date" id="pz_heat_date" class="pz-int-input" required>
+        </div>
+        <div class="pz-int-field">
+          <label class="pz-int-label-txt">Breed Size</label>
+          <select id="pz_heat_size" class="pz-int-select">
+            <option value="toy">Toy (adult target 4–10 lbs)</option>
+            <option value="small">Small (adult target 10–25 lbs)</option>
+            <option value="medium" selected>Medium (adult target 25–60 lbs)</option>
+            <option value="large">Large (adult target 60–100 lbs)</option>
+            <option value="giant">Giant (adult target 100+ lbs)</option>
+          </select>
+        </div>
+      </div>
+      <button class="pz-int-btn" onclick="pzCalcDogHeatCycle()">
+        <span class="pz-int-btn-icon"><?php echo $icon; ?></span>
+        Estimate Next Heat Window
+      </button>
+      <div id="pz-heat-calc-result" style="display:none" aria-live="polite"></div>
+    </div>
+    <?php
+}
 
 /** Static reference widget for at-home grooming — no JS/calculator logic, just a quick-reference card. */
 function pz_render_guide_pet_grooming_at_home_guide( $tool ) {
@@ -17644,6 +17689,52 @@ function pz_render_guide_hedgehog_hibernation_guide( $tool ) {
           <p style="margin:8px 0 0;color:#333">Cool to the touch, curled tight, unresponsive, and breathing slowly or shallowly together signal a hibernation attempt needing immediate warming and a vet.</p>
         </div>
       </div>
+    </div>
+    <?php
+}
+
+/* ══ Budgie Gender and Age Checker (budgie_gender_age_check) ══ */
+function pz_render_calc_budgie_gender_age_check( $tool ) {
+    $icon = $tool['icon'] ?? '🐦';
+    ?>
+    <div class="pz-int-header">
+      <div class="pz-int-header-left">
+        <span class="pz-int-big-icon"><?php echo $icon; ?></span>
+        <div>
+          <div class="pz-int-label">Budgie Gender &amp; Age Checker</div>
+          <div class="pz-int-sublabel">Cere color and forehead barring, decoded</div>
+        </div>
+      </div>
+      <div class="pz-int-badges">
+        <span class="pz-int-badge pz-int-badge--green">✅ No Sign-Up</span>
+        <span class="pz-int-badge pz-int-badge--blue">🔍 Cere &amp; Forehead Check</span>
+      </div>
+    </div>
+    <div class="pz-int-body">
+      <div class="pz-int-grid">
+        <div class="pz-int-field">
+          <label class="pz-int-label-txt">Cere Color</label>
+          <select id="pz_budgie_cere" class="pz-int-select">
+            <option value="blue">Blue / purple-blue</option>
+            <option value="brown">Tan / brown / crusty</option>
+            <option value="pink">Pink / pale pink-purple</option>
+            <option value="other">Other color (pied/lutino/albino mutation)</option>
+          </select>
+        </div>
+        <div class="pz-int-field">
+          <label class="pz-int-label-txt">Forehead Barring Down to the Cere</label>
+          <select id="pz_budgie_barring" class="pz-int-select">
+            <option value="yes">Yes, stripes reach the cere</option>
+            <option value="no">No, forehead is clear above the cere</option>
+            <option value="unsure" selected>Not sure</option>
+          </select>
+        </div>
+      </div>
+      <button class="pz-int-btn" onclick="pzCheckBudgieGenderAge()">
+        <span class="pz-int-btn-icon"><?php echo $icon; ?></span>
+        Check Gender &amp; Age
+      </button>
+      <div id="pz-budgie-result" style="display:none" aria-live="polite"></div>
     </div>
     <?php
 }

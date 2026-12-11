@@ -1948,6 +1948,167 @@ function pzCalcDogPregnancy() {
   }, 650);
 }
 
+// ── Dog Heat Cycle Calculator
+function pzCalcDogHeatCycle() {
+  var startDateStr = document.getElementById('pz_heat_date')?.value || '';
+  var size = document.getElementById('pz_heat_size')?.value || 'medium';
+  var result = document.getElementById('pz-heat-calc-result');
+  if (!result) return;
+  pzShowAnalyzing('pz-heat-calc-result', "Estimating her next heat window…");
+  setTimeout(function() {
+
+  if (!startDateStr) {
+    result.style.display = 'block';
+    result.innerHTML = '<div class="pz-result-warning" style="border-radius:12px;padding:16px;text-align:center"><strong>⚠️ Please enter the start date of her most recent heat cycle.</strong></div>';
+    return;
+  }
+
+  var startDate = new Date(startDateStr + 'T12:00:00');
+  var today = new Date();
+  today = new Date(today.getFullYear(), today.getMonth(), today.getDate(), 12, 0, 0);
+  var daysSince = Math.floor((today - startDate) / 86400000);
+
+  result.style.display = 'block';
+
+  if (daysSince < 0) {
+    result.innerHTML = '<div class="pz-result-warning" style="border-radius:16px;padding:24px;text-align:center">'
+      + '<div style="font-size:32px;margin-bottom:8px">📅</div>'
+      + '<strong>That date is in the future.</strong><br><span style="font-size:14px;color:#555">Please select a past or today\'s date so we can estimate her next heat window accurately.</span></div>';
+    return;
+  }
+
+  var intervalMap = {
+    toy: 165,
+    small: 165,
+    medium: 180,
+    large: 225,
+    giant: 318
+  };
+  var noteMap = {
+    toy: 'Toy breeds tend to cycle on the shorter end, often every 4–6 months, and sometimes a bit more often than that.',
+    small: 'Small breeds tend to cycle on the shorter end, often every 4–6 months.',
+    medium: 'Medium breeds tend to average close to every 6 months, though some dogs run a bit shorter or longer.',
+    large: 'Large breeds often run longer between cycles, commonly every 7–8 months.',
+    giant: 'Giant breeds often have the longest gaps between cycles, sometimes stretching to 9–12 months or more.'
+  };
+
+  var interval = intervalMap[size];
+  var windowStartDays = interval - 10;
+  var windowEndDays = interval + 10;
+
+  var nextStart = new Date(startDate); nextStart.setDate(nextStart.getDate() + windowStartDays);
+  var nextEnd = new Date(startDate); nextEnd.setDate(nextEnd.getDate() + windowEndDays);
+  var nextStartStr = nextStart.toLocaleDateString('en-US', { month:'long', day:'numeric', year:'numeric' });
+  var nextEndStr = nextEnd.toLocaleDateString('en-US', { month:'long', day:'numeric', year:'numeric' });
+
+  var y = nextStart.getFullYear(), m = ('0'+(nextStart.getMonth()+1)).slice(-2), day = ('0'+nextStart.getDate()).slice(-2);
+  var dEnd = new Date(nextStart); dEnd.setDate(dEnd.getDate()+1);
+  var y2 = dEnd.getFullYear(), m2 = ('0'+(dEnd.getMonth()+1)).slice(-2), d2 = ('0'+dEnd.getDate()).slice(-2);
+  var calendarLink = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='
+    + encodeURIComponent('🩷 Dog next heat window begins')
+    + '&dates=' + y+m+day + '/' + y2+m2+d2
+    + '&details=' + encodeURIComponent('Reminder from PetZenAI Heat Cycle Calculator — estimated window runs through ' + nextEndStr);
+
+  var statusHtml;
+  if (daysSince < windowStartDays) {
+    var daysUntil = windowStartDays - daysSince;
+    statusHtml = '<div style="font-size:20px;font-weight:900">' + nextStartStr + ' – ' + nextEndStr + '</div>'
+      + '<div style="margin-top:6px;font-size:14px;opacity:.85">About ' + daysUntil + ' day' + (daysUntil === 1 ? '' : 's') + ' until the window opens</div>';
+  } else if (daysSince <= windowEndDays) {
+    statusHtml = '<div style="font-size:20px;font-weight:900">' + nextStartStr + ' – ' + nextEndStr + '</div>'
+      + '<div style="margin-top:6px;font-size:14px;opacity:.85">⚠️ This window may have already started — check her for signs now</div>';
+  } else {
+    statusHtml = '<div style="font-size:20px;font-weight:900">' + nextStartStr + ' – ' + nextEndStr + '</div>'
+      + '<div style="margin-top:6px;font-size:14px;opacity:.85">This estimated window has passed without a noted new cycle — if it\'s been well beyond her usual pattern, mention it to your vet</div>';
+  }
+
+  result.innerHTML =
+    '<div class="pz-result-success" style="border-radius:16px;overflow:hidden">'
+    + '<div class="pz-result-hero" style="background:linear-gradient(135deg,#AD1457,#D81B60);color:#fff;padding:28px">'
+    + '<div style="font-size:13px;font-weight:700;opacity:.7;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">🩷 Estimated Next Heat Window</div>'
+    + statusHtml
+    + '</div>'
+    + '<div class="pz-result-grid">'
+    + '<div class="pz-result-cell"><div class="pz-result-cell-label">Days Since Last Heat Started</div><div class="pz-result-cell-val">' + daysSince + '</div></div>'
+    + '<div class="pz-result-cell"><div class="pz-result-cell-label">Breed Size</div><div class="pz-result-cell-val" style="font-size:15px;text-transform:capitalize">' + size + '</div></div>'
+    + '</div>'
+    + '<div class="pz-result-recap"><h4>📝 Breed-Size Note</h4><ul style="grid-template-columns:1fr"><li>' + noteMap[size] + ' This is an estimate, not a precise medical prediction — track her actual start dates to refine it.</li></ul></div>'
+    + '<div class="pz-result-tips"><h4>📋 Reminders</h4><ul>'
+    + '<li>The window shown is ' + windowStartDays + '–' + windowEndDays + ' days after her last heat started, to account for normal cycle-to-cycle variation.</li>'
+    + '<li>Keep her leashed and away from unneutered males throughout the full window, not just once you see discharge.</li>'
+    + '<li>Ask your vet about spay timing if you haven\'t already — guidance varies by breed size and is genuinely debated.</li>'
+    + '</ul></div>'
+    + '<div style="padding:0 20px 20px;display:flex;gap:10px;flex-wrap:wrap">'
+    + '<a href="' + calendarLink + '" target="_blank" rel="noopener" class="pz-int-btn" style="margin-top:0;text-decoration:none;flex:1">📅 Add Reminder to Calendar</a>'
+    + '<button class="pz-int-btn" style="margin-top:0;flex:1;background:transparent;border:2px solid #E0E0E0;color:#555" onclick="pzPrintResult()">📥 Download as PDF</button>'
+    + '</div>'
+    + '</div>';
+  }, 650);
+}
+
+// ── Budgie Gender and Age Checker
+function pzCheckBudgieGenderAge() {
+  var cere = document.getElementById('pz_budgie_cere')?.value || 'blue';
+  var barring = document.getElementById('pz_budgie_barring')?.value || 'unsure';
+  var result = document.getElementById('pz-budgie-result');
+  if (!result) return;
+  pzShowAnalyzing('pz-budgie-result', "Checking cere color and forehead barring…");
+  setTimeout(function() {
+
+  var ageText, ageIcon;
+  if (barring === 'yes') {
+    ageText = "Likely a juvenile, under about 3–4 months old, based on the forehead striping reaching the cere.";
+    ageIcon = '🐣';
+  } else if (barring === 'no') {
+    ageText = "Likely an adult, over about 3–4 months old, based on the clear forehead above the cere.";
+    ageIcon = '🦜';
+  } else {
+    ageText = "Age estimate not available without checking whether forehead barring reaches the cere.";
+    ageIcon = '❓';
+  }
+
+  var sexText, sexIcon, headline;
+
+  if (cere === 'other') {
+    sexText = "Pied, lutino, albino, and some other color mutations don't reliably follow the normal blue-male / brown-female cere pattern, so cere color alone can't be used to guess this bird's sex. Behavior (males tend to sing/chatter more; females tend to focus more on chewing and nesting) plus an opinion from an experienced breeder or avian vet is more reliable for mutation-colored budgies.";
+    sexIcon = '🎨';
+    headline = 'Sex: Not Reliably Determinable by Cere Color';
+  } else if (cere === 'blue') {
+    sexText = "A smooth blue or purple-blue cere usually points to a male. (If this budgie is a lutino, albino, or pied color mutation, this cere-color rule is less reliable — treat the result as less certain in that case.)";
+    sexIcon = '💙';
+    headline = 'Likely Male';
+  } else if (cere === 'brown') {
+    sexText = "A tan, brown, or crusty cere usually points to a female. Her cere can darken further when she's hormonal or in breeding condition, which is a normal variation.";
+    sexIcon = '🤎';
+    headline = 'Likely Female';
+  } else { // pink
+    if (barring === 'yes') {
+      sexText = "A pale pink or pink-purple cere is typical of young budgies before their adult cere color comes in, so this bird is likely too young to sex reliably by cere color yet. Recheck in a few weeks as the adult color develops.";
+    } else {
+      sexText = "A pale pink or pink-purple cere in a bird with a clear adult forehead is more likely a color mutation than a young bird — lutino, albino, and recessive pied males often keep a pink or purple-pink cere for life instead of turning blue. Behavior and checking with an experienced breeder or avian vet are more reliable than cere color alone in this case.";
+    }
+    sexIcon = '🩷';
+    headline = 'Sex: Ambiguous / Too Early to Tell';
+  }
+
+  result.style.display = 'block';
+  result.innerHTML =
+    '<div class="pz-result-success" style="border-radius:16px;overflow:hidden">'
+    + '<div class="pz-result-hero" style="background:linear-gradient(135deg,#1B5E20,#2E7D32);color:#fff;padding:28px">'
+    + '<div style="font-size:13px;font-weight:700;opacity:.7;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">' + sexIcon + ' Sex Estimate</div>'
+    + '<div style="font-size:20px;font-weight:900">' + headline + '</div>'
+    + '</div>'
+    + '<div class="pz-result-recap"><h4>' + sexIcon + ' Why</h4><ul style="grid-template-columns:1fr"><li>' + sexText + '</li></ul></div>'
+    + '<div class="pz-result-recap"><h4>' + ageIcon + ' Age Estimate</h4><ul style="grid-template-columns:1fr"><li>' + ageText + '</li></ul></div>'
+    + '<div class="pz-result-tips"><h4>📋 Keep In Mind</h4><ul>'
+    + '<li>These are likely assessments based on visible traits, not a certain diagnosis.</li>'
+    + '<li>Head or eye-ring stripe patterns are not a reliable way to sex a budgie — cere color at maturity is.</li>'
+    + '<li>Confirm with an experienced breeder or avian vet before relying on this for anything important, such as setting up a breeding pair.</li>'
+    + '</ul></div>'
+    + '</div>';
+  }, 650);
+}
+
 // ── How Often Should Dogs Visit the Vet? Calculator
 function pzCalcVetVisitFrequency() {
   var age = document.getElementById('pz_vv_age')?.value || 'young_adult';

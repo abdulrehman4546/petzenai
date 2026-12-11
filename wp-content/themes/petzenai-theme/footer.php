@@ -46,6 +46,12 @@
           <li>🕐 Sat–Sun: 10AM–4PM EST</li>
         </ul>
       </div>
+      <div>
+        <h4 class="footer-col-title">Our Other Sites</h4>
+        <ul class="footer-links">
+          <li><a href="https://gramscupsconverter.com/" target="_blank" rel="noopener">Grams to Cups Converter</a></li>
+        </ul>
+      </div>
     </div>
     <?php
     require_once get_template_directory() . '/inc/tool-registry.php';
