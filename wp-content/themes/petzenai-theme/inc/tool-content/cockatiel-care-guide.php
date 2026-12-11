@@ -5,13 +5,13 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 function pz_hero_quickanswer_cockatiel_care_guide() { ?>
-    <div class="pz-hero-quickanswer"><strong>Quick answer:</strong> A cockatiel needs a cage at least 20x20x24 inches, a bowl built mainly from pellets and fresh vegetables rather than seed, and enough out-of-cage time to stretch its long tail feathers and fly. Watch the crest for mood cues, and expect whistling long before any talking.</div>
+    <div class="pz-hero-quickanswer"><strong>Quick answer:</strong> The Merck Veterinary Manual lists 20 × 20 × 30 inches as a minimum cage size for one cockatiel. Offer a bowl built mainly from pellets and fresh vegetables rather than seed, and enough out-of-cage time to stretch its long tail feathers and fly. Watch the crest for mood cues, and expect whistling long before any talking.</div>
 <?php }
 
 function pz_what_is_cockatiel_care_guide() {
     ob_start(); ?>
     <p>The cockatiel (Nymphicus hollandicus) is a crested, long-tailed parrot from the cockatoo family, bred in many color mutations — grey, lutino, pied, pearl, and whiteface among them — but all sharing the same core housing and diet needs regardless of coloring.</p>
-    <p>Its tail alone can run close to half the bird's total length, which is why a cockatiel's enclosure needs to be judged on floor footprint and depth, not just height the way a taller cage for a smaller bird might be. Use the <a href="/tools/bird-cage-size-calculator/#pz-tool-guide">bird cage size guide</a> to compare cage dimensions and bar spacing for cockatiels.</p>
+    <p>Its tail alone can run close to half the bird's total length, which is why a cockatiel's enclosure needs to be judged on floor footprint and depth, not just height the way a taller cage for a smaller bird might be. Use the <a href="/tools/bird-cage-size-calculator/">bird cage size calculator</a> to compare cage dimensions and bar spacing for cockatiels.</p>
     <p>Owners sometimes pick a cockatiel expecting a quieter version of a larger parrot, and that's broadly fair on noise — but the trade-off is a bird that leans on whistled contact calls and crest signals instead of words, so reading those cues matters more here than it does with chattier species.</p>
     <?php return ob_get_clean();
 }
@@ -22,7 +22,7 @@ function pz_why_important_cockatiel_care_guide() {
     <div class="pz-why-grid">
       <div class="pz-why-item">
         <span class="pz-why-icon">🏠</span>
-        <div><strong>A long tail changes what "big enough" means</strong><p>Floor footprint matters as much as cage height for a cockatiel, since a tail that drags or presses against bars during turns gets damaged — 20x20x24 inches is the floor to start from.</p></div>
+        <div><strong>A long tail changes what "big enough" means</strong><p>Floor footprint matters as much as cage height for a cockatiel, since a tail that drags or presses against bars during turns gets damaged — start with the 20 × 20 × 30 inch cage reference and choose larger if possible.</p></div>
       </div>
       <div class="pz-why-item">
         <span class="pz-why-icon">🦜</span>
@@ -42,7 +42,7 @@ function pz_why_important_cockatiel_care_guide() {
 
 function pz_steps_cockatiel_care_guide() {
     return [
-        ['title' => 'Size the cage around the tail, not just the body', 'desc' => 'Start from 20x20x24 inches and check bar spacing is narrow enough to stop a head squeezing through, since a cockatiel\'s long tail needs floor room to clear corners without dragging or bending.'],
+        ['title' => 'Size the cage around the tail, not just the body', 'desc' => 'Use the 20 × 20 × 30 inch reference and check that the bars are close enough to keep the bird’s head from fitting through, since a cockatiel\'s long tail needs floor room to clear corners without dragging or bending.'],
         ['title' => 'Shift the bowl toward pellets and vegetables', 'desc' => 'Make pellets the everyday base, add fresh vegetables most days, and treat seed as the smaller portion rather than the default.'],
         ['title' => 'Mix perch thickness across the cage', 'desc' => 'Swap at least one factory dowel perch for a natural branch of a different width, so the feet aren\'t gripping the same diameter every time they land.'],
         ['title' => 'Scout the room before any out-of-cage time', 'desc' => 'Shut windows, switch off fans, and tuck away anything chewable within reach, since a cockatiel loose in an unfamiliar room will land on and test whatever it can reach.'],
@@ -74,7 +74,7 @@ function pz_mistakes_cockatiel_care_guide() {
 
 function pz_faq_cockatiel_care_guide() {
     return [
-        ['What size cage does a cockatiel need?', 'At least 20x20x24 inches, with floor space weighted as heavily as height since the tail needs room to clear turns without bending against the bars.'],
+        ['What size cage does a cockatiel need?', 'Merck lists 20 × 20 × 30 inches with 1/2-inch bar spacing. Choose a larger cage when possible so the bird can turn and stretch without brushing the bars.'],
         ['What should I feed a cockatiel?', 'Lead with pellets, add fresh vegetables most days, and keep seed to occasional amounts rather than the main event — a seed-heavy bowl is easy to fall into with this species since they\'ll eat it happily either way.'],
         ['Do cockatiels learn to talk?', 'Rarely, and not as readily as some other parrot species — whistling tunes is the far more common vocal skill, and a bird that whistles freely is usually a comfortable one.'],
         ['Can a cockatiel live alone without another bird?', 'Yes, more comfortably than many parrot species, provided its owner supplies the daily attention a second bird would otherwise have provided.'],
