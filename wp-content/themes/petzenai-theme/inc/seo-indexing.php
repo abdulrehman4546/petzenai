@@ -139,7 +139,10 @@ function pz_static_title_override() {
     if ( ! is_page() ) return '';
     $q = get_queried_object();
     $map = [ 'ai-pet-name-generator' => 'Pet Name Generator: Ideas for Dogs, Cats & More | PetZenAI',
-             'what-pet-should-i-get'  => 'What Pet Should I Get? Free Pet Match Quiz | PetZenAI' ];
+             'what-pet-should-i-get'  => 'What Pet Should I Get? Free Pet Match Quiz | PetZenAI',
+             // GSC 2026-12-11: 7,547 impressions/28d for "how to train a corn snake" at pos ~7, 0 clicks —
+             // the stored title doesn't mention handling/training even though the page covers it.
+             'corn-snake-care-guide'  => 'Corn Snake Care Guide: Handling, Diet & Setup | PetZenAI' ];
     return ( $q && ! empty( $q->post_name ) && isset( $map[ $q->post_name ] ) ) ? $map[ $q->post_name ] : '';
 }
 
@@ -312,6 +315,7 @@ function pz_tool_description( $tool ) {
         'bird-sleep-requirements-guide' => 'How much sleep pet birds need, why 10-12 hours of darkness matters, and signs of sleep deprivation.',
         'bird-feather-plucking-guide' => 'Bird feather plucking causes: behavioral, medical, and environmental triggers, and when to see an avian vet.',
         'finch-care-guide' => 'Finch care guide: why finches need their own flock, aren\'t a handling pet, diet, cage size, and lifespan.',
+        'corn-snake-care-guide' => 'Corn snake care guide: safe handling basics, feeding, enclosure setup, and what makes them a beginner-friendly pet snake.',
     ];
     if ( isset( $custom[ $tool['slug'] ] ) ) return $custom[ $tool['slug'] ];
     $title  = trim( preg_replace( '/\s*[:|—-]\s*(Complete|Step[- ]by[- ]Step)?.*$/u', '', $tool['title'] ) ) ?: $tool['title'];
