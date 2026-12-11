@@ -11,7 +11,7 @@ function pz_hero_quickanswer_cockatiel_care_guide() { ?>
 function pz_what_is_cockatiel_care_guide() {
     ob_start(); ?>
     <p>The cockatiel (Nymphicus hollandicus) is a crested, long-tailed parrot from the cockatoo family, bred in many color mutations — grey, lutino, pied, pearl, and whiteface among them — but all sharing the same core housing and diet needs regardless of coloring.</p>
-    <p>Its tail alone can run close to half the bird's total length, which is why a cockatiel's enclosure needs to be judged on floor footprint and depth, not just height the way a taller cage for a smaller bird might be.</p>
+    <p>Its tail alone can run close to half the bird's total length, which is why a cockatiel's enclosure needs to be judged on floor footprint and depth, not just height the way a taller cage for a smaller bird might be. Use the <a href="/tools/bird-cage-size-calculator/#pz-tool-guide">bird cage size guide</a> to compare cage dimensions and bar spacing for cockatiels.</p>
     <p>Owners sometimes pick a cockatiel expecting a quieter version of a larger parrot, and that's broadly fair on noise — but the trade-off is a bird that leans on whistled contact calls and crest signals instead of words, so reading those cues matters more here than it does with chattier species.</p>
     <?php return ob_get_clean();
 }
@@ -43,7 +43,7 @@ function pz_why_important_cockatiel_care_guide() {
 function pz_steps_cockatiel_care_guide() {
     return [
         ['title' => 'Size the cage around the tail, not just the body', 'desc' => 'Start from 20x20x24 inches and check bar spacing is narrow enough to stop a head squeezing through, since a cockatiel\'s long tail needs floor room to clear corners without dragging or bending.'],
-        ['title' => 'Shift the bowl toward pellets and vegetables', 'desc' => 'Make pellets the everyday base, add fresh vegetables most days, and treat seed as the smaller portion rather than the default — the <a href="/tools/bird-food-portion-calculator/">bird food portion calculator</a> turns weight and activity level into a daily calorie estimate to plan around.'],
+        ['title' => 'Shift the bowl toward pellets and vegetables', 'desc' => 'Make pellets the everyday base, add fresh vegetables most days, and treat seed as the smaller portion rather than the default.'],
         ['title' => 'Mix perch thickness across the cage', 'desc' => 'Swap at least one factory dowel perch for a natural branch of a different width, so the feet aren\'t gripping the same diameter every time they land.'],
         ['title' => 'Scout the room before any out-of-cage time', 'desc' => 'Shut windows, switch off fans, and tuck away anything chewable within reach, since a cockatiel loose in an unfamiliar room will land on and test whatever it can reach.'],
         ['title' => 'Build in daily one-on-one attention', 'desc' => 'A cockatiel housed alone leans more on its owner for company than a budgie typically would, so a consistent daily routine of handling or simply being nearby matters more here.'],
