@@ -249,6 +249,7 @@ function pz_get_all_tools() {
         ['slug'=>'fish-quarantine-guide','title'=>'Fish Quarantine Tank: How & Why Guide','cat'=>'fish-aquarium','animal'=>'fish','type'=>'guide','kw'=>'fish quarantine tank guide','icon'=>'🏥','calc'=>'fish_quarantine_guide'],
         ['slug'=>'aquarium-ammonia-guide','title'=>'Aquarium Ammonia: Causes, Effects & Fix','cat'=>'fish-aquarium','animal'=>'fish','type'=>'guide','kw'=>'aquarium ammonia guide','icon'=>'🧪','calc'=>'aquarium_ammonia_guide'],
         ['slug'=>'oscar-fish-care-guide','title'=>'Oscar Fish Care Guide: Tank & Feeding','cat'=>'fish-aquarium','animal'=>'fish','type'=>'guide','kw'=>'oscar fish care guide','icon'=>'🐡','calc'=>'oscar_fish_care_guide'],
+        ['slug'=>'axolotl-tank-temperature-checker','title'=>'Axolotl Tank Temperature & Heat-Stress Checker','cat'=>'fish-aquarium','animal'=>'fish','type'=>'calculator','kw'=>'is my axolotl tank too hot','icon'=>'🦎','calc'=>'axolotl_tank_temp_checker'],
 
         // ═══════════════════════════════════════════
         // REPTILE CARE (15)

@@ -16241,6 +16241,7 @@ require_once __DIR__ . '/tool-content/pet-travel-guide.php';
 require_once __DIR__ . '/tool-content/pet-grooming-at-home-guide.php';
 require_once __DIR__ . '/tool-content/dog-heat-cycle-calculator.php';
 require_once __DIR__ . '/tool-content/budgie-gender-age-checker.php';
+require_once __DIR__ . '/tool-content/axolotl-tank-temperature-checker.php';
 
 /* ══ Dog Heat Cycle Calculator (dog_heat_cycle_calc) — interactive widget ══ */
 function pz_render_calc_dog_heat_cycle_calc( $tool ) {
@@ -17735,6 +17736,54 @@ function pz_render_calc_budgie_gender_age_check( $tool ) {
         Check Gender &amp; Age
       </button>
       <div id="pz-budgie-result" style="display:none" aria-live="polite"></div>
+    </div>
+    <?php
+}
+
+/* ══ Axolotl Tank Temperature & Heat-Stress Checker (axolotl_tank_temp_checker) ══ */
+function pz_render_calc_axolotl_tank_temp_checker( $tool ) {
+    $icon = $tool['icon'] ?? '🦎';
+    ?>
+    <div class="pz-int-header">
+      <div class="pz-int-header-left">
+        <span class="pz-int-big-icon"><?php echo $icon; ?></span>
+        <div>
+          <div class="pz-int-label">Axolotl Tank Temperature Checker</div>
+          <div class="pz-int-sublabel">Check water temperature and heat-stress signs</div>
+        </div>
+      </div>
+      <div class="pz-int-badges">
+        <span class="pz-int-badge pz-int-badge--green">✅ No Sign-Up</span>
+        <span class="pz-int-badge pz-int-badge--blue">🌡️ Risk Level Check</span>
+      </div>
+    </div>
+    <div class="pz-int-body">
+      <div class="pz-int-grid">
+        <div class="pz-int-field">
+          <label class="pz-int-label-txt">Water Temperature (°F)</label>
+          <input type="number" id="pz_axo_water_temp" class="pz-int-input" placeholder="e.g. 66" step="0.5">
+          <span style="font-size:12px;color:#777">Using Celsius? Convert first (°F = °C × 9/5 + 32) — this field expects °F.</span>
+        </div>
+        <div class="pz-int-field">
+          <label class="pz-int-label-txt">Room Temperature (°F, optional)</label>
+          <input type="number" id="pz_axo_room_temp" class="pz-int-input" placeholder="e.g. 72" step="0.5">
+        </div>
+      </div>
+      <div class="pz-int-field" style="margin-top:12px">
+        <label class="pz-int-label-txt">Observed Signs (check all that apply)</label>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">
+          <label style="font-weight:400"><input type="checkbox" id="pz_axo_sign_gills"> Curled or clamped-down gills (not full and feathery)</label>
+          <label style="font-weight:400"><input type="checkbox" id="pz_axo_sign_tail"> Tail curling forward</label>
+          <label style="font-weight:400"><input type="checkbox" id="pz_axo_sign_float"> Floating at the surface</label>
+          <label style="font-weight:400"><input type="checkbox" id="pz_axo_sign_food"> Refusing food</label>
+          <label style="font-weight:400"><input type="checkbox" id="pz_axo_sign_pale"> Pale or white patches on the gills</label>
+        </div>
+      </div>
+      <button class="pz-int-btn" onclick="pzCheckAxolotlTankTemp()">
+        <span class="pz-int-btn-icon"><?php echo $icon; ?></span>
+        Check Risk Level
+      </button>
+      <div id="pz-axolotl-temp-result" style="display:none" aria-live="polite"></div>
     </div>
     <?php
 }

@@ -2109,6 +2109,109 @@ function pzCheckBudgieGenderAge() {
   }, 650);
 }
 
+// ── Axolotl Tank Temperature & Heat-Stress Checker
+function pzCheckAxolotlTankTemp() {
+  var waterTemp = parseFloat(document.getElementById('pz_axo_water_temp')?.value);
+  var roomTemp = parseFloat(document.getElementById('pz_axo_room_temp')?.value);
+  var result = document.getElementById('pz-axolotl-temp-result');
+  if (!result) return;
+  pzShowAnalyzing('pz-axolotl-temp-result', "Checking water temperature and stress signs…");
+  setTimeout(function() {
+
+  if (isNaN(waterTemp)) {
+    result.style.display = 'block';
+    result.innerHTML = '<div class="pz-result-warning" style="border-radius:12px;padding:16px;text-align:center"><strong>⚠️ Please enter your water temperature in °F.</strong></div>';
+    return;
+  }
+
+  if (waterTemp >= 14 && waterTemp <= 35) {
+    result.style.display = 'block';
+    result.innerHTML = '<div class="pz-result-warning" style="border-radius:12px;padding:16px;text-align:center"><strong>⚠️ That looks like a Celsius value.</strong><br><span style="font-size:14px;color:#555">This checker needs °F — convert first (°F = °C × 9/5 + 32) and enter that number instead.</span></div>';
+    return;
+  }
+
+  if (waterTemp < 50 || waterTemp > 110) {
+    result.style.display = 'block';
+    result.innerHTML = '<div class="pz-result-warning" style="border-radius:12px;padding:16px;text-align:center"><strong>⚠️ That temperature looks out of range for a double-check.</strong><br><span style="font-size:14px;color:#555">Please re-check your thermometer reading and make sure it\'s in °F.</span></div>';
+    return;
+  }
+
+  var signs = {
+    gills: !!document.getElementById('pz_axo_sign_gills')?.checked,
+    tail: !!document.getElementById('pz_axo_sign_tail')?.checked,
+    float: !!document.getElementById('pz_axo_sign_float')?.checked,
+    food: !!document.getElementById('pz_axo_sign_food')?.checked,
+    pale: !!document.getElementById('pz_axo_sign_pale')?.checked
+  };
+  var signLabels = {
+    gills: 'Curled/clamped gills',
+    tail: 'Tail curling forward',
+    float: 'Floating at the surface',
+    food: 'Refusing food',
+    pale: 'Pale/white gill patches'
+  };
+  var signCount = 0;
+  var signList = [];
+  for (var k in signs) { if (signs[k]) { signCount++; signList.push(signLabels[k]); } }
+
+  result.style.display = 'block';
+
+  var level, levelLabel, levelIcon, levelColor, gradient, steps;
+  var coolingSteps = [
+    'Move the tank out of direct sun and away from any heat sources (radiators, vents, direct sunlight through a window).',
+    'Point a fan across the water’s surface — not into the tank — to increase evaporative cooling.',
+    'Float a sealed, frozen water bottle in the tank to cool the water gradually. Never add loose ice cubes directly to the water.',
+    'If your room consistently runs warm, consider a dedicated aquarium chiller as a longer-term fix.'
+  ];
+
+  var tooColdNote = 'Water this cold slows an axolotl down further and can also stress it — if your tank is consistently running this low, a small adjustment to room temperature is usually enough; you don\'t need a heater.';
+
+  if (waterTemp >= 70 || signCount >= 2) {
+    level = 'danger'; levelLabel = 'Danger — Act Now'; levelIcon = '🔴'; gradient = 'linear-gradient(135deg,#B71C1C,#D32F2F)';
+    steps = coolingSteps;
+  } else if (waterTemp >= 65 || signCount === 1) {
+    level = 'caution'; levelLabel = 'Caution — Watch Closely'; levelIcon = '🟠'; gradient = 'linear-gradient(135deg,#E65100,#F57C00)';
+    steps = coolingSteps;
+  } else if (waterTemp < 55) {
+    level = 'cold'; levelLabel = 'Cold — Keep an Eye on It'; levelIcon = '🔵'; gradient = 'linear-gradient(135deg,#01579B,#0288D1)';
+    steps = [ tooColdNote ];
+  } else {
+    level = 'ideal'; levelLabel = 'Ideal Range'; levelIcon = '🟢'; gradient = 'linear-gradient(135deg,#1B5E20,#2E7D32)';
+    steps = null;
+  }
+
+  var roomNote = '';
+  if (!isNaN(roomTemp)) {
+    roomNote = '<li>Room temperature noted at ' + roomTemp + '°F' + (roomTemp >= 75 ? ' — a warm room like this makes the tank more likely to keep climbing, so recheck water temperature again soon.' : '.') + '</li>';
+  }
+
+  var signsHtml = signCount > 0
+    ? '<li>Signs observed: ' + signList.join(', ') + '.</li>'
+    : '<li>No stress signs checked.</li>';
+
+  var stepsHtml = '';
+  if (steps) {
+    stepsHtml = '<div class="pz-result-tips"><h4>💧 ' + (level === 'cold' ? 'Note' : 'Cooling Steps (in order)') + '</h4><ul>'
+      + steps.map(function(s){ return '<li>' + s + '</li>'; }).join('')
+      + '</ul></div>';
+  }
+
+  result.innerHTML =
+    '<div class="pz-result-success" style="border-radius:16px;overflow:hidden">'
+    + '<div class="pz-result-hero" style="background:' + gradient + ';color:#fff;padding:28px">'
+    + '<div style="font-size:13px;font-weight:700;opacity:.7;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">' + levelIcon + ' Risk Level</div>'
+    + '<div style="font-size:20px;font-weight:900">' + levelLabel + '</div>'
+    + '<div style="margin-top:6px;font-size:14px;opacity:.85">Water temperature: ' + waterTemp + '°F</div>'
+    + '</div>'
+    + '<div class="pz-result-recap"><h4>📝 Reading Notes</h4><ul style="grid-template-columns:1fr">'
+    + signsHtml + roomNote
+    + '<li>Care sources vary slightly on exact temperature thresholds — treat these as ranges to guide action, not a single precise cutoff.</li>'
+    + '</ul></div>'
+    + stepsHtml
+    + '</div>';
+  }, 650);
+}
+
 // ── How Often Should Dogs Visit the Vet? Calculator
 function pzCalcVetVisitFrequency() {
   var age = document.getElementById('pz_vv_age')?.value || 'young_adult';
