@@ -2,9 +2,8 @@
 /**
  * Tool-specific content for: Small Pet Cage Setup Guide (registry key: small_pet_cage_guide).
  * General cross-species housing framework (hamster/gerbil/guinea pig/chinchilla/etc all have different
- * minimums). hamster-cage-size-calculator.php establishes a Syrian hamster minimum of about 450 sq in
- * (24x12 in) and floor space mattering more than height for hamsters — this page does not restate or
- * contradict that figure, it covers the general "how to think about sizing" framework instead, organized
+ * minimums). The hamster cage calculator covers the species-specific floor dimensions.
+ * This page covers the general sizing framework, organized
  * around movement style (burrowers, climbers/jumpers, floor-dwellers) rather than any one species' numbers.
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
@@ -17,7 +16,7 @@ function pz_what_is_small_pet_cage_guide() {
     ob_start(); ?>
     <p>Rather than giving one minimum size that supposedly fits every small pet, this guide groups animals by how they actually move and use space — burrowing, climbing or jumping, and staying mostly on one flat level — since that movement style drives what "enough room" really means more than body size alone does.</p>
     <p>A tank or cage that looks generously sized on a store shelf can still miss the mark for a particular animal's natural behavior, regardless of species, which is why this page focuses on a way of evaluating any enclosure rather than a single number.</p>
-    <p>Once you know which movement category your pet falls into, pair this framework with that species' own housing guide for the specific minimum figures.</p>
+    <p>Once you know which movement category your pet falls into, pair this framework with that species' own housing guide for the specific minimum figures. For a hamster enclosure, use the <a href="/tools/hamster-cage-size-calculator/">hamster cage size calculator</a> to check the inside length and width.</p>
     <?php return ob_get_clean();
 }
 
