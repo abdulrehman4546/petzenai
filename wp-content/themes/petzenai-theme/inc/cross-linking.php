@@ -6,6 +6,29 @@
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
+/** Detect which animal a title/keyword/category string is about, for the cross-linking animal-match bonus. */
+function pz_xlink_detect_animal( $text ) {
+    static $map = [
+        'cat'      => '/\bcats?\b/i',
+        'dog'      => '/\bdogs?\b/i',
+        'bird'     => '/\b(birds?|parrots?|budg(?:ie|erigar)s?|cockatiels?|canar(?:y|ies)|finch(?:es)?|cockatoos?|lovebirds?|conures?|parakeets?)\b/i',
+        'reptile'  => '/\b(reptiles?|snakes?|lizards?|geckos?|iguanas?|turtles?|tortoises?)\b/i',
+        'rabbit'   => '/\brabbits?\b/i',
+        'hamster'  => '/\bhamsters?\b/i',
+        'fish'     => '/\b(fish|aquariums?|axolotls?|betta)\b/i',
+        'guinea-pig' => '/\bguinea pigs?\b/i',
+        'chinchilla' => '/\bchinchillas?\b/i',
+        'ferret'     => '/\bferrets?\b/i',
+        'hedgehog'   => '/\bhedgehogs?\b/i',
+        'sugar-glider' => '/\bsugar gliders?\b/i',
+        'gerbil'     => '/\bgerbils?\b/i',
+        'rat'        => '/\brats?\b/i',
+    ];
+    $hits = [];
+    foreach ( $map as $animal => $re ) { if ( preg_match( $re, $text ) ) $hits[] = $animal; }
+    return count( $hits ) === 1 ? $hits[0] : 'all'; // ambiguous/none -> 'all', same behavior as before
+}
+
 /** Tokenise free text into meaningful lowercase stems (same stopword list style as pz_tool_tokens). */
 function pz_xlink_tokens( $text ) {
     static $stop = [ 'the','a','an','and','or','for','of','to','in','your','my','how','what','is','guide','calculator','checker',
@@ -31,9 +54,7 @@ function pz_xlink_blog_index() {
         $found = get_page_by_path( $post['slug'], OBJECT, 'post' );
         if ( ! $found || $found->post_status !== 'publish' ) continue; // only link to posts actually live right now
         $text   = ( $post['title'] ?? '' ) . ' ' . ( $post['keyword'] ?? '' ) . ' ' . ( $post['category'] ?? '' );
-        $animal = 'all';
-        if ( preg_match( '/\bcat\b/i', $text ) && ! preg_match( '/\bdog\b/i', $text ) ) $animal = 'cat';
-        elseif ( preg_match( '/\bdog\b/i', $text ) && ! preg_match( '/\bcat\b/i', $text ) ) $animal = 'dog';
+        $animal = pz_xlink_detect_animal( $text );
         $out[] = [
             'post_id' => $found->ID,
             'title'   => get_the_title( $found->ID ),
@@ -74,9 +95,7 @@ function pz_get_tools_for_post( $post_id, $limit = 5 ) {
     $cat_name   = $cats ? $cats[0]->name : '';
     $text       = get_the_title( $post_id ) . ' ' . $cat_name . ' ' . get_post_meta( $post_id, 'rank_math_focus_keyword', true );
     $self_tokens = pz_xlink_tokens( $text );
-    $animal = 'all';
-    if ( preg_match( '/\bcat\b/i', $text ) && ! preg_match( '/\bdog\b/i', $text ) ) $animal = 'cat';
-    elseif ( preg_match( '/\bdog\b/i', $text ) && ! preg_match( '/\bcat\b/i', $text ) ) $animal = 'dog';
+    $animal = pz_xlink_detect_animal( $text );
 
     $scored = [];
     foreach ( pz_get_all_tools() as $t ) {
