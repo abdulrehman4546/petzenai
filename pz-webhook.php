@@ -53,15 +53,24 @@ $src = $root_src . 'wp-content/themes/petzenai-theme/';
 $dst = $root_dst . 'wp-content/themes/petzenai-theme/';
 
 function pz_copy_dir($src, $dst) {
-    @mkdir($dst, 0755, true);
-    foreach (scandir($src) as $file) {
-        if ($file === '.' || $file === '..') continue;
-        if (is_dir("$src$file")) { pz_copy_dir("$src$file/", "$dst$file/"); }
-        else { copy("$src$file", "$dst$file"); }
+    $files = scandir($src);
+    if ($files === false || (!is_dir($dst) && !mkdir($dst, 0755, true) && !is_dir($dst))) {
+        return false;
     }
+
+    $copied = true;
+    foreach ($files as $file) {
+        if ($file === '.' || $file === '..') continue;
+        if (is_dir("$src$file")) {
+            $copied = pz_copy_dir("$src$file/", "$dst$file/") && $copied;
+        } else {
+            $copied = copy("$src$file", "$dst$file") && $copied;
+        }
+    }
+    return $copied;
 }
 
-pz_copy_dir($src, $dst);
+$theme_copied = pz_copy_dir($src, $dst);
 
 // Copy root files — via extracted zip AND direct GitHub raw download as fallback
 $root_files = [
@@ -72,6 +81,7 @@ $raw_base = 'https://raw.githubusercontent.com/abdulrehman4546/petzenai/main/';
 $log = "Deploy log " . date('Y-m-d H:i:s') . "\n";
 $log .= "root_src exists: " . (is_dir($root_src) ? 'YES' : 'NO') . "\n";
 $log .= "root_dst writable: " . (is_writable($root_dst) ? 'YES' : 'NO') . "\n";
+$log .= 'theme copy: ' . ($theme_copied ? 'OK' : 'FAIL') . "\n";
 foreach ($root_files as $f) {
     $src_file = $root_src . $f;
     if (file_exists($src_file)) {
@@ -86,6 +96,23 @@ foreach ($root_files as $f) {
             $log .= "$f: raw-download=FETCH_FAILED\n";
         }
     }
+}
+
+// StackCache clears both the origin and CDN caches. Run it after the new files are in place.
+if ($theme_copied) {
+    try {
+        require_once $root_dst . 'wp-load.php';
+        if (is_callable(['WPStackCache', 'purge'])) {
+            WPStackCache::purge('all');
+            $log .= "StackCache purge: dispatched\n";
+        } else {
+            $log .= "StackCache purge: unavailable\n";
+        }
+    } catch (Throwable $error) {
+        $log .= 'StackCache purge: failed (' . get_class($error) . ")\n";
+    }
+} else {
+    $log .= "StackCache purge: skipped because theme copy failed\n";
 }
 file_put_contents($root_dst . 'pz-deploy-log.txt', $log);
 
