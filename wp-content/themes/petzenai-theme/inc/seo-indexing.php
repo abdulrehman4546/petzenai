@@ -52,23 +52,33 @@ function pz_duplicate_target( $post ) {
 
 /** 301 duplicates to their canonical URL. */
 add_action( 'template_redirect', function () {
-    // These retired paths have live replacements but no WordPress page to redirect.
+    // Pre-restructure URLs (everything used to live at site root before the /tools/ prefix): GSC's
+    // "Not found (404)" report keeps surfacing old root-level paths that Google still has indexed.
+    // Rather than hand-maintain a retired-slug list, redirect any such 404 straight to /tools/<path>/
+    // whenever that page actually exists (covers both registry tools and older standalone /tools/ pages),
+    // falling back to a small alias map for the handful that were renamed outright.
     if ( is_404() && in_array( $_SERVER['REQUEST_METHOD'] ?? '', [ 'GET', 'HEAD' ], true ) ) {
         global $wp;
-        $retired_tools = [
-            'aquarium-filter-guide',
-            'bird-cage-size-calculator',
-            'bird-egg-incubation-guide',
-            'budgie-care-guide',
-            'cat-calorie-calculator',
-            'cat-grain-free-diet-guide',
-            'dog-parasite-prevention-guide',
-            'puppy-health-checklist',
+        $path = trim( (string) ( $wp->request ?? '' ), '/' );
+        // Renamed/merged slugs: old root path => current destination (relative to home_url()).
+        $aliases = [
+            'puppy-vaccination-schedule'          => 'tools/pet-vaccination-schedule/',
+            'what-pet-should-i-get-quiz'          => 'tools/what-pet-should-i-get/',
+            'pet-name-generator'                  => 'tools/ai-pet-name-generator/',
+            'dog-body-language-ai'                => 'tools/dog-body-language-guide/',
+            'how-many-calories-should-a-cat-eat'  => 'tools/cat-calorie-calculator/',
+            'how-much-should-i-feed-my-dog'       => 'blog/how-much-to-feed-dog/',
+            'dog-feeding-chart-by-weight'         => 'tools/pet-food-portion-calculator/',
         ];
-        $path = $wp->request ?? '';
-        if ( in_array( $path, $retired_tools, true ) ) {
-            wp_safe_redirect( home_url( '/tools/' . $path . '/' ), 301 );
-            exit;
+        if ( $path !== '' && strpos( $path, '/' ) === false ) {
+            if ( isset( $aliases[ $path ] ) ) {
+                wp_safe_redirect( home_url( '/' . $aliases[ $path ] ), 301 );
+                exit;
+            }
+            if ( get_page_by_path( 'tools/' . $path ) ) {
+                wp_safe_redirect( home_url( '/tools/' . $path . '/' ), 301 );
+                exit;
+            }
         }
     }
     // Front page reachable at a second URL (e.g. /sample-page/) -> 301 to the root.
