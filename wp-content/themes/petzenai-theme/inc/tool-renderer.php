@@ -316,7 +316,12 @@ function pz_render_tool_page( $tool ) {
 
           <!-- SECTION 2: WHAT IS -->
           <section class="pz-tool-section">
-            <h2>📖 What Is <?php echo $title; ?><?php echo (substr(trim($title), -1) === '?') ? '' : '?'; ?></h2>
+            <?php $what_is_heading = 'pz_what_is_heading_' . ( $tool['calc'] ?? '' ); ?>
+            <?php if ( function_exists( $what_is_heading ) ): ?>
+              <h2><?php echo esc_html( $what_is_heading() ); ?></h2>
+            <?php else: ?>
+              <h2>📖 What Is <?php echo $title; ?><?php echo (substr(trim($title), -1) === '?') ? '' : '?'; ?></h2>
+            <?php endif; ?>
             <?php echo pz_section_what_is($tool); ?>
           </section>
 
@@ -397,10 +402,11 @@ function pz_render_tool_page( $tool ) {
             <?php
             $url   = urlencode(get_permalink());
             $ttl   = urlencode($title);
+            $pin_destination = urlencode( add_query_arg( [ 'utm_source' => 'pinterest', 'utm_medium' => 'organic_social', 'utm_campaign' => 'tool_share' ], get_permalink() ) );
             $socials = [
               ['Facebook','https://www.facebook.com/sharer/sharer.php?u='.$url,'📘'],
               ['Twitter', 'https://twitter.com/intent/tweet?text='.$ttl.'&url='.$url,'🐦'],
-              ['Pinterest','https://pinterest.com/pin/create/button/?url='.$url.'&description='.$ttl,'📌'],
+              ['Pinterest','https://pinterest.com/pin/create/button/?url='.$pin_destination.'&description='.$ttl,'📌'],
             ];
             foreach($socials as $s):
             ?>

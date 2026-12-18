@@ -99,10 +99,11 @@ $read_min = max(1, ceil(str_word_count(strip_tags(get_the_content())) / 200));
         <?php
         $share_url   = urlencode(get_permalink());
         $share_title = urlencode(get_the_title());
+        $pin_destination = urlencode( add_query_arg( [ 'utm_source' => 'pinterest', 'utm_medium' => 'organic_social', 'utm_campaign' => 'article_share' ], get_permalink() ) );
         $socials = [
           ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' . $share_url, '📘'],
           ['Twitter',  'https://twitter.com/intent/tweet?text=' . $share_title . '&url=' . $share_url, '🐦'],
-          ['Pinterest','https://pinterest.com/pin/create/button/?url=' . $share_url . '&description=' . $share_title, '📌'],
+          ['Pinterest','https://pinterest.com/pin/create/button/?url=' . $pin_destination . '&description=' . $share_title, '📌'],
         ];
         foreach($socials as $s): ?>
         <a href="<?php echo esc_url($s[1]); ?>" class="pz-share-btn" target="_blank" rel="noopener noreferrer"

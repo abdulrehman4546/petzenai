@@ -119,6 +119,7 @@ get_header();
 
         <h3 style="font-size:20px;margin:28px 0 8px;color:#0D0D0D">How the site is funded</h3>
         <p>PetZenAI is free to use and does not need an account. The site may show advertising, for example through Google AdSense, and some pages may contain affiliate links, which can earn a commission at no extra cost to you. Advertising does not decide what our tools calculate or what our guides say. See our <a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>" style="color:var(--orange);font-weight:600">Privacy Policy</a> for details on cookies and ads.</p>
+        <p>Pet care brands can <a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" style="color:var(--orange);font-weight:600">contact us about a sponsorship or partnership</a>. Please include your website, the product or service, and the audience you want to reach. Sponsored placements are clearly labeled.</p>
       </div>
     </div>
   </section>

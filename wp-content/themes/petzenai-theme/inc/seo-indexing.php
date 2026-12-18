@@ -52,6 +52,25 @@ function pz_duplicate_target( $post ) {
 
 /** 301 duplicates to their canonical URL. */
 add_action( 'template_redirect', function () {
+    // These retired paths have live replacements but no WordPress page to redirect.
+    if ( is_404() && in_array( $_SERVER['REQUEST_METHOD'] ?? '', [ 'GET', 'HEAD' ], true ) ) {
+        global $wp;
+        $retired_tools = [
+            'aquarium-filter-guide',
+            'bird-cage-size-calculator',
+            'bird-egg-incubation-guide',
+            'budgie-care-guide',
+            'cat-calorie-calculator',
+            'cat-grain-free-diet-guide',
+            'dog-parasite-prevention-guide',
+            'puppy-health-checklist',
+        ];
+        $path = $wp->request ?? '';
+        if ( in_array( $path, $retired_tools, true ) ) {
+            wp_safe_redirect( home_url( '/tools/' . $path . '/' ), 301 );
+            exit;
+        }
+    }
     // Front page reachable at a second URL (e.g. /sample-page/) -> 301 to the root.
     if ( is_front_page() && ! is_paged() ) {
         $path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
@@ -140,9 +159,7 @@ function pz_static_title_override() {
     $q = get_queried_object();
     $map = [ 'ai-pet-name-generator' => 'Pet Name Generator: Ideas for Dogs, Cats & More | PetZenAI',
              'what-pet-should-i-get'  => 'What Pet Should I Get? Free Pet Match Quiz | PetZenAI',
-             // GSC 2026-12-11: 7,547 impressions/28d for "how to train a corn snake" at pos ~7, 0 clicks —
-             // the stored title doesn't mention handling/training even though the page covers it.
-             'corn-snake-care-guide'  => 'Corn Snake Care Guide: Handling, Diet & Setup | PetZenAI' ];
+             'corn-snake-care-guide'  => 'How to Handle a Corn Snake: Care Guide | PetZenAI' ];
     return ( $q && ! empty( $q->post_name ) && isset( $map[ $q->post_name ] ) ) ? $map[ $q->post_name ] : '';
 }
 
@@ -315,7 +332,7 @@ function pz_tool_description( $tool ) {
         'bird-sleep-requirements-guide' => 'How much sleep pet birds need, why 10-12 hours of darkness matters, and signs of sleep deprivation.',
         'bird-feather-plucking-guide' => 'Bird feather plucking causes: behavioral, medical, and environmental triggers, and when to see an avian vet.',
         'finch-care-guide' => 'Finch care guide: why finches need their own flock, aren\'t a handling pet, diet, cage size, and lifespan.',
-        'corn-snake-care-guide' => 'Corn snake care guide: safe handling basics, feeding, enclosure setup, and what makes them a beginner-friendly pet snake.',
+        'corn-snake-care-guide' => 'Help your corn snake get used to gentle handling. Learn how to pick it up, spot stress, and choose when to wait, plus feeding and enclosure basics.',
     ];
     if ( isset( $custom[ $tool['slug'] ] ) ) return $custom[ $tool['slug'] ];
     $title  = trim( preg_replace( '/\s*[:|—-]\s*(Complete|Step[- ]by[- ]Step)?.*$/u', '', $tool['title'] ) ) ?: $tool['title'];

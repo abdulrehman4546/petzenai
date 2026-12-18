@@ -6,13 +6,23 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 function pz_hero_quickanswer_corn_snake_care_guide() { ?>
-    <div class="pz-hero-quickanswer"><strong>Quick answer:</strong> Corn snakes are commonly recommended as a beginner-friendly pet snake mainly because they tend to feed reliably on appropriately sized whole rodent prey, with far fewer of the periodic feeding pauses some other pet snake species show. They tend to have an active, curious temperament, and decades of breeding have produced a wide variety of color and pattern morphs to choose from.</div>
+    <div class="pz-hero-quickanswer"><strong>Quick answer:</strong> Help a corn snake get used to handling by letting it settle in first, lifting it gently with both hands, and keeping sessions short. Give it space if it pulls its head back into a tight S-shape. Wait at least 48 hours after feeding before handling.</div>
 <?php }
+
+function pz_what_is_heading_corn_snake_care_guide() {
+    return 'How to Help a Corn Snake Get Used to Handling';
+}
 
 function pz_what_is_corn_snake_care_guide() {
     ob_start(); ?>
-    <p>Among pet constrictor snakes, the corn snake stands out for a feeding reliability and active temperament that set it apart from a species like the ball python, even though both share the same whole-prey feeding concept. Corn snakes are generally more food-motivated and consistent feeders, which is part of why they're commonly recommended as a beginner-friendly snake alongside their generally active, curious temperament.</p>
-    <p>This guide covers that feeding reliability compared with a ball python's more food-strike-prone pattern, the active and curious temperament corn snakes are known for, and the wide range of color and pattern morphs that breeding has produced in this species.</p>
+    <p>Many corn snakes learn to tolerate calm handling. Start with short, low-stress sessions and let your snake's response guide how often you try.</p>
+    <ol>
+      <li><strong>Let a new snake settle.</strong> Give it about a week in its enclosure before you start routine handling. Set up a secure hiding place so it can retreat.</li>
+      <li><strong>Lift gently with both hands.</strong> Wash your hands, keep other pets out of the room, and scoop from underneath. Support the snake in two places as it moves through your hands.</li>
+      <li><strong>Keep the first sessions short.</strong> Start with a few minutes in a warm room. Put your snake back if it starts struggling or pulls its head back into a tight S-shape.</li>
+      <li><strong>Choose the right time.</strong> Leave at least 48 hours after a meal and postpone handling while your snake is shedding.</li>
+    </ol>
+    <p>For more on handling and enclosure setup, see the <a href="https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake">RSPCA's corn snake care guide</a>.</p>
     <?php return ob_get_clean();
 }
 
@@ -47,7 +57,6 @@ function pz_steps_corn_snake_care_guide() {
         ['title' => 'Provide enrichment that suits an active, curious temperament', 'desc' => 'Since corn snakes tend to be more active and exploratory, an enclosure with some variety to explore suits their temperament well.'],
         ['title' => 'Choose a morph based on appearance preferences, not care differences', 'desc' => 'Color and pattern morphs reflect breeding variety within the species rather than different care requirements.'],
         ['title' => 'Provide a secure hide despite the more active temperament', 'desc' => 'Even an active, curious snake benefits from having a secure spot to retreat into when it wants to.'],
-        ['title' => 'Handle regularly but calmly to match their generally easygoing nature', 'desc' => 'Corn snakes are commonly considered easy to handle as part of why they suit beginners, though gentle, calm handling still applies.'],
     ];
 }
 
@@ -73,6 +82,7 @@ function pz_mistakes_corn_snake_care_guide() {
 
 function pz_faq_corn_snake_care_guide() {
     return [
+        ['Can you train a corn snake to tolerate handling?', 'Many corn snakes get used to short, calm handling sessions once they have settled in. Support the body with both hands and put the snake back if it struggles or pulls into a defensive S-shape.'],
         ['Are corn snakes good for beginners?', 'Yes, they\'re commonly recommended as a more beginner-friendly snake, partly because they\'re generally more consistent feeders than a species like the ball python.'],
         ['Do corn snakes refuse food like ball pythons?', 'Less often — corn snakes are generally more food-motivated and consistent feeders, though occasional refusal can still happen.'],
         ['What temperament do corn snakes have?', 'They tend to be active and curious, which is a genuine contrast with calmer or more secretive species.'],

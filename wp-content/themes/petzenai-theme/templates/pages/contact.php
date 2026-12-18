@@ -100,6 +100,7 @@ $hours2 = esc_html( get_theme_mod('petzenai_contact_hours2', 'Sat–Sun: 10AM–
                       <option value="Pet Health Question">Pet Health Question</option>
                       <option value="Feature Suggestion">Feature Suggestion</option>
                       <option value="Report a Bug">Report a Bug</option>
+                      <option value="Sponsorship or Partnership">Sponsorship or Partnership</option>
                     </select>
                   </div>
                   <div class="pz-field" style="margin-bottom:24px">
