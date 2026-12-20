@@ -24,12 +24,14 @@ function pz_adsense_client() {
     return 'ca-' . $id;
 }
 
-/** Keep ad requests off utility pages and tool pages without dedicated content. */
+/** Keep ad requests off navigation listings, utility pages and tools without dedicated content. */
 function pz_adsense_page_eligible() {
     if ( defined( 'PZ_DISABLE_ADSENSE' ) && PZ_DISABLE_ADSENSE ) return false;
-    if ( is_admin() || is_preview() || is_customize_preview() || is_404() || is_search() ) return false;
-    if ( ! is_page() ) return true;
-    if ( is_page( [ 'contact', 'privacy-policy', 'terms-of-service' ] ) ) return false;
+    if ( is_admin() || is_preview() || is_customize_preview() || is_404() || is_search() || is_feed() ) return false;
+    if ( is_front_page() ) return true;
+    if ( ! is_page() ) return is_singular( 'post' );
+    // Virtual category hubs also resolve to the tools page.
+    if ( is_page( [ 'tools', 'blog', 'contact', 'privacy-policy', 'terms-of-service' ] ) ) return false;
 
     $post = get_queried_object();
     if ( ! $post || empty( $post->post_name ) ) return true;
@@ -39,7 +41,8 @@ function pz_adsense_page_eligible() {
 
     $renderer_prefixes = [ 'calculator' => 'pz_render_calc_', 'checker' => 'pz_render_checker_' ];
     $prefix = $renderer_prefixes[ $tool['type'] ] ?? '';
-    if ( $prefix && $tool['slug'] !== 'pet-cost-calculator' ) {
+    if ( $prefix ) {
+        if ( $tool['slug'] === 'pet-cost-calculator' ) return is_readable( __DIR__ . '/tools/pet-cost-calculator.php' );
         require_once get_template_directory() . '/inc/tool-renderer.php';
         return function_exists( $prefix . ( $tool['calc'] ?? '' ) );
     }

@@ -16,7 +16,7 @@ $pz_cat_content_file = get_template_directory() . '/inc/tool-category-content/' 
 if ( $cat_slug && file_exists( $pz_cat_content_file ) ) require_once $pz_cat_content_file;
 
 $cats      = pz_get_tool_categories();
-$all_tools = pz_get_all_tools();
+$all_tools = pz_get_published_tools();
 
 $show_all  = empty($cat_slug) || ! isset($cats[$cat_slug]);
 $cat_info  = $show_all ? null : $cats[$cat_slug];

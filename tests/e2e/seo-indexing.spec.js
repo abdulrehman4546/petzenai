@@ -36,3 +36,20 @@ test('homepage and tools hub are not redirected away', async ({ request }) => {
   expect((await request.get('', { maxRedirects: 0 })).status()).toBe(200);
   expect((await request.get('tools/', { maxRedirects: 0 })).status()).toBe(200);
 });
+
+test('blog pagination has its own canonical and virtual hubs do not claim a new date on each visit', async ({ page, request }) => {
+  await page.goto('blog/page/2/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/blog\/page\/2\/$/);
+  const hubs = await request.get('pz-sitemap-hubs.xml');
+  expect(hubs.status()).toBe(200);
+  expect(await hubs.text()).not.toContain('<lastmod>');
+});
+
+test('public tool directories and blog links skip unpublished or missing tool pages', async ({ page }) => {
+  await page.goto('tools/bird-care/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('a[href$="/tools/budgie-care-guide/"]').first()).toBeAttached();
+  await expect(page.locator('a[href$="/tools/budgie-gender-age-checker/"]')).toHaveCount(0);
+  await page.goto('blog/cat-breathing-fast-heavy/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('a[href$="/tools/pet-first-aid-guide/"]')).toHaveCount(0);
+  await expect(page.locator('a[href$="/tools/cat-first-aid-guide/"]').first()).toBeAttached();
+});

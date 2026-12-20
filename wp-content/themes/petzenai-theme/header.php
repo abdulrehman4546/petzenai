@@ -28,7 +28,7 @@
       $pz_counts = [];
       require_once get_template_directory() . '/inc/tool-registry.php';
       if ( function_exists('pz_get_tool_categories') && function_exists('pz_get_all_tools') ) {
-          foreach ( pz_get_all_tools() as $t ) { $pz_counts[ $t['cat'] ] = ( $pz_counts[ $t['cat'] ] ?? 0 ) + 1; }
+          foreach ( pz_get_published_tools() as $t ) { $pz_counts[ $t['cat'] ] = ( $pz_counts[ $t['cat'] ] ?? 0 ) + 1; }
           foreach ( pz_get_tool_categories() as $slug => $c ) {
               if ( ! empty( $pz_counts[ $slug ] ) ) { $pz_nav_cats[ $slug ] = $c; }
           }

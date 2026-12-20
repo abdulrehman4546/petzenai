@@ -4,8 +4,8 @@
  *
  * - Publisher: Rank Math's "#person" node (["Person","Organization"] named "petzenai", no logo) becomes one
  *   Organization "PetZenAI" (#organization) with logo and support email; all references are re-pointed.
- * - Tool pages: drop the generic "Article" node. Tools with their own calculator/content ('calc' key in the
- *   registry) get a WebApplication node as the page's main entity; the others stay a plain WebPage.
+ * - Tool pages: drop the generic "Article" node. Verified calculator and checker widgets get a
+ *   WebApplication node as the page's main entity; written guides stay plain WebPages.
  *   WebPage.breadcrumb points at the BreadcrumbList JSON-LD printed by inc/tool-renderer.php.
  * - /blog/, /about/, /contact/: WebPage type CollectionPage / AboutPage / ContactPage, no "Article" node.
  * - Blog posts: BreadcrumbList (Home > Blog > Post) added to the graph and linked from WebPage.breadcrumb.
@@ -47,7 +47,7 @@ function pz_schema_repoint( $node, $from, $to ) {
  *
  * @param array $data Rank Math graph, keyed ('publisher', 'WebSite', 'WebPage', 'ProfilePage', 'richSnippet', ...).
  * @param array $ctx  home (site root URL with trailing slash), kind (post|tool|blog|about|contact|front|other),
- *                    logo (url[,width,height]), email, tool (registry row or null), tool_desc, post_title.
+ *                    logo (url[,width,height]), email, tool (registry row or null), tool_is_app, tool_desc, post_title.
  */
 function pz_schema_transform( $data, $ctx ) {
     if ( ! is_array( $data ) ) return $data;
@@ -104,7 +104,7 @@ function pz_schema_transform( $data, $ctx ) {
         unset( $data['richSnippet'], $data['ProfilePage'] );
         $data['WebPage']['breadcrumb'] = [ '@id' => $page_url . '#breadcrumb' ];
         $tool = $ctx['tool'] ?? null;
-        if ( $tool && ! empty( $tool['calc'] ) && empty( $tool['guide_only'] ) ) {
+        if ( $tool && ! empty( $ctx['tool_is_app'] ) ) {
             $app = [
                 '@type'               => 'WebApplication',
                 '@id'                 => $page_url . '#app',
@@ -147,6 +147,18 @@ function pz_schema_transform( $data, $ctx ) {
     return $data;
 }
 
+/** A content hook or a guide card alone does not make a page an application. */
+function pz_schema_tool_is_application( $tool ) {
+    if ( ! empty( $tool['guide_only'] ) ) return false;
+    $prefixes = [ 'calculator' => 'pz_render_calc_', 'checker' => 'pz_render_checker_' ];
+    $prefix = $prefixes[ $tool['type'] ] ?? '';
+    if ( $prefix === '' ) return false;
+    if ( $tool['slug'] === 'pet-cost-calculator' ) return is_readable( __DIR__ . '/tools/pet-cost-calculator.php' );
+
+    require_once get_template_directory() . '/inc/tool-renderer.php';
+    return function_exists( $prefix . ( $tool['calc'] ?? '' ) );
+}
+
 /** Build the context for the current request. */
 function pz_schema_context() {
     $ctx = [
@@ -156,6 +168,7 @@ function pz_schema_context() {
         'email'      => sanitize_email( (string) get_theme_mod( 'petzenai_contact_email', 'support@petzenai.com' ) ) ?: 'support@petzenai.com',
         'tool'       => null,
         'tool_desc'  => '',
+        'tool_is_app' => false,
         'post_title' => '',
     ];
     if ( is_front_page() ) {
@@ -172,7 +185,8 @@ function pz_schema_context() {
             if ( isset( $tools[ $q->post_name ] ) && ! pz_current_hub() ) {
                 $ctx['kind'] = 'tool';
                 $ctx['tool'] = $tools[ $q->post_name ];
-                if ( ! empty( $ctx['tool']['calc'] ) ) {
+                $ctx['tool_is_app'] = pz_schema_tool_is_application( $ctx['tool'] );
+                if ( $ctx['tool_is_app'] ) {
                     // Same text as the page's meta description (Paper applies rank_math/frontend/description,
                     // where inc/seo-indexing.php replaces templated boilerplate).
                     $desc = class_exists( '\\RankMath\\Paper\\Paper' ) ? (string) \RankMath\Paper\Paper::get()->get_description() : '';

@@ -112,7 +112,7 @@ function pz_get_related_tools( $slug, $cat, $limit = 4, $cross = false ) {
     $key = $slug . '|' . $limit . '|' . (int) $cross;
     if ( isset( $cache[ $key ] ) ) return $cache[ $key ];
 
-    $all  = pz_get_all_tools();
+    $all  = pz_get_published_tools();
     $self = null; $self_idx = 0; $cat_pos = []; $n = 0;
     foreach ( $all as $i => $t ) {
         if ( $t['cat'] === $cat ) { $cat_pos[ $t['slug'] ] = $n++; }
@@ -156,7 +156,7 @@ function pz_get_sibling_categories( $cat ) {
     if ( ! isset( $cats[ $cat ] ) ) return [];
     $animal = $cats[ $cat ]['animal'];
     $counts = [];
-    foreach ( pz_get_all_tools() as $t ) { $counts[ $t['cat'] ] = ( $counts[ $t['cat'] ] ?? 0 ) + 1; }
+    foreach ( pz_get_published_tools() as $t ) { $counts[ $t['cat'] ] = ( $counts[ $t['cat'] ] ?? 0 ) + 1; }
     $out = [];
     foreach ( $cats as $slug => $c ) {
         if ( $slug === $cat || empty( $counts[ $slug ] ) ) continue;

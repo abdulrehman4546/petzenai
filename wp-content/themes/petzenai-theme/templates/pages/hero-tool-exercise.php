@@ -1,90 +1,167 @@
-<?php /** Template Name: 🏃 Hero Tool — Exercise Calculator */ if(!defined('ABSPATH')) exit; get_header(); ?>
-<style><?php include get_template_directory().'/templates/pages/hero-tool-shared.css.php'; ?></style>
+<?php /** Template Name: 🏃 Hero Tool — Exercise Planner */ if ( ! defined( 'ABSPATH' ) ) exit; get_header(); ?>
+<style>
+<?php include get_template_directory() . '/templates/pages/hero-tool-shared.css.php'; ?>
+.ht-exercise-note{margin:0 28px 20px;color:#505050;line-height:1.5}
+.ht-exercise-result{margin-top:16px}
+.ht-exercise-info{font-size:13px;color:#555;line-height:1.6}
+@media(max-width:600px){.ht-exercise-note{margin:0 16px 16px}}
+@media print{.ht-exercise-form{display:none!important}}
+</style>
 <main class="ht-page">
-<?php include get_template_directory().'/templates/pages/hero-tool-breadcrumb.php'; ?>
+<?php include get_template_directory() . '/templates/pages/hero-tool-breadcrumb.php'; ?>
 <section class="ht-hero" style="background:linear-gradient(135deg,#0D0D1A,#0a2a1a)">
-  <span class="ht-hero-icon">🏃</span>
-  <h1>Pet Exercise <span>Calculator</span></h1>
-  <p>Discover exactly how much daily exercise your pet needs based on breed, age, weight, and health status.</p>
-  <div class="ht-badges"><span class="ht-badge green">✅ No Sign-Up</span><span class="ht-badge blue">🐕 Breed-Specific</span><span class="ht-badge orange">⚡ Instant</span></div>
+  <span class="ht-hero-icon" aria-hidden="true">🏃</span>
+  <h1>Pet Exercise <span>Planner</span></h1>
+  <p>Build a weekly walk or play schedule using the amount of activity your healthy dog or cat already handles comfortably.</p>
 </section>
 <div class="ht-main">
   <div class="ht-tool-wrap">
-    <div class="ht-tool-header"><h2>🏃 Calculate Daily Exercise Needs</h2><p>Personalized activity plan for your pet</p></div>
-    <div class="ht-grid">
-      <div class="ht-field"><label>Pet Type</label>
-        <select id="ht_species" class="ht-select"><option value="dog">🐕 Dog</option><option value="cat">🐱 Cat</option></select>
+    <div class="ht-tool-header">
+      <h2>Plan weekly walks or play</h2>
+      <p>The planner totals your schedule. It does not estimate how much exercise your pet needs.</p>
+    </div>
+    <form class="ht-exercise-form" id="ht-exercise-form" aria-describedby="ht-exercise-note">
+      <div class="ht-grid">
+        <div class="ht-field">
+          <label for="ht-species">Pet</label>
+          <select id="ht-species" class="ht-select">
+            <option value="dog">Dog</option>
+            <option value="cat">Cat</option>
+          </select>
+        </div>
+        <div class="ht-field">
+          <label for="ht-activity-status">Activity restrictions</label>
+          <select id="ht-activity-status" class="ht-select">
+            <option value="healthy">Healthy, with no known exercise restrictions</option>
+            <option value="recovering">Recovering from illness, injury or surgery</option>
+            <option value="concern">Health concern, weight concern or unsure</option>
+          </select>
+        </div>
+        <div class="ht-field">
+          <label for="ht-session-minutes">Minutes per session</label>
+          <input id="ht-session-minutes" class="ht-input" type="number" min="1" max="180" step="1" inputmode="numeric" required>
+        </div>
+        <div class="ht-field">
+          <label for="ht-daily-sessions">Sessions per active day</label>
+          <input id="ht-daily-sessions" class="ht-input" type="number" min="1" max="12" step="1" inputmode="numeric" required>
+        </div>
+        <div class="ht-field">
+          <label for="ht-active-days">How many days to plan</label>
+          <input id="ht-active-days" class="ht-input" type="number" min="1" max="7" step="1" inputmode="numeric" required>
+        </div>
       </div>
-      <div class="ht-field"><label>Breed Energy Level</label>
-        <select id="ht_breed_energy" class="ht-select">
-          <option value="low">Low Energy (Basset, Bulldog)</option>
-          <option value="medium" selected>Medium Energy (Lab, Beagle)</option>
-          <option value="high">High Energy (Border Collie, Husky)</option>
-          <option value="very_high">Very High (Jack Russell, Vizsla)</option>
-        </select>
+      <p class="ht-exercise-note" id="ht-exercise-note">Enter a routine you already use or one agreed with your veterinarian. For puppies, kittens and senior pets, ask whether changes are appropriate for their age and health.</p>
+      <noscript><p class="ht-exercise-note">Enable JavaScript to total the schedule. The activity guidance on this page is available without JavaScript.</p></noscript>
+      <button type="submit" class="ht-btn" id="ht-exercise-submit">Build my schedule</button>
+    </form>
+    <div class="ht-exercise-result" id="ht-exercise-result" aria-live="polite" aria-atomic="true">
+      <div id="ht-exercise-vet" class="ht-result-box" hidden>
+        <div class="ht-result-tips">
+          <h3>Ask your veterinarian before planning exercise</h3>
+          <p>Follow any activity restrictions your veterinarian has already given. Ask them what type of movement is suitable and when your pet can return to its usual routine.</p>
+        </div>
       </div>
-      <div class="ht-field"><label>Age</label>
-        <div class="ht-chips"><button class="ht-chip" data-val="puppy" onclick="htChip(this,'age_stage')">Puppy</button><button class="ht-chip active" data-val="adult" onclick="htChip(this,'age_stage')">Adult</button><button class="ht-chip" data-val="senior" onclick="htChip(this,'age_stage')">Senior</button></div>
-        <input type="hidden" id="ht_age_stage" value="adult">
-      </div>
-      <div class="ht-field"><label>Health Status</label>
-        <select id="ht_health" class="ht-select"><option value="healthy">✅ Healthy</option><option value="overweight">⚖️ Overweight</option><option value="joint">🦴 Joint Issues</option><option value="recovering">💊 Recovering from Illness</option></select>
+      <div id="ht-exercise-plan" class="ht-result-box" hidden>
+        <div class="ht-result-top">
+          <div class="ht-result-num"><span id="ht-total-minutes"></span><span class="ht-result-unit"> min</span></div>
+          <div class="ht-result-label">Total time you planned for the week</div>
+        </div>
+        <div class="ht-result-cells">
+          <div class="ht-cell"><div class="ht-cell-n" id="ht-display-days"></div><div class="ht-cell-l">Days planned</div></div>
+          <div class="ht-cell"><div class="ht-cell-n" id="ht-display-sessions"></div><div class="ht-cell-l">Sessions per active day</div></div>
+          <div class="ht-cell"><div class="ht-cell-n" id="ht-display-length"></div><div class="ht-cell-l">Minutes per session</div></div>
+          <div class="ht-cell"><div class="ht-cell-n" id="ht-display-total-sessions"></div><div class="ht-cell-l">Total sessions</div></div>
+        </div>
+        <div class="ht-result-tips">
+          <div id="ht-dog-checklist" hidden>
+            <h3>Dog walk checklist</h3>
+            <ul>
+              <li>Choose a familiar route at a time of day with comfortable weather.</li>
+              <li>Bring water and leave time for breaks and sniffing.</li>
+              <li>Keep a note of the route, time, and how your dog responded.</li>
+            </ul>
+          </div>
+          <div id="ht-cat-checklist" hidden>
+            <h3>Cat play checklist</h3>
+            <ul>
+              <li>Use a toy your cat can stalk, chase and catch.</li>
+              <li>Supervise play with wand toys or string and put them away afterward.</li>
+              <li>Let your cat take breaks or end the session when it loses interest.</li>
+            </ul>
+          </div>
+          <button type="button" class="ht-print-btn" id="ht-print-exercise-plan">Print this schedule</button>
+        </div>
       </div>
     </div>
-    <button class="ht-btn" onclick="htCalcExercise()">🏃 Get Exercise Plan — Free</button>
-    <div id="ht-result" style="display:none"></div>
   </div>
-  <div class="ht-info-wrap">
-    <div class="ht-info-card"><h3>⚠️ Under vs Over Exercise</h3><ul>
-      <li><strong>Too little:</strong> Obesity, boredom, destructive behavior</li>
-      <li><strong>Too much:</strong> Joint damage, exhaustion, injury</li>
-      <li>Puppies need short, frequent sessions — not long runs</li>
-    </ul></div>
-    <div class="ht-info-card"><h3>🎯 Exercise Types</h3><ul>
-      <li><strong>Walking:</strong> Best for all fitness levels</li>
-      <li><strong>Fetch/Play:</strong> Mental + physical stimulation</li>
-      <li><strong>Swimming:</strong> Great for joint issues</li>
-      <li><strong>Mental exercise:</strong> Puzzle toys count!</li>
-    </ul></div>
-    <div class="ht-related"><h3>🔗 Related Tools</h3>
-      <a href="<?php echo home_url('/tools/pet-food-portion-calculator/'); ?>" class="ht-rel-link">🍽️ Food Portion Calculator →</a>
-      <a href="<?php echo home_url('/tools/pet-age-calculator/'); ?>" class="ht-rel-link">🎂 Pet Age Calculator →</a>
+  <aside class="ht-info-wrap" aria-label="Activity guidance and related resources">
+    <div class="ht-info-card ht-exercise-info">
+      <h3>What to track</h3>
+      <p>Write down the date, the activity, the time spent, and how your pet responded. Use that record to discuss changes with your veterinarian.</p>
     </div>
-  </div>
+    <div class="ht-info-card">
+      <h3>Sources and further reading</h3>
+      <ul>
+        <li><a href="https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/puppies-dogs/how-much-exercise-does-your-dog-need">PDSA guide to dog exercise</a></li>
+        <li><a href="https://avma.org/resources/pet-owners/petcare/run-spot-run">AVMA guidance on walking and running with a dog</a></li>
+        <li><a href="https://www.cats.org.uk/help-and-advice/cat-behaviour/cats-and-play">Cats Protection guide to playing with a cat</a></li>
+      </ul>
+    </div>
+    <div class="ht-related">
+      <h3>Related Tools</h3>
+      <a href="<?php echo esc_url( home_url( '/tools/pet-food-portion-calculator/' ) ); ?>" class="ht-rel-link">Food Portion Calculator →</a>
+      <a href="<?php echo esc_url( home_url( '/tools/pet-age-calculator/' ) ); ?>" class="ht-rel-link">Pet Age Calculator →</a>
+    </div>
+  </aside>
 </div>
 <script>
-function htChip(el,field){el.closest('.ht-chips').querySelectorAll('.ht-chip').forEach(function(c){c.classList.remove('active')});el.classList.add('active');var inp=document.getElementById('ht_'+field);if(inp)inp.value=el.dataset.val;}
-function htCalcExercise(){
-  var energy=document.getElementById('ht_breed_energy').value;
-  var stage=document.getElementById('ht_age_stage').value;
-  var health=document.getElementById('ht_health').value;
-  var species=document.getElementById('ht_species').value;
-  var res=document.getElementById('ht-result');
-  var base={low:30,medium:60,high:90,very_high:120}[energy]||60;
-  var sm={puppy:0.5,adult:1,senior:0.7}[stage]||1;
-  var hm={healthy:1,overweight:0.8,joint:0.6,recovering:0.3}[health]||1;
-  if(species==='cat') base=20;
-  var mins=Math.round(base*sm*hm);
-  var walks=health==='recovering'?1:stage==='puppy'?3:2;
-  var activities=species==='dog'?['Daily walks ('+Math.round(mins/walks)+' min each)','Off-leash play in yard or park','Fetch or tug-of-war games','Mental stimulation with puzzle toys','Socialization with other dogs']
-    :['Interactive play sessions with wand toys','Window perches for mental stimulation','Puzzle feeders for mental exercise','Climbing trees/cat towers','Laser pointer sessions (5 min max)'];
-  var actHtml=activities.slice(0,4).map(function(a){return '<li>'+a+'</li>';}).join('');
-  res.style.display='block';
-  res.innerHTML='<div class="ht-result-box">'
-    +'<div class="ht-result-top" style="background:linear-gradient(135deg,#1B5E20,#2E7D32)">'
-    +'<div style="font-size:13px;opacity:.7;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">Daily Exercise Recommendation</div>'
-    +'<div class="ht-result-num">'+mins+'<span class="ht-result-unit"> min/day</span></div>'
-    +'<div class="ht-result-label">'+walks+' session'+(walks>1?'s':'')+' recommended</div>'
-    +'</div>'
-    +'<div class="ht-result-cells">'
-    +'<div class="ht-cell"><div class="ht-cell-n">'+mins+'</div><div class="ht-cell-l">Min/Day</div></div>'
-    +'<div class="ht-cell"><div class="ht-cell-n">'+walks+'x</div><div class="ht-cell-l">Sessions</div></div>'
-    +'<div class="ht-cell"><div class="ht-cell-n">'+Math.round(mins/walks)+'</div><div class="ht-cell-l">Min/Session</div></div>'
-    +'<div class="ht-cell"><div class="ht-cell-n">'+Math.round(mins*7/60)+'h</div><div class="ht-cell-l">Per Week</div></div>'
-    +'</div>'
-    +'<div class="ht-result-tips"><h4>📋 Recommended Activities</h4><ul>'+actHtml+'</ul></div>'
-    +'<button onclick="window.print()" class="ht-print-btn">📥 Save Exercise Plan</button>'
-    +'</div>';
-}
+(function () {
+  var form = document.getElementById('ht-exercise-form');
+  var species = document.getElementById('ht-species');
+  var activityStatus = document.getElementById('ht-activity-status');
+  var minutes = document.getElementById('ht-session-minutes');
+  var sessions = document.getElementById('ht-daily-sessions');
+  var days = document.getElementById('ht-active-days');
+  var submit = document.getElementById('ht-exercise-submit');
+  var plan = document.getElementById('ht-exercise-plan');
+  var vetNote = document.getElementById('ht-exercise-vet');
+
+  function updateAvailability() {
+    var hasRestriction = activityStatus.value !== 'healthy';
+    [minutes, sessions, days, submit].forEach(function (field) {
+      field.disabled = hasRestriction;
+    });
+    plan.hidden = true;
+    vetNote.hidden = !hasRestriction;
+  }
+
+  form.addEventListener('input', function () {
+    plan.hidden = true;
+  });
+  activityStatus.addEventListener('change', updateAvailability);
+  updateAvailability();
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (activityStatus.value !== 'healthy' || !form.reportValidity()) {
+      updateAvailability();
+      return;
+    }
+
+    var totalSessions = sessions.valueAsNumber * days.valueAsNumber;
+    document.getElementById('ht-total-minutes').textContent = minutes.valueAsNumber * totalSessions;
+    document.getElementById('ht-display-days').textContent = days.valueAsNumber;
+    document.getElementById('ht-display-sessions').textContent = sessions.valueAsNumber;
+    document.getElementById('ht-display-length').textContent = minutes.valueAsNumber;
+    document.getElementById('ht-display-total-sessions').textContent = totalSessions;
+    document.getElementById('ht-dog-checklist').hidden = species.value !== 'dog';
+    document.getElementById('ht-cat-checklist').hidden = species.value !== 'cat';
+    plan.hidden = false;
+  });
+
+  document.getElementById('ht-print-exercise-plan').addEventListener('click', function () {
+    window.print();
+  });
+})();
 </script>
 <?php get_footer(); ?>

@@ -21,6 +21,21 @@ function pz_get_tool_categories() {
     ];
 }
 
+/** Tools with a published page at /tools/<slug>/. The registry also holds work in progress. */
+function pz_get_published_tools() {
+    static $tools = null;
+    if ( $tools !== null ) return $tools;
+
+    $parent = get_page_by_path( 'tools' );
+    if ( ! $parent || $parent->post_status !== 'publish' ) return $tools = [];
+
+    $pages = get_pages( [ 'parent' => $parent->ID, 'hierarchical' => false, 'post_status' => 'publish' ] );
+    $published = array_fill_keys( wp_list_pluck( $pages, 'post_name' ), true );
+    return $tools = array_values( array_filter( pz_get_all_tools(), static function ( $tool ) use ( $published ) {
+        return isset( $published[ $tool['slug'] ] );
+    } ) );
+}
+
 function pz_get_all_tools() {
     return [
         // ═══════════════════════════════════════════
@@ -229,7 +244,7 @@ function pz_get_all_tools() {
         // ═══════════════════════════════════════════
         // FISH & AQUARIUM (20)
         // ═══════════════════════════════════════════
-        ['slug'=>'aquarium-size-calculator','title'=>'Fish Tank Size Calculator: Gallons Per Fish','cat'=>'fish-aquarium','animal'=>'fish','type'=>'guide','kw'=>'fish tank size calculator','icon'=>'🐠','calc'=>'aquarium_size_calculator'],
+        ['slug'=>'aquarium-size-calculator','title'=>'Fish Tank Size Guide: Space and Stocking','cat'=>'fish-aquarium','animal'=>'fish','type'=>'guide','kw'=>'fish tank size guide','icon'=>'🐠','calc'=>'aquarium_size_calculator'],
         ['slug'=>'fish-feeding-guide','title'=>'How Much to Feed Fish: Feeding Guide','cat'=>'fish-aquarium','animal'=>'fish','type'=>'guide','kw'=>'how much to feed fish','icon'=>'🐡','calc'=>'fish_feeding_guide'],
         ['slug'=>'aquarium-water-temperature-guide','title'=>'Aquarium Water Temperature Guide by Fish Type','cat'=>'fish-aquarium','animal'=>'fish','type'=>'guide','kw'=>'aquarium water temperature guide','icon'=>'🌡️','calc'=>'aquarium_water_temperature_guide'],
         ['slug'=>'aquarium-ph-guide','title'=>'Aquarium pH Levels: Complete Guide','cat'=>'fish-aquarium','animal'=>'fish','type'=>'guide','kw'=>'aquarium ph guide','icon'=>'🧪','calc'=>'aquarium_ph_guide'],
@@ -260,7 +275,7 @@ function pz_get_all_tools() {
         ['slug'=>'turtle-care-guide','title'=>'Pet Turtle Care Guide: Tank, Diet & Health','cat'=>'reptile-care','animal'=>'reptile','type'=>'guide','kw'=>'pet turtle care guide','icon'=>'🐢','calc'=>'turtle_care_guide'],
         ['slug'=>'reptile-temperature-guide','title'=>'Reptile Temperature & Humidity Guide','cat'=>'reptile-care','animal'=>'reptile','type'=>'guide','kw'=>'reptile temperature humidity guide','icon'=>'🌡️','calc'=>'reptile_temperature_guide'],
         ['slug'=>'reptile-uvb-lighting-guide','title'=>'Reptile UVB Lighting Guide: Types & Schedule','cat'=>'reptile-care','animal'=>'reptile','type'=>'guide','kw'=>'reptile uvb lighting guide','icon'=>'💡','calc'=>'reptile_uvb_lighting_guide'],
-        ['slug'=>'reptile-feeding-calculator','title'=>'Reptile Feeding Calculator & Schedule','cat'=>'reptile-care','animal'=>'reptile','type'=>'guide','kw'=>'reptile feeding calculator','icon'=>'🦗','calc'=>'reptile_feeding_calculator'],
+        ['slug'=>'reptile-feeding-calculator','title'=>'Reptile Feeding Guide: Foods and Schedules','cat'=>'reptile-care','animal'=>'reptile','type'=>'guide','kw'=>'reptile feeding guide','icon'=>'🦗','calc'=>'reptile_feeding_calculator'],
         ['slug'=>'reptile-health-checker','title'=>'Reptile Health: Warning Signs to Watch For','cat'=>'reptile-care','animal'=>'reptile','type'=>'guide','kw'=>'reptile illness warning signs','icon'=>'🔬','calc'=>'reptile_health_checker','guide_only'=>true],
         ['slug'=>'iguana-care-guide','title'=>'Green Iguana Care Guide: Housing & Diet','cat'=>'reptile-care','animal'=>'reptile','type'=>'guide','kw'=>'green iguana care guide','icon'=>'🦎','calc'=>'iguana_care_guide'],
         ['slug'=>'chameleon-care-guide','title'=>'Chameleon Care Guide: Humidity & Feeding','cat'=>'reptile-care','animal'=>'reptile','type'=>'guide','kw'=>'chameleon care guide','icon'=>'🦎','calc'=>'chameleon_care_guide'],

@@ -102,7 +102,7 @@ add_filter( 'rank_math/sitemap/entry', function ( $url, $type, $object ) {
 
 /** Advertise a sitemap of tool-category hub pages (they are virtual routes, so Rank Math can't see them). */
 add_filter( 'rank_math/sitemap/index', function ( $xml ) {
-    return $xml . '<sitemap><loc>' . esc_url( home_url( '/pz-sitemap-hubs.xml' ) ) . '</loc><lastmod>' . gmdate( 'c' ) . '</lastmod></sitemap>';
+    return $xml . '<sitemap><loc>' . esc_url( home_url( '/pz-sitemap-hubs.xml' ) ) . '</loc></sitemap>';
 } );
 
 /** Serve the hubs sitemap and the IndexNow key file before WordPress routes the request. */
@@ -120,13 +120,12 @@ add_action( 'init', function () {
     if ( $path === 'pz-sitemap-hubs.xml' ) {
         require_once get_template_directory() . '/inc/tool-registry.php';
         $counts = [];
-        foreach ( pz_get_all_tools() as $t ) { $counts[ $t['cat'] ] = true; }
-        $lastmod = gmdate( 'c' );
+        foreach ( pz_get_published_tools() as $t ) { $counts[ $t['cat'] ] = true; }
         header( 'Content-Type: application/xml; charset=utf-8' );
         header( 'X-Robots-Tag: noindex, follow' );
         echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
         foreach ( array_keys( $counts ) as $slug ) {
-            echo '<url><loc>' . esc_url( home_url( '/tools/' . $slug . '/' ) ) . '</loc><lastmod>' . $lastmod . '</lastmod></url>' . "\n";
+            echo '<url><loc>' . esc_url( home_url( '/tools/' . $slug . '/' ) ) . '</loc></url>' . "\n";
         }
         echo '</urlset>';
         exit;
@@ -148,7 +147,7 @@ function pz_current_hub() {
     require_once get_template_directory() . '/inc/tool-registry.php';
     $cats = pz_get_tool_categories();
     if ( ! isset( $cats[ $slug ] ) ) return $cache[ $slug ] = null;
-    $tools = array_values( array_filter( pz_get_all_tools(), function ( $t ) use ( $slug ) { return $t['cat'] === $slug; } ) );
+    $tools = array_values( array_filter( pz_get_published_tools(), function ( $t ) use ( $slug ) { return $t['cat'] === $slug; } ) );
     if ( ! $tools ) return $cache[ $slug ] = null;
     $types = [];
     foreach ( $tools as $t ) { $types[ $t['type'] ] = ( $types[ $t['type'] ] ?? 0 ) + 1; }
@@ -163,9 +162,24 @@ function pz_trim_chars( $text, $max ) {
     return rtrim( mb_substr( $cut, 0, mb_strrpos( $cut, ' ' ) ?: $max - 1 ), " ,;:-—" ) . '…';
 }
 
-/** Pages whose stored SEO title still carries an inaccurate claim ("AI"); the tool is a random name picker, not AI. */
+/** Updated metadata for pages whose purpose has changed from the stored WordPress text. */
+function pz_revised_page_metadata() {
+    if ( ! is_page() || ! ( $post = get_queried_object() ) ) return null;
+    $pages = [
+        'pet-age-calculator' => [ 'Pet Age Calculator in Human Years', 'Compare an adult cat or medium-sized dog’s age with the AVMA reference chart for ages 1 to 16 years.' ],
+        'pet-exercise-calculator' => [ 'Pet Exercise Planner', 'Add up the time your healthy dog already spends walking or your cat spends playing, and make a daily activity plan.' ],
+        'pet-vaccination-schedule' => [ 'Pet Vaccination Record Planner', 'Use the date your veterinary clinic gave you to create a calendar reminder for your dog or cat’s vaccination follow-up.' ],
+        'aquarium-size-calculator' => [ 'Fish Tank Size Guide: Space and Stocking', 'Choose an aquarium by adult fish size, swimming space, group needs and filtration.' ],
+        'reptile-feeding-calculator' => [ 'Reptile Feeding Guide: Foods and Schedules', 'Learn why food and feeding frequency vary by reptile species and how to track feeding and changes in appetite.' ],
+        'guinea-pig-food-calculator' => [ 'Guinea Pig Feeding Guide: Hay, Pellets and Greens', 'Plan a guinea pig diet around hay, measured pellets, leafy greens and sources of vitamin C.' ],
+    ];
+    return $pages[ $post->post_name ] ?? null;
+}
+
+/** Replace stale titles when page content no longer supports the old promise. */
 function pz_static_title_override() {
     if ( ! is_page() ) return '';
+    if ( $metadata = pz_revised_page_metadata() ) return $metadata[0] . ' | PetZenAI';
     $q = get_queried_object();
     $map = [ 'ai-pet-name-generator' => 'Pet Name Generator: Ideas for Dogs, Cats & More | PetZenAI',
              'what-pet-should-i-get'  => 'What Pet Should I Get? Free Pet Match Quiz | PetZenAI',
@@ -241,6 +255,7 @@ add_filter( 'rank_math/frontend/title', function ( $title ) {
 
 add_filter( 'rank_math/frontend/description', function ( $desc ) {
     $desc = pz_scrub_claims( (string) $desc ); // stored descriptions can still carry old claims
+    if ( $metadata = pz_revised_page_metadata() ) return $metadata[1];
     if ( ( $ov = pz_current_tool_override() ) && $ov['description'] !== '' ) return $ov['description'];
     if ( $hub = pz_current_hub() ) {
         $sing = [ 'calculator', 'guide', 'checker', 'tracker' ];
@@ -263,6 +278,10 @@ add_filter( 'rank_math/frontend/description', function ( $desc ) {
 }, 20 );
 
 add_filter( 'rank_math/frontend/canonical', function ( $canonical ) {
+    if ( is_home() || is_page( 'blog' ) ) {
+        $page = max( (int) get_query_var( 'paged' ), (int) get_query_var( 'page' ) );
+        if ( $page > 1 ) return strtok( get_pagenum_link( $page, false ), '?' );
+    }
     $hub = pz_current_hub();
     return $hub ? $hub['url'] : $canonical;
 }, 20 );
@@ -487,6 +506,12 @@ add_action( 'wp_head', function () {
 /** Social descriptions and site name: same claim scrub as the meta description, brand spelled "PetZenAI". */
 foreach ( [ 'rank_math/opengraph/facebook/og_description', 'rank_math/opengraph/twitter/twitter_description', 'rank_math/opengraph/facebook/og_title', 'rank_math/opengraph/twitter/twitter_title' ] as $pz_og ) {
     add_filter( $pz_og, 'pz_scrub_claims', 30 );
+}
+foreach ( [ 'rank_math/opengraph/facebook/og_description', 'rank_math/opengraph/twitter/twitter_description' ] as $pz_og_desc ) {
+    add_filter( $pz_og_desc, function ( $description ) {
+        $metadata = pz_revised_page_metadata();
+        return $metadata ? $metadata[1] : $description;
+    }, 20 );
 }
 add_filter( 'rank_math/opengraph/facebook/og_site_name', function ( $name ) {
     return strtolower( (string) $name ) === 'petzenai' ? 'PetZenAI' : $name;

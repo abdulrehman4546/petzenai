@@ -56,7 +56,7 @@
     <?php
     require_once get_template_directory() . '/inc/tool-registry.php';
     $pz_f_counts = [];
-    foreach ( pz_get_all_tools() as $pz_ft ) { $pz_f_counts[ $pz_ft['cat'] ] = ( $pz_f_counts[ $pz_ft['cat'] ] ?? 0 ) + 1; }
+    foreach ( pz_get_published_tools() as $pz_ft ) { $pz_f_counts[ $pz_ft['cat'] ] = ( $pz_f_counts[ $pz_ft['cat'] ] ?? 0 ) + 1; }
     ?>
     <nav class="footer-cats" aria-label="Browse tools by category">
       <h4 class="footer-col-title">Browse Tools by Category</h4>

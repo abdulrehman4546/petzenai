@@ -69,7 +69,7 @@ function pz_xlink_blog_index() {
 
 /**
  * Best-matching blog posts for a tool-registry entry (for the tool page's "Related Reading" box).
- * @param array $tool  one row from pz_get_all_tools()
+ * @param array $tool  one row from pz_get_published_tools()
  */
 function pz_get_blog_posts_for_tool( $tool, $limit = 3 ) {
     $self_tokens = pz_xlink_tokens( ( $tool['title'] ?? '' ) . ' ' . ( $tool['kw'] ?? '' ) );
@@ -98,7 +98,7 @@ function pz_get_tools_for_post( $post_id, $limit = 5 ) {
     $animal = pz_xlink_detect_animal( $text );
 
     $scored = [];
-    foreach ( pz_get_all_tools() as $t ) {
+    foreach ( pz_get_published_tools() as $t ) {
         $t_tokens = pz_xlink_tokens( ( $t['title'] ?? '' ) . ' ' . ( $t['kw'] ?? '' ) );
         $score = 8 * count( array_intersect( $self_tokens, $t_tokens ) );
         if ( $animal !== 'all' && ( $t['animal'] ?? '' ) === $animal ) $score += 10;
@@ -108,3 +108,42 @@ function pz_get_tools_for_post( $post_id, $limit = 5 ) {
     usort( $scored, function ( $a, $b ) { return $b[0] <=> $a[0]; } );
     return array_map( function ( $row ) { return $row[1]; }, array_slice( $scored, 0, $limit ) );
 }
+
+/** Keep editorial links to missing tools from sending readers to 404 pages. */
+add_filter( 'the_content', function ( $content ) {
+    if ( ! is_singular( 'post' ) || strpos( $content, '/tools/' ) === false ) return $content;
+
+    require_once get_template_directory() . '/inc/tool-registry.php';
+    $published = array_fill_keys( array_column( pz_get_published_tools(), 'slug' ), true );
+    $registered = pz_seo_tools_by_slug();
+    $tools_path = wp_parse_url( home_url( '/tools/' ), PHP_URL_PATH );
+    $site_host = wp_parse_url( home_url( '/' ), PHP_URL_HOST );
+    $post_slug = get_post_field( 'post_name', get_the_ID() );
+    $first_aid = [
+        'dog-crying-red-eyes-signs' => 'dog-first-aid-guide',
+        'dog-uti-signs-symptoms' => 'dog-first-aid-guide',
+        'dog-breathing-fast-heavy-panting' => 'dog-first-aid-guide',
+        'cat-reverse-sneezing' => 'cat-first-aid-guide',
+        'are-christmas-lights-safe-for-cats' => 'cat-first-aid-guide',
+        'cat-breathing-fast-heavy' => 'cat-first-aid-guide',
+        'can-cats-get-colds' => 'cat-first-aid-guide',
+        'dog-cat-coughing-reverse-sneezing' => 'pet-emergency-kit-guide',
+    ];
+    $html = new WP_HTML_Tag_Processor( $content );
+    while ( $html->next_tag( 'A' ) ) {
+        $href = $html->get_attribute( 'href' );
+        if ( ! is_string( $href ) ) continue;
+        $url = wp_parse_url( $href );
+        if ( ! empty( $url['host'] ) && strcasecmp( $url['host'], $site_host ) !== 0 ) continue;
+        $path = $url['path'] ?? '';
+        if ( ! str_starts_with( $path, $tools_path ) ) continue;
+        $slug = rtrim( substr( $path, strlen( $tools_path ) ), '/' );
+
+        if ( $slug === 'pet-first-aid-guide' && isset( $published[ $first_aid[ $post_slug ] ?? '' ] ) ) {
+            $html->set_attribute( 'href', home_url( '/tools/' . $first_aid[ $post_slug ] . '/' ) );
+        } elseif ( ( isset( $registered[ $slug ] ) || $slug === 'pet-first-aid-guide' ) && ! isset( $published[ $slug ] ) ) {
+            $html->remove_attribute( 'href' );
+        }
+    }
+    return $html->get_updated_html();
+}, 25 );

@@ -7167,7 +7167,7 @@ function pzPrintTool() {
 // ── Sidebar Search
 var pzAllTools = <?php
     require_once get_template_directory() . '/inc/tool-registry.php';
-    $tools_js = array_map(fn($t) => ['s'=>$t['slug'],'t'=>$t['title'],'i'=>$t['icon']], pz_get_all_tools());
+    $tools_js = array_map(fn($t) => ['s'=>$t['slug'],'t'=>$t['title'],'i'=>$t['icon']], pz_get_published_tools());
     echo json_encode($tools_js);
 ?>;
 

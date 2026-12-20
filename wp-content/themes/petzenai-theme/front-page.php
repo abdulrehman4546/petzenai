@@ -57,7 +57,7 @@ $why_img  = pz_url( 'petzenai_why_image'  ) ?: 'https://images.unsplash.com/phot
       <?php
       // Verifiable site facts, computed from the tool registry (no hand-typed audience claims).
       require_once get_template_directory() . '/inc/tool-registry.php';
-      $pz_all_tools   = pz_get_all_tools();
+      $pz_all_tools   = pz_get_published_tools();
       $pz_stat_tools  = count( $pz_all_tools );
       $pz_stat_cats   = count( array_unique( array_column( $pz_all_tools, 'cat' ) ) );
       $pz_stat_pets   = count( array_diff( array_unique( array_column( $pz_all_tools, 'animal' ) ), [ 'all', 'small' ] ) );
@@ -144,10 +144,10 @@ $why_img  = pz_url( 'petzenai_why_image'  ) ?: 'https://images.unsplash.com/phot
       <?php
       $tools = [
         ['🍽️','Pet Food Portion Calculator','Estimate maintenance calories and food portions for healthy adult dogs and cats.','Try Calculator →','/tools/pet-food-portion-calculator/','food'],
-        ['🎂','Pet Age Calculator','Convert your pet\'s age to human years with our breed-specific, science-backed formula.','Check Age →','/tools/pet-age-calculator/','age'],
-        ['💉','Vaccination Schedule Tracker','Never miss a vaccine. Get a full immunization schedule tailored to your pet\'s age and type.','Track Vaccines →','/tools/pet-vaccination-schedule/','vaccine'],
+        ['🎂','Pet Age Calculator','Compare a cat or medium-sized dog’s age with the AVMA reference chart.','Check Age →','/tools/pet-age-calculator/','age'],
+        ['💉','Vaccination Record Planner','Use the follow-up date from your vet to create a calendar reminder.','Plan a Reminder →','/tools/pet-vaccination-schedule/','vaccine'],
         ['✨','Pet Name Generator','Name ideas filtered by gender, breed, and personality traits.','Get Names →','/tools/ai-pet-name-generator/','names'],
-        ['🏃','Pet Exercise Calculator','Discover how much daily exercise your pet needs based on breed, age, weight, and health status.','Plan Exercise →','/tools/pet-exercise-calculator/','exercise'],
+        ['🏃','Pet Exercise Planner','Plan walks or play using the time your healthy pet already tolerates.','Plan Exercise →','/tools/pet-exercise-calculator/','exercise'],
         ['❓','What Pet Should I Get?','Answer 10 quick questions and the quiz suggests the pet that fits your lifestyle.','Take Quiz →','/tools/what-pet-should-i-get/','quiz'],
       ];
       foreach($tools as $i => $t): ?>
@@ -179,7 +179,7 @@ $why_img  = pz_url( 'petzenai_why_image'  ) ?: 'https://images.unsplash.com/phot
     <?php
     require_once get_template_directory() . '/inc/tool-registry.php';
     $cats      = pz_get_tool_categories();
-    $all_tools = pz_get_all_tools();
+    $all_tools = pz_get_published_tools();
     $cat_counts = array_count_values( array_column($all_tools,'cat') );
 
     $cat_images = [

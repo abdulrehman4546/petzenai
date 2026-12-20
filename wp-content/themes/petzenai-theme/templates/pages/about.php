@@ -55,7 +55,7 @@ get_header();
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:32px;text-align:center">
         <?php
         require_once get_template_directory() . '/inc/tool-registry.php';
-        $pz_all  = pz_get_all_tools();
+        $pz_all  = pz_get_published_tools();
         $stats = [
           [ (string) count( $pz_all ), 'Free Tools' ],
           [ (string) count( array_unique( array_column( $pz_all, 'cat' ) ) ), 'Tool Categories' ],

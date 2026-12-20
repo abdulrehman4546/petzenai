@@ -122,3 +122,27 @@ test('written guides never render the unrelated interactive calculator or load a
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`/tools/${slug}/$`));
   }
 });
+
+test('navigation listings and the author archive do not load the AdSense script', async ({ request }) => {
+  for (const path of ['tools/', 'tools/bird-care/', 'blog/', 'blog/page/2/', 'blog/category/dog-care/', 'author/petzenai/']) {
+    const response = await request.get(path);
+    expect(response.ok(), path).toBeTruthy();
+    expect(await response.text(), path).not.toContain('adsbygoogle.js');
+  }
+  const article = await request.get('blog/budgerigar-care-guide/');
+  expect(article.ok()).toBeTruthy();
+  expect(await article.text()).toContain('adsbygoogle.js');
+});
+
+test('WebApplication schema describes a working calculator and not a written guide', async ({ request }) => {
+  for (const path of ['tools/corn-snake-care-guide/', 'tools/cat-nail-trimming-guide/']) {
+    const response = await request.get(path);
+    expect(response.ok(), path).toBeTruthy();
+    expect(await response.text(), path).not.toMatch(/"@type"\s*:\s*"WebApplication"/);
+  }
+  for (const path of ['tools/cat-calorie-calculator/', 'tools/pet-cost-calculator/']) {
+    const response = await request.get(path);
+    expect(response.ok(), path).toBeTruthy();
+    expect(await response.text(), path).toMatch(/"@type"\s*:\s*"WebApplication"/);
+  }
+});
