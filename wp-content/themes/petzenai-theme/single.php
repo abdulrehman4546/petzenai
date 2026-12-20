@@ -14,7 +14,11 @@ $read_min = max(1, ceil(str_word_count(strip_tags(get_the_content())) / 200));
 ?>
 
 <!-- Single Post Hero (merged with featured image, when one exists) -->
-<?php $hero_img_url = has_post_thumbnail() ? get_the_post_thumbnail_url(get_the_ID(), 'petzenai-hero') : ''; ?>
+<?php
+$hero_id = get_post_thumbnail_id();
+$hero_img_url = $hero_id ? wp_get_attachment_image_url($hero_id, 'petzenai-hero') : '';
+$hero_alt = $hero_id ? get_post_meta($hero_id, '_wp_attachment_image_alt', true) : '';
+?>
 <div class="pz-single-hero<?php echo $hero_img_url ? ' has-img' : ''; ?>"
      <?php if($hero_img_url): ?>style="background-image:url('<?php echo esc_url($hero_img_url); ?>')"<?php endif; ?>>
   <?php if($hero_img_url): ?>
@@ -58,7 +62,7 @@ $read_min = max(1, ceil(str_word_count(strip_tags(get_the_content())) / 200));
     </div>
   </div>
   <?php if($hero_img_url): // hidden real <img> so the hero image still has alt text (SEO/accessibility) ?>
-  <img src="<?php echo esc_url($hero_img_url); ?>" alt="<?php echo esc_attr(get_the_title().' — PetZenAI'); ?>" style="position:absolute;width:1px;height:1px;overflow:hidden;opacity:0" loading="eager">
+  <img src="<?php echo esc_url($hero_img_url); ?>" alt="<?php echo esc_attr($hero_alt ?: get_the_title()); ?>" style="position:absolute;width:1px;height:1px;overflow:hidden;opacity:0" loading="eager">
   <?php endif; ?>
 </div>
 
