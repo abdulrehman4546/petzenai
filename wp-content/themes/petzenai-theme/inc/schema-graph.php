@@ -104,7 +104,7 @@ function pz_schema_transform( $data, $ctx ) {
         unset( $data['richSnippet'], $data['ProfilePage'] );
         $data['WebPage']['breadcrumb'] = [ '@id' => $page_url . '#breadcrumb' ];
         $tool = $ctx['tool'] ?? null;
-        if ( $tool && ! empty( $tool['calc'] ) ) {
+        if ( $tool && ! empty( $tool['calc'] ) && empty( $tool['guide_only'] ) ) {
             $app = [
                 '@type'               => 'WebApplication',
                 '@id'                 => $page_url . '#app',

@@ -13,7 +13,7 @@ function pz_hero_quickanswer_fish_disease_checker() { ?>
 
 function pz_what_is_fish_disease_checker() {
     ob_start(); ?>
-    <p>This checker walks through common recognizable signs of fish illness — changes in eating, swimming, appearance, droppings, and water quality — to help you spot when something looks off. It's built around recognition, not diagnosis or treatment: the goal is helping you notice a pattern worth acting on, not telling you what medication to use.</p>
+    <p>This guide walks through common recognizable signs of fish illness — changes in eating, swimming, appearance, droppings, and water quality — to help you spot when something looks off. It's built around recognition, not diagnosis or treatment: the goal is helping you notice a pattern worth acting on, not telling you what medication to use.</p>
     <p>A recurring theme among recognizable fish health issues, including white spots, fin rot, fungal patches, and swimming trouble, is that they frequently trace back to underlying water quality problems. Because of that, checking your water parameters is a useful companion step whenever a fish is showing signs of illness, not just a separate maintenance task.</p>
     <?php return ob_get_clean();
 }
@@ -80,6 +80,6 @@ function pz_faq_fish_disease_checker() {
         ['Why does water quality matter for fish disease?', 'Many recognizable fish health issues trace back to water conditions, so testing water alongside watching for symptoms addresses a likely root cause, not just the visible sign.'],
         ['Should I quarantine a sick fish?', 'When possible, yes — separating an affected fish can help limit signs from spreading to tankmates while you investigate water quality and watch for changes.'],
         ['What does trouble swimming upright usually indicate?', 'Floating, sinking, or struggling to stay upright is often associated with swim bladder issues, which are worth noting alongside other signs like appetite and appearance.'],
-        ['Can this checker tell me exactly what disease my fish has or how to treat it?', 'No — this tool is built around recognizing common signs, not diagnosing a specific disease or providing treatment instructions. Testing your water and observing the fuller pattern of signs is the practical next step.'],
+        ['Can this guide tell me exactly what disease my fish has or how to treat it?', 'No — this guide is built around recognizing common signs, not diagnosing a specific disease or providing treatment instructions. Testing your water and observing the fuller pattern of signs is the practical next step.'],
     ];
 }

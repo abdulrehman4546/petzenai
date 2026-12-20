@@ -34,7 +34,17 @@ function pz_adsense_page_eligible() {
     $post = get_queried_object();
     if ( ! $post || empty( $post->post_name ) ) return true;
     $tool = pz_seo_tools_by_slug()[ $post->post_name ] ?? null;
-    return ! $tool || ( pz_tool_has_own_content( $tool ) && ! pz_tool_is_noindexed( $post ) );
+    if ( ! $tool ) return true;
+    if ( ! empty( $tool['guide_only'] ) || ! pz_tool_has_own_content( $tool ) || pz_tool_is_noindexed( $post ) ) return false;
+
+    $renderer_prefixes = [ 'calculator' => 'pz_render_calc_', 'checker' => 'pz_render_checker_' ];
+    $prefix = $renderer_prefixes[ $tool['type'] ] ?? '';
+    if ( $prefix && $tool['slug'] !== 'pet-cost-calculator' ) {
+        require_once get_template_directory() . '/inc/tool-renderer.php';
+        return function_exists( $prefix . ( $tool['calc'] ?? '' ) );
+    }
+
+    return true;
 }
 
 add_action( 'wp_head', function () {

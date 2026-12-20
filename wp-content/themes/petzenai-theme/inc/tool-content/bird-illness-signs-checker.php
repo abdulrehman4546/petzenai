@@ -10,7 +10,7 @@ function pz_hero_quickanswer_bird_illness_signs_checker() { ?>
 
 function pz_what_is_bird_illness_signs_checker() {
     ob_start(); ?>
-    <p>This checker walks through the physical and behavioral signs that commonly indicate a pet bird is unwell, organized by how urgent they typically are. Birds are prey animals by instinct, so they tend to mask weakness until a problem has progressed significantly, which is why owners are often caught off guard by how quickly a sick bird can decline.</p>
+    <p>This guide walks through the physical and behavioral signs that commonly indicate a pet bird is unwell, organized by how urgent they typically are. Birds are prey animals by instinct, so they tend to mask weakness until a problem has progressed significantly, which is why owners are often caught off guard by how quickly a sick bird can decline.</p>
     <p>Rather than trying to diagnose a specific illness, this guide focuses on recognizing the pattern of change from your bird's normal baseline, since that is almost always the first and most reliable clue something is wrong.</p>
     <p>Use it alongside, not instead of, a relationship with an avian or exotics vet, since many bird illnesses need diagnostic testing to identify and treat properly.</p>
     <?php return ob_get_clean();

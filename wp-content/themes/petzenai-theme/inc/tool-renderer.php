@@ -600,7 +600,6 @@ function pz_section1_title( $tool ) {
 
 function pz_render_interactive( $tool ) {
     $animal = ucfirst($tool['animal'] === 'all' ? 'pet' : $tool['animal']);
-    $animalL = strtolower($animal);
     $type   = $tool['type'];
     $icon   = $tool['icon'] ?? '🐾';
     $opts_age = ['dog'=>['Puppy (0-1 yr)'=>'puppy','Adult (1-7 yrs)'=>'adult','Senior (7+ yrs)'=>'senior'],
@@ -616,151 +615,11 @@ function pz_render_interactive( $tool ) {
         require __DIR__ . '/tools/pet-cost-calculator.php';
     elseif ($type === 'calculator' && !empty($tool['calc']) && function_exists('pz_render_calc_' . $tool['calc'])):
         call_user_func('pz_render_calc_' . $tool['calc'], $tool);
-    elseif ($type === 'calculator'): ?>
-    <!-- ══ CALCULATOR (generic food/calorie) ══ -->
-    <div class="pz-int-header">
-      <div class="pz-int-header-left">
-        <span class="pz-int-big-icon"><?php echo $icon; ?></span>
-        <div>
-          <div class="pz-int-label">Free <?php echo $animal; ?> Calculator</div>
-          <div class="pz-int-sublabel">Instant results · No sign-up · 100% free</div>
-        </div>
-      </div>
-      <div class="pz-int-badges">
-        <span class="pz-int-badge pz-int-badge--green">✅ No Sign-Up</span>
-        <span class="pz-int-badge pz-int-badge--blue">🔬 Science-Based</span>
-      </div>
-    </div>
-
-    <div class="pz-int-body">
-      <div class="pz-int-grid">
-        <div class="pz-int-field">
-          <label class="pz-int-label-txt"><?php echo $animal; ?> Life Stage</label>
-          <select id="pz_animal_type" class="pz-int-select">
-            <?php foreach($age_list as $label=>$val): ?>
-            <option value="<?php echo $val; ?>"><?php echo $label; ?></option>
-            <?php endforeach; ?>
-          </select>
-        </div>
-        <div class="pz-int-field">
-          <label class="pz-int-label-txt">Weight
-            <span class="pz-int-unit-toggle">
-              <button type="button" class="pz-unit-btn active" onclick="pzSetUnit('lbs',this)">lbs</button>
-              <button type="button" class="pz-unit-btn" onclick="pzSetUnit('kg',this)">kg</button>
-            </span>
-          </label>
-          <div class="pz-int-input-wrap">
-            <input type="number" id="pz_weight" class="pz-int-input" placeholder="e.g. 25" min="0.1" max="300" step="0.1">
-            <span class="pz-int-input-suffix" id="pz-unit-label">lbs</span>
-          </div>
-        </div>
-        <div class="pz-int-field">
-          <label class="pz-int-label-txt">Activity Level</label>
-          <div class="pz-activity-chips">
-            <button type="button" class="pz-chip" data-val="low" onclick="pzSelectChip(this,'activity')">😴 Low</button>
-            <button type="button" class="pz-chip active" data-val="moderate" onclick="pzSelectChip(this,'activity')">🚶 Moderate</button>
-            <button type="button" class="pz-chip" data-val="high" onclick="pzSelectChip(this,'activity')">🏃 High</button>
-            <button type="button" class="pz-chip" data-val="working" onclick="pzSelectChip(this,'activity')">⚡ Athletic</button>
-          </div>
-          <input type="hidden" id="pz_activity" value="moderate">
-        </div>
-        <div class="pz-int-field">
-          <label class="pz-int-label-txt">Health Status</label>
-          <select id="pz_health" class="pz-int-select">
-            <option value="healthy">✅ Healthy</option>
-            <option value="overweight">⚖️ Overweight</option>
-            <option value="underweight">📉 Underweight</option>
-            <option value="pregnant">🐾 Pregnant / Nursing</option>
-            <option value="medical">💊 Medical Condition</option>
-          </select>
-        </div>
-        <div class="pz-int-field">
-          <label class="pz-int-label-txt">Breed Size <span class="pz-int-optional">(optional)</span></label>
-          <select id="pz_breed_size" class="pz-int-select">
-            <option value="">Select size…</option>
-            <option value="toy">Toy / Mini (under 10 lbs)</option>
-            <option value="small">Small (10–25 lbs)</option>
-            <option value="medium">Medium (25–60 lbs)</option>
-            <option value="large">Large (60–100 lbs)</option>
-            <option value="giant">Giant (100+ lbs)</option>
-          </select>
-        </div>
-        <div class="pz-int-field">
-          <label class="pz-int-label-txt">Goal</label>
-          <select id="pz_goal" class="pz-int-select">
-            <option value="maintain">Maintain weight</option>
-            <option value="lose">Lose weight</option>
-            <option value="gain">Gain weight</option>
-          </select>
-        </div>
-      </div>
-
-      <button class="pz-int-btn" onclick="pzCalcTool()">
-        <span class="pz-int-btn-icon"><?php echo $icon; ?></span>
-        Calculate Now — Free &amp; Instant
-      </button>
-      <div id="pz-calc-result" style="display:none" aria-live="polite"></div>
-    </div>
-
-    <?php elseif ($type === 'checker' && !empty($tool['calc']) && function_exists('pz_render_checker_' . $tool['calc'])):
+    elseif ($type === 'checker' && !empty($tool['calc']) && function_exists('pz_render_checker_' . $tool['calc'])):
         call_user_func('pz_render_checker_' . $tool['calc'], $tool);
-    elseif ($type === 'checker'): ?>
-    <!-- ══ CHECKER ══ -->
-    <div class="pz-int-header">
-      <div class="pz-int-header-left">
-        <span class="pz-int-big-icon"><?php echo $icon; ?></span>
-        <div>
-          <div class="pz-int-label">Free <?php echo $animal; ?> Health Checker</div>
-          <div class="pz-int-sublabel">Answer 5 quick questions · Get instant assessment</div>
-        </div>
-      </div>
-      <div class="pz-int-badges">
-        <span class="pz-int-badge pz-int-badge--green">✅ No Sign-Up</span>
-        <span class="pz-int-badge pz-int-badge--orange">⚡ Instant Results</span>
-      </div>
-    </div>
-
-    <div class="pz-int-body" id="pz-checker-body" data-animal="<?php echo esc_attr($animalL); ?>">
-      <div class="pz-checker-progress-wrap">
-        <div class="pz-checker-progress-bar"><div class="pz-checker-progress-fill" id="pz-prog-fill" style="width:0%"></div></div>
-        <span class="pz-checker-progress-txt" id="pz-prog-txt">Question 1 of 5</span>
-      </div>
-
-      <?php
-      $qs = pz_get_checker_questions($tool);
-      foreach($qs as $i=>$q): ?>
-      <div class="pz-checker-step <?php echo $i===0?'active':''; ?>" id="pz-step-<?php echo $i; ?>">
-        <div class="pz-checker-q-num">Question <?php echo $i+1; ?> / <?php echo count($qs); ?></div>
-        <p class="pz-checker-q-text"><?php echo esc_html($q['q']); ?></p>
-        <div class="pz-checker-cards">
-          <?php foreach($q['opts'] as $val=>$opt):
-            // $opt is [label, severity weight] — weight drives both the icon and the
-            // score pzRunChecker() reads via data-weight, so every animal's own wording
-            // (fish/bird/reptile/rabbit/default) scores correctly, not just dog/cat terms.
-            list($label, $weight) = $opt;
-            $emoji = $weight >= 3 ? '🚨' : ($weight >= 1 ? '⚠️' : '✅');
-          ?>
-          <label class="pz-checker-card">
-            <input type="radio" name="pzq_<?php echo $i; ?>" value="<?php echo esc_attr($val); ?>"
-                   data-weight="<?php echo (int) $weight; ?>"
-                   onchange="pzCheckerNext(<?php echo $i; ?>, <?php echo count($qs)-1; ?>)">
-            <span class="pz-checker-card-icon"><?php echo $emoji; ?></span>
-            <span class="pz-checker-card-txt"><?php echo esc_html($label); ?></span>
-          </label>
-          <?php endforeach; ?>
-        </div>
-      </div>
-      <?php endforeach; ?>
-
-      <button class="pz-int-btn" id="pz-checker-submit" onclick="pzRunChecker()" style="display:none">
-        🔍 Get My Health Assessment
-      </button>
-      <div id="pz-checker-result" style="display:none" aria-live="polite"></div>
-    </div>
-
-    <?php elseif (!empty($tool['calc']) && function_exists('pz_render_guide_' . $tool['calc'])):
+    elseif (!empty($tool['calc']) && function_exists('pz_render_guide_' . $tool['calc'])):
         call_user_func('pz_render_guide_' . $tool['calc'], $tool);
-    elseif ( $type === 'guide' ): ?>
+    elseif ( in_array( $type, [ 'guide', 'calculator', 'checker' ], true ) ): ?>
     <div class="pz-int-header">
       <div class="pz-int-header-left">
         <span class="pz-int-big-icon" aria-hidden="true"><?php echo esc_html( $icon ); ?></span>
@@ -851,8 +710,8 @@ function pz_render_interactive( $tool ) {
 /* ─────────────────────────────────────────────
    TOOL-SPECIFIC CALCULATORS
    Each renders its own form + calls its own JS calc function
-   (defined in templates/pages/auto-tool.php). Falls back to the
-   generic food/calorie calculator when no match is registered.
+   (defined in templates/pages/auto-tool.php). If the renderer is
+   missing, the page links to its written guide.
 ───────────────────────────────────────────── */
 
 /* 65 common dog breeds mapped to coat type — powers the breed search in the

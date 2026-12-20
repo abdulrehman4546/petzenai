@@ -10,7 +10,7 @@ function pz_hero_quickanswer_rabbit_health_checker() { ?>
 
 function pz_what_is_rabbit_health_checker() {
     ob_start(); ?>
-    <p>This checker covers recognizable warning signs that something may be wrong with a pet rabbit — things like a drop in appetite, changes in droppings, lethargy, and signs related to her teeth — so you know when a vet visit is the right call.</p>
+    <p>This guide covers recognizable warning signs that something may be wrong with a pet rabbit — things like a drop in appetite, changes in droppings, lethargy, and signs related to her teeth — so you know when a vet visit is the right call.</p>
     <p>Rabbits tend to hide illness well and can go downhill quickly once a problem starts, so noticing early changes in eating, droppings, and behavior matters more than waiting for an obvious symptom.</p>
     <p>This is a list of signs to watch for, not a diagnosis. Any of these signs is a reason to contact a vet rather than wait and see.</p>
     <?php return ob_get_clean();
@@ -67,7 +67,7 @@ function pz_mistakes_rabbit_health_checker() {
         ['❌ Ignoring a change in dropping size or number', 'This is often one of the earliest visible signs of a digestive issue and is easy to miss if the litter box is not checked regularly.'],
         ['❌ Assuming quiet behavior just means she is relaxed', 'A hunched, withdrawn, or unusually still rabbit can be showing discomfort rather than simply resting.'],
         ['❌ Overlooking dental signs', 'Drooling, dropped food, or reluctance to eat hard foods can point to a tooth problem that needs a vet to assess.'],
-        ['❌ Trying to diagnose or treat at home without a vet', 'This checker is a list of signs to watch for, not a substitute for a vet examining her directly.'],
+        ['❌ Trying to diagnose or treat at home without a vet', 'This guide is a list of signs to watch for, not a substitute for a vet examining her directly.'],
     ];
 }
 
@@ -78,6 +78,6 @@ function pz_faq_rabbit_health_checker() {
         ['What do changes in droppings mean?', 'Fewer, smaller, or misshapen droppings can point to a slowdown in digestion and are worth mentioning to a vet, especially alongside reduced appetite.'],
         ['Can tooth problems affect a rabbit\'s overall health?', 'Yes — overgrown or uneven teeth can make eating painful, which then shows up as reduced appetite and changes in droppings.'],
         ['Is lethargy always a sign of illness?', 'Not always, but a rabbit that is unusually quiet, hunched, or hiding more than normal compared to her own baseline is worth having checked.'],
-        ['Should I try home remedies before calling a vet?', 'No — this checker is meant to help you recognize signs worth acting on, not to replace a vet visit when something seems off.'],
+        ['Should I try home remedies before calling a vet?', 'No — this guide is meant to help you recognize signs worth acting on, not to replace a vet visit when something seems off.'],
     ];
 }

@@ -12,8 +12,8 @@ function pz_hero_quickanswer_small_pet_health_checker() { ?>
 
 function pz_what_is_small_pet_health_checker() {
     ob_start(); ?>
-    <p>This checker covers warning signs that tend to apply broadly across small pets rather than symptoms unique to one species, since the animals kept as small pets — hamsters, gerbils, guinea pigs, rats, chinchillas, hedgehogs, sugar gliders, and others — share some common ways of showing that something is wrong.</p>
-    <p>Because these species differ a lot from one another, this general checker is a starting point, not a substitute for species-specific knowledge. A species-specific care guide can fill in details this general tool doesn't cover.</p>
+    <p>This guide covers warning signs that tend to apply broadly across small pets rather than symptoms unique to one species, since the animals kept as small pets — hamsters, gerbils, guinea pigs, rats, chinchillas, hedgehogs, sugar gliders, and others — share some common ways of showing that something is wrong.</p>
+    <p>Because these species differ a lot from one another, this general guide is a starting point, not a substitute for species-specific knowledge. A species-specific care guide can fill in details this general guide doesn't cover.</p>
     <p>Answer each question honestly based on what you're currently observing, and treat more severe or sudden combinations of signs as more urgent than a single mild change.</p>
     <?php return ob_get_clean();
 }
@@ -60,7 +60,7 @@ function pz_tips_small_pet_health_checker() {
         ['Add a quick weigh-in to your routine handling', 'A scale reading that drifts up or down over a few weeks can flag a developing problem well before it shows up as an obvious symptom.'],
         ['Check the environment alongside the animal', 'Temperature, humidity, cage cleanliness, and diet can all contribute to symptoms, so ruling out environmental causes is part of assessing a change.'],
         ['Don\'t wait out multiple combined symptoms', 'A single mild change may be worth monitoring, but several signs appearing together — like reduced appetite plus labored breathing — warrants prompter attention.'],
-        ['Use species-specific guides for details this checker doesn\'t cover', 'A general checker can\'t capture every species-specific symptom, so pair it with care information for your particular small pet.'],
+        ['Use species-specific guides for details this guide doesn\'t cover', 'A general guide can\'t capture every species-specific symptom, so pair it with care information for your particular small pet.'],
     ];
 }
 
@@ -71,14 +71,14 @@ function pz_mistakes_small_pet_health_checker() {
         ['❌ Treating all small pets as having identical normal baselines', 'What\'s normal for droppings, activity, and appetite varies between species, so comparing your pet only to itself over time is more reliable than comparing across species.'],
         ['❌ Assuming any general vet can treat any small pet', 'Not all general veterinary clinics regularly see exotic or small pet species, so confirming experience with your specific animal matters.'],
         ['❌ Ignoring breathing changes because appetite still looks normal', 'Labored breathing can be a more urgent sign even when a small pet is still eating, and shouldn\'t be dismissed just because other signs look fine.'],
-        ['❌ Relying on this general checker instead of species-specific information', 'This tool covers broad warning signs; it isn\'t a replacement for the specific knowledge your species\' own care guide provides.'],
+        ['❌ Relying on this general guide instead of species-specific information', 'This guide covers broad warning signs; it isn\'t a replacement for the specific knowledge your species\' own care guide provides.'],
     ];
 }
 
 function pz_faq_small_pet_health_checker() {
     return [
         ['What are the most common warning signs across small pets?', 'Reduced activity, appetite changes, abnormal droppings, labored breathing, and hiding or withdrawn behavior are broad warning signs that tend to apply across hamsters, gerbils, guinea pigs, rats, chinchillas, hedgehogs, and similar species.'],
-        ['Does this checker work for any small pet?', 'It\'s designed as a general starting point for common small pet species. Species-specific symptoms this general tool doesn\'t cover are better addressed with a care guide for that particular animal.'],
+        ['Does this guide work for any small pet?', 'It\'s designed as a general starting point for common small pet species. Species-specific symptoms this general guide doesn\'t cover are better addressed with a care guide for that particular animal.'],
         ['Can any vet treat my small pet?', 'Not necessarily. Not every general veterinary clinic regularly treats exotic or small pet species, so it\'s worth confirming a vet has experience with your specific animal.'],
         ['Is labored breathing always an emergency in small pets?', 'It\'s generally treated as one of the more urgent signs across small pet species and is worth prompt veterinary attention rather than a wait-and-see approach.'],
         ['Why do droppings matter so much for small pet health?', 'Changes in dropping size, shape, frequency, or consistency are a broadly useful early indicator of digestive health across small pet species, even though what counts as normal varies by animal.'],

@@ -112,3 +112,13 @@ test('utility screens do not request AdSense ads', async ({ page }) => {
     await expect(page.locator('script[src*="adsbygoogle.js"]')).toHaveCount(0);
   }
 });
+
+test('written guides never render the unrelated interactive calculator or load ads', async ({ page }) => {
+  for (const slug of ['cat-lifespan-calculator', 'bird-egg-incubation-guide', 'cat-deworming-schedule', 'cat-vet-visit-frequency']) {
+    await go(page, `tools/${slug}/`);
+    await expect(page.getByRole('link', { name: /Jump to the Guide/ })).toBeVisible();
+    await expect(page.locator('#pz-tool-interactive').locator('input, select, textarea')).toHaveCount(0);
+    await expect(page.locator('script[src*="adsbygoogle.js"]')).toHaveCount(0);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`/tools/${slug}/$`));
+  }
+});

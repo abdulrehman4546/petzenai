@@ -14,7 +14,7 @@ function pz_hero_quickanswer_reptile_health_checker() { ?>
 
 function pz_what_is_reptile_health_checker() {
     ob_start(); ?>
-    <p>This checker walks through common recognizable signs across reptile species — appetite, activity and basking behavior, shedding, and stool changes — to help you notice when something looks different from normal. It's built around recognition, not diagnosis: the goal is helping a pattern stand out, not replacing a vet visit or telling you what treatment to use.</p>
+    <p>This guide walks through common recognizable signs across reptile species — appetite, activity and basking behavior, shedding, and stool changes — to help you notice when something looks different from normal. It's built around recognition, not diagnosis: the goal is helping a pattern stand out, not replacing a vet visit or telling you what treatment to use.</p>
     <p>A recurring theme across reptile health signs, including reduced appetite, low activity, and shedding problems, is how closely they connect back to enclosure temperature and humidity. Because of that, checking your basking and ambient temperatures and humidity levels is a useful companion step whenever a reptile is showing signs of illness, not just routine maintenance.</p>
     <?php return ob_get_clean();
 }

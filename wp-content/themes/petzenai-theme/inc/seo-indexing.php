@@ -170,7 +170,10 @@ function pz_static_title_override() {
     $map = [ 'ai-pet-name-generator' => 'Pet Name Generator: Ideas for Dogs, Cats & More | PetZenAI',
              'what-pet-should-i-get'  => 'What Pet Should I Get? Free Pet Match Quiz | PetZenAI',
              'corn-snake-care-guide'  => 'How to Handle a Corn Snake: Care Guide | PetZenAI' ];
-    return ( $q && ! empty( $q->post_name ) && isset( $map[ $q->post_name ] ) ) ? $map[ $q->post_name ] : '';
+    if ( ! $q || empty( $q->post_name ) ) return '';
+    if ( isset( $map[ $q->post_name ] ) ) return $map[ $q->post_name ];
+    $tool = pz_seo_tools_by_slug()[ $q->post_name ] ?? null;
+    return ! empty( $tool['guide_only'] ) ? $tool['title'] . ' | PetZenAI' : '';
 }
 
 add_filter( 'rank_math/frontend/title', function ( $title ) {
@@ -309,6 +312,7 @@ function pz_is_boilerplate_tool_desc( $desc ) {
 
 /** Final meta description for a tool page (also reused for the tool's JSON-LD description, inc/schema-graph.php). */
 function pz_tool_meta_description( $tool, $stored ) {
+    if ( ! empty( $tool['guide_only'] ) ) return pz_trim_chars( pz_tool_description( $tool ), 158 );
     if ( ( $ov = pz_current_tool_override() ) && $ov['description'] !== '' ) return $ov['description'];
     $guide = pz_get_original_tool_guide( $tool['slug'] );
     if ( $guide ) return pz_trim_chars( $guide['intro'], 158 );
@@ -328,7 +332,11 @@ function pz_tool_description( $tool ) {
         'parrot-feeding-guide' => 'Parrot feeding guide: why pellets and fresh vegetables should anchor the diet, why seed should stay a treat, and foods parrots should never eat.',
         'budgie-care-guide' => 'Budgie care guide: cage size, flock needs, and daily diet basics for keeping a happy, healthy pet budgie or parakeet.',
         'cockatiel-care-guide' => 'Cockatiel care guide: cage size, daily diet, and reading crest and behavior cues for a calmer, healthier pet cockatiel.',
-        'bird-food-portion-calculator' => 'Bird food portion calculator: get a personalized daily calorie estimate by life stage, weight, and activity level.',
+        'bird-food-portion-calculator' => 'Plan pet bird food portions by species, track weight and leftovers, and know when to ask an avian veterinarian about diet changes.',
+        'rabbit-food-portion-calculator' => 'Plan an adult rabbit’s meals around unlimited grass hay, leafy greens and measured pellets. Learn what to track when changing the diet.',
+        'cat-lifespan-calculator' => 'Learn what affects a cat’s lifespan, why individual cats vary, and what to discuss with your vet as your cat ages.',
+        'cat-deworming-schedule' => 'Learn how age, outdoor access and parasite exposure shape a cat’s deworming plan and what to discuss with your vet.',
+        'cat-vet-visit-frequency' => 'Learn how to plan routine vet visits for kittens, adult cats and seniors, and what signs can mean your cat needs a sooner appointment.',
         'bird-toxic-foods-guide' => 'Foods toxic to birds: avocado, chocolate, caffeine, alcohol, and onion or garlic — what to keep away from your pet bird.',
         'bird-temperature-guide' => 'Ideal temperature for pet birds: the general comfort range, why stability matters, and how to avoid drafts and swings.',
         'how-to-tame-a-bird' => 'How to tame a pet bird step by step: building trust from hand-feeding treats through the bars to a reliable step-up.',
@@ -486,8 +494,8 @@ add_filter( 'rank_math/opengraph/facebook/og_site_name', function ( $name ) {
 
 /** Social titles for blog posts: plain post title (no "- petzenai" suffix). */
 add_filter( 'rank_math/opengraph/facebook/og_title', function ( $title ) {
-    return is_singular( 'post' ) ? trim( wp_strip_all_tags( html_entity_decode( get_the_title( get_queried_object_id() ), ENT_QUOTES, 'UTF-8' ) ) ) : $title;
+    return is_singular( 'post' ) ? trim( wp_strip_all_tags( html_entity_decode( get_the_title( get_queried_object_id() ), ENT_QUOTES, 'UTF-8' ) ) ) : ( pz_static_title_override() ?: $title );
 }, 20 );
 add_filter( 'rank_math/opengraph/twitter/twitter_title', function ( $title ) {
-    return is_singular( 'post' ) ? trim( wp_strip_all_tags( html_entity_decode( get_the_title( get_queried_object_id() ), ENT_QUOTES, 'UTF-8' ) ) ) : $title;
+    return is_singular( 'post' ) ? trim( wp_strip_all_tags( html_entity_decode( get_the_title( get_queried_object_id() ), ENT_QUOTES, 'UTF-8' ) ) ) : ( pz_static_title_override() ?: $title );
 }, 20 );
