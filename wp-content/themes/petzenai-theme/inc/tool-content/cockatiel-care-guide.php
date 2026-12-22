@@ -13,6 +13,7 @@ function pz_what_is_cockatiel_care_guide() {
     <p>The cockatiel (Nymphicus hollandicus) is a crested, long-tailed parrot from the cockatoo family, bred in many color mutations — grey, lutino, pied, pearl, and whiteface among them — but all sharing the same core housing and diet needs regardless of coloring.</p>
     <p>Its tail alone can run close to half the bird's total length, which is why a cockatiel's enclosure needs to be judged on floor footprint and depth, not just height the way a taller cage for a smaller bird might be. Use the <a href="/tools/bird-cage-size-calculator/">bird cage size calculator</a> to compare cage dimensions and bar spacing for cockatiels.</p>
     <p>Owners sometimes pick a cockatiel expecting a quieter version of a larger parrot, and that's broadly fair on noise — but the trade-off is a bird that leans on whistled contact calls and crest signals instead of words, so reading those cues matters more here than it does with chattier species.</p>
+    <p><strong>Day-to-day, caring for a cockatiel comes down to a short daily routine:</strong> fresh water and a pellet-and-vegetable bowl each morning, a crest-and-posture check so you catch illness early, supervised out-of-cage time most days, and a consistent lights-out schedule each evening. None of it takes long individually — it's the consistency that a cockatiel actually needs, more than any single task being complicated.</p>
     <?php return ob_get_clean();
 }
 
@@ -81,5 +82,6 @@ function pz_faq_cockatiel_care_guide() {
         ['How can I tell if my cockatiel is unwell?', 'A crest held flat for long stretches, fluffed stillness, reduced activity, or any sudden change in droppings are all reasons to get an avian vet opinion rather than wait it out — this species is known for masking illness.'],
         ['What does the crest position mean?', 'Loosely upright usually reads as settled; held flat and tight against the head more often signals fear, stress, or discomfort, especially paired with other behavior changes.'],
         ['Is a cockatiel a good choice as a first parrot?', 'Often recommended for that reason, but the flight space, varied diet, and daily attention requirements don\'t shrink to match the calmer temperament — plan for the same baseline care a more demanding species would need.'],
+        ['How do you take care of a cockatiel day to day?', 'Fresh water and a pellet-and-vegetable bowl each morning, a quick crest-and-posture check, supervised time out of the cage most days, and a consistent evening lights-out routine. The individual tasks are simple — what matters is doing them consistently.'],
     ];
 }

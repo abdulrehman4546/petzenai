@@ -5,7 +5,7 @@ return [
     'slug'        => 'hamster-care-guide-beginners',
     'title'       => 'Hamster Care Guide for Beginners: Setup to Vet Signs',
     'status'      => 'publish',
-    'revision'    => 3,   // bumped: added featured image (USA GSC weak-position fix)
+    'revision'    => 4,   // bumped: added cage cleaning/maintenance section + FAQ (GSC keyword-gap fix)
     'featured'    => [ 'file' => 'assets/img/blog/hamster-care-guide-beginners.jpg', 'alt' => 'Syrian hamster holding a piece of lettuce in a clean cage' ],
     'category'    => 'Small Pets',
     'keyword'     => 'hamster care guide for beginners',
@@ -56,6 +56,14 @@ return [
 <li><strong>Silent:</strong> hamsters run primarily at night — a squeaky wheel ensures nobody in the house sleeps</li>
 </ul>
 <p>Our <a href="/tools/hamster-wheel-size-guide/">hamster wheel size guide</a> has exact size recommendations by species and body length if you want to double-check what you already own.</p>
+<h2>Cleaning and Maintaining the Cage</h2>
+<p>A big enough cage actually needs <em>less</em> frequent cleaning, not more — so getting the housing right above also makes this part easier.</p>
+<ul>
+<li><strong>Spot clean daily:</strong> remove wet or soiled bedding, leftover fresh food, and any stashed food gone bad in a corner. This takes a couple of minutes and is what actually keeps odor under control day to day.</li>
+<li><strong>Full clean every 1–4 weeks, depending on cage size:</strong> a single hamster in a large, properly sized cage can often go closer to monthly between full cleans; a smaller cage, multiple hamsters, or a cage that's starting to smell between spot cleans needs it closer to weekly.</li>
+<li><strong>Always leave a handful of the old bedding behind</strong> when you do a full clean. Hamsters navigate largely by scent and are territorial — a cage that smells completely unfamiliar after cleaning is genuinely stressful for them, not just an adjustment.</li>
+<li><strong>Full clean steps:</strong> move your hamster to a secure temporary container, remove and replace all bedding, wipe the cage and any solid wheel or hides with hot water (skip harsh chemical cleaners — a pet-safe cleaner or diluted vinegar rinsed well is plenty), let everything dry fully, then rebuild the setup before putting your hamster back in.</li>
+</ul>
 <h2>Respecting the Nocturnal Schedule</h2>
 <p>Hamsters are crepuscular/nocturnal — their natural activity window is dusk through the night, with the deepest sleep occurring during daylight hours. This has real implications for how a family should interact with them:</p>
 <ul>
@@ -129,6 +137,9 @@ return [
 <h3>How big should a hamster's wheel be?</h3>
 <p>At least 11 inches (28cm) in diameter for Syrian hamsters and 8 inches (20cm) for dwarf species. A wheel that is too small forces the hamster's spine into an unnatural arch while running, which can contribute to permanent spinal curvature over time. Watch your hamster run: their back should stay flat, not arch upward.</p>
 
+<h3>How often should you clean a hamster cage?</h3>
+<p>Spot clean daily — just the soiled bedding, old food, and any food stash gone bad. A full clean is needed roughly every 1–4 weeks depending on cage size: a single hamster in a large, properly sized cage can often go close to a month, while a smaller cage or more than one hamster needs it closer to weekly. Always leave a little of the old bedding in after a full clean so the cage doesn't smell completely unfamiliar.</p>
+
 <h2>Lifespan Reality Check</h2>
 <p>The short lifespan of hamsters (1.5–3 years) means illness often progresses quickly, and the end-of-life period may come sooner than owners expect. Watching for daily behavioral changes — eating, drinking, activity level, appearance — is essential for catching problems early in an animal where health can deteriorate rapidly. Our <a href="/tools/hamster-lifespan-guide/">hamster lifespan guide</a> and <a href="/tools/hamster-cage-size-calculator/">cage size calculator</a> are useful companions to this guide as you plan your setup.</p>
 <h2>Find the Perfect Small Pet for Your Lifestyle</h2>
@@ -138,6 +149,7 @@ return [
 <li>HamsterWelfare.com — <a href="https://www.hamsterwelfare.com/wheels-advice-and-evidence/" target="_blank" rel="noopener noreferrer">Hamster Wheel Size: Evidence and Advice</a></li>
 <li>HamsterWelfare.com — <a href="https://www.hamsterwelfare.com/safe-unsafe-hamster-bedding/" target="_blank" rel="noopener noreferrer">Safe & Unsafe Hamster Bedding</a></li>
 <li>Merck Veterinary Manual — <a href="https://www.merckvetmanual.com/exotic-and-laboratory-animals/rodents/hamsters" target="_blank" rel="noopener noreferrer">Hamsters (Exotic and Laboratory Animals)</a></li>
+<li>Omlet — <a href="https://www.omlet.us/guide/hamsters/hamster_hygiene/regular_cleaning/" target="_blank" rel="noopener noreferrer">How Often Do I Clean Out My Hamster's Cage?</a></li>
 </ul>
 </div>
 <p><strong>🛠️ Free Tools:</strong> <a href="/tools/pet-food-portion-calculator/">Pet Food Portion Calculator</a>  ·  <a href="/tools/pet-age-calculator/">Pet Age Calculator</a></p>

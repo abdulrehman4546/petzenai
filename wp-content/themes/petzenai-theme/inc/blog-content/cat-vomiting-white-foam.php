@@ -5,7 +5,7 @@ return [
     'slug'        => 'cat-vomiting-white-foam',
     'title'       => 'Why Is My Cat Throwing Up White Foam?',
     'status'      => 'publish',
-    'revision'    => 4,   // bump: added "throwing up white foam"/"clear foamy liquid" phrasing + FAQs, fixed vet-visit wording
+    'revision'    => 5,   // bump: added "what to do now" + kitten-specific section/FAQs (GSC keyword-gap fix)
     'featured'    => [ 'file' => 'assets/img/blog/cat-resting-unwell.jpg', 'alt' => 'Cat lying quietly on a cushion looking slightly unwell' ],
     'publish_at'  => '2026-11-11 08:00',
     'category'    => 'Pet Health',
@@ -57,6 +57,20 @@ return [
 <li>Any weight loss, which can be easy to miss in a cat you see every day</li>
 </ul>
 
+<h2>What to Do Right Now</h2>
+
+<p>For a single, otherwise-normal episode, there isn't much to "do" beyond watching the cat for the next few hours. A few practical steps do matter, though:</p>
+
+<ul>
+<li><strong>Don't rush to feed a full meal immediately after.</strong> Offer a small amount of water first, and a small, bland portion of her regular food once she seems settled, rather than a normal-sized meal right away — a stomach that just emptied itself can react the same way to being refilled too fast.</li>
+<li><strong>Watch for dehydration if it repeats within the same day.</strong> One episode on an empty stomach isn't a fluid-loss problem. Several episodes in a few hours is: watch for dry-looking gums, and gently pinch the skin at the back of the neck — it should snap back quickly; skin that stays tented for a second or two is a sign to call a vet rather than wait.</li>
+<li><strong>Write down the time and pattern</strong>, even if it turns out to be nothing — this is the detail list from earlier in this article, and having it ready saves time if you do end up calling.</li>
+</ul>
+
+<h3>Kittens are a different, faster-moving case</h3>
+
+<p>Everything above is written with an adult cat in mind. Kittens have much less reserve — less body fat, lower fluid reserves, and a system that runs through them faster when something's off. A kitten who's vomited white foam and is also acting lethargic or uninterested in play, or who vomits again within the same day, shouldn't get the "wait a week and see" treatment an adult cat might. A shorter window — generally within 24 hours if it repeats or comes with reduced energy or appetite — is the more appropriate threshold to get a kitten seen, rather than applying the once-a-week benchmark meant for adult cats.</p>
+
 <h2>Frequently Asked Questions</h2>
 
 <h3>Why is my cat throwing up clear foamy liquid?</h3>
@@ -64,6 +78,12 @@ return [
 
 <h3>What does it mean when a cat throws up white foam?</h3>
 <p>Most of the time it means her stomach was empty when she vomited, often from a longer-than-usual gap between meals. It's a different pattern from a hairball, which comes out as a damp, cylindrical wad rather than plain foam. An occasional episode in a cat who's otherwise eating and acting normal isn't a concern on its own.</p>
+
+<h3>My cat is vomiting white foam, what should I do?</h3>
+<p>For one episode, offer water first, then a small portion of her usual food once she seems settled, rather than a full meal right away. Watch for repeat episodes within the same day, which can bring on dehydration — check for dry gums or skin that stays tented when gently pinched. Several episodes in one day, or any episode paired with lethargy or appetite loss, is worth a same-day call to your vet rather than waiting.</p>
+
+<h3>Is a kitten throwing up white foam more serious than an adult cat?</h3>
+<p>Treat it with more urgency, yes. Kittens have far less reserve than adult cats, so dehydration and energy loss can set in faster. If a kitten vomits foam more than once in a day, or seems lethargic or uninterested in play afterward, that's reason to call a vet within 24 hours rather than applying the once-a-week guideline meant for adult cats.</p>
 
 <h2>The Short Version</h2>
 
@@ -76,6 +96,7 @@ return [
 <ul>
 <li><a href="https://www.vet.cornell.edu/node/4030" target="_blank" rel="noopener">Cornell Feline Health Center: Vomiting in Cats</a></li>
 <li><a href="https://www.veterinarypracticenews.com/dispel-the-myth-cats-vomiting-is-normal/" target="_blank" rel="noopener">Veterinary Practice News: Time to Dispel the Myth That Cats Vomiting Is Normal</a></li>
+<li><a href="https://vcahospitals.com/know-your-pet/vomiting-in-cats" target="_blank" rel="noopener">VCA Animal Hospitals: Vomiting in Cats</a></li>
 </ul>
 <p>Related reading on PetZenAI: our <a href="/tools/cat-vomiting-guide/">cat vomiting guide</a> for the full range of causes beyond this one pattern, our <a href="/tools/cat-not-eating-guide/">cat not eating guide</a> if appetite loss is part of what you're seeing, and our dog-focused <a href="/blog/dog-vomiting-yellow-white-foam-blood/">dog throwing up yellow or white foam</a> post if a dog in the house has a similar symptom (the common causes differ between species).</p>
 <p><em>This article is educational information and is not veterinary or medical advice. If your cat is vomiting more than once a week, has stopped eating, or is showing lethargy, blood in the vomit, or a change in thirst or urination alongside the vomiting, contact your veterinarian.</em></p>

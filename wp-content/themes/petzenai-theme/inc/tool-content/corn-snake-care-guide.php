@@ -23,6 +23,14 @@ function pz_what_is_corn_snake_care_guide() {
       <li><strong>Choose the right time.</strong> Leave at least 48 hours after a meal and postpone handling while your snake is shedding.</li>
     </ol>
     <p>For more on handling and enclosure setup, see the <a href="https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake">RSPCA's corn snake care guide</a>.</p>
+    <h4>What to feed a corn snake</h4>
+    <p>Corn snakes eat whole rodent prey — there's no separate "snake food" to shop for. Getting the size and schedule right matters more than the species of rodent.</p>
+    <ul>
+      <li><strong>Prey size:</strong> match the prey's width to the widest part of your snake's body, not its length. A snake with a 1-inch-wide midsection should get prey around 1 inch wide — going noticeably bigger doesn't speed up growth, it just raises the risk of regurgitation.</li>
+      <li><strong>Prey type by age:</strong> hatchlings typically start on pinky mice; as the snake grows, you move up to fuzzies, then adult mice, and large adults can often take small rats instead of oversized mice.</li>
+      <li><strong>Frequency:</strong> hatchlings are often fed every 5–7 days, juveniles roughly weekly, and adults every 7–14 days. Adults are kept at a steady weight rather than pushed to keep growing, so if your snake looks like it's carrying extra weight, stretching the interval is normal.</li>
+      <li><strong>Frozen-thawed vs. live:</strong> frozen-thawed is the standard recommendation — it removes the small but real risk of a live rodent biting or scratching the snake, and it's easier to store and portion. Thaw in the fridge or in room-temperature water, never a microwave, and feed it within an hour or two of thawing.</li>
+    </ul>
     <?php return ob_get_clean();
 }
 
@@ -88,5 +96,8 @@ function pz_faq_corn_snake_care_guide() {
         ['What temperament do corn snakes have?', 'They tend to be active and curious, which is a genuine contrast with calmer or more secretive species.'],
         ['Why are there so many corn snake colors?', 'Decades of breeding have produced a wide variety of color and pattern morphs within the species, reflecting selection for appearance rather than different care needs.'],
         ['Do corn snakes still need a hide if they\'re active?', 'Yes, even an active, curious corn snake benefits from having a secure hide to retreat into.'],
+        ['What do you feed a corn snake?', 'Whole frozen-thawed rodents sized to match your snake\'s midsection — pinky mice for hatchlings, moving up to fuzzies, adult mice, and eventually small rats as the snake grows.'],
+        ['How often should you feed a corn snake?', 'Roughly every 5–7 days for hatchlings, weekly for juveniles, and every 7–14 days for adults. Adults are fed to maintain weight, not to keep growing, so spacing feedings out further is normal once they\'re full-grown.'],
+        ['Does corn snake prey have to be frozen-thawed, or can you feed live?', 'Frozen-thawed is the standard recommendation since it avoids the small risk of a live rodent injuring the snake. Thaw it in the fridge or room-temperature water and feed within an hour or two — never thaw in a microwave.'],
     ];
 }

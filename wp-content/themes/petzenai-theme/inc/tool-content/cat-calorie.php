@@ -67,6 +67,7 @@ function pz_faq_cat_calorie_calc() {
         ['Should I leave food out all day (free feeding)?', 'Free feeding makes calories hard to track and is linked to weight gain in many indoor cats. Measured meals, two to four a day, let you see exactly what she eats and notice early if her appetite changes. In homes with several cats, feed them separately so each cat eats only her own portion.'],
         ['How many calories can come from treats?', 'A widely used guideline is that treats should be no more than about 10% of the day’s calories. The calculator shows what that is for your cat. Count the treats toward the total and reduce her meals a little instead of adding treats on top.'],
         ['How often should I recalculate?', 'Check every month for kittens and every few months for adults, and any time her weight, activity or neuter status changes. Weigh her on the same scale, and adjust the amount by about 10% at a time if she is gaining or losing when she should not be.'],
+        ['Is this also a cat weight loss calculator?', 'Yes — set Goal to "Gentle weight loss" and it applies about 0.8× her Resting Energy Requirement instead of the maintenance multiplier. That\'s a starting point only; your vet should confirm her ideal weight and how fast it\'s safe for her to lose it, since rapid weight loss is genuinely dangerous in cats.'],
     ];
 }
 
