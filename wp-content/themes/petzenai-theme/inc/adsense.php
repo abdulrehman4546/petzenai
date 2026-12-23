@@ -31,7 +31,7 @@ function pz_adsense_page_eligible() {
     if ( is_front_page() ) return true;
     if ( ! is_page() ) return is_singular( 'post' );
     // Virtual category hubs also resolve to the tools page.
-    if ( is_page( [ 'tools', 'blog', 'contact', 'privacy-policy', 'terms-of-service' ] ) ) return false;
+    if ( is_page( [ 'tools', 'blog', 'about', 'contact', 'privacy-policy', 'terms-of-service' ] ) ) return false;
 
     $post = get_queried_object();
     if ( ! $post || empty( $post->post_name ) ) return true;

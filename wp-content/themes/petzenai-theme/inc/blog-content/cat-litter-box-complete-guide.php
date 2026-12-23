@@ -145,7 +145,7 @@ return [
 </ul>
 </div>
 <h2>Complete Your Cat’s Care Plan</h2>
-<p>A comfortable litter box setup is one piece of a bigger picture. If you suspect a urinary issue, don’t wait — read the signs in our <a href="/tools/cat-uti-symptoms-guide/">Cat UTI symptoms guide</a> and pair it with our <a href="/blog/cat-vaccination-schedule/">cat vaccination schedule</a> to keep the rest of your cat’s preventive care on track. Use the free <a href="/tools/pet-food-portion-calculator/">Pet Food Portion Calculator</a> to check hydration-supportive feeding, and if you’re still deciding whether a cat fits your household, take the <a href="/tools/what-pet-should-i-get/">Pet Match Quiz</a>.</p>
+<p>A comfortable litter box setup is one piece of a bigger picture. If you suspect a urinary issue, don’t wait — read the signs in our <a href="/tools/cat-uti-symptoms-guide/">Cat UTI symptoms guide</a> and pair it with our <a href="/blog/cat-vaccination-schedule/">cat vaccination schedule</a> to keep the rest of your cat’s preventive care on track. Read the <a href="/tools/cat-hydration-guide/">cat hydration guide</a> for everyday water intake, and if you’re still deciding whether a cat fits your household, take the <a href="/tools/what-pet-should-i-get/">Pet Match Quiz</a>.</p>
 <p><strong>🛠️ Free Tools:</strong> <a href="/tools/pet-food-portion-calculator/">Pet Food Portion Calculator</a>  ·  <a href="/tools/pet-age-calculator/">Pet Age Calculator</a></p>
 <div class="pz-related-reads"><strong>📚 Related Reading:</strong></p>
 <ul>

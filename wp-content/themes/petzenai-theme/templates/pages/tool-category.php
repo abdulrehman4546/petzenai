@@ -25,14 +25,15 @@ $tools_in_cat = $show_all
     ? $all_tools
     : array_values( array_filter($all_tools, fn($t) => $t['cat'] === $cat_slug) );
 
-$page_title = $show_all ? 'All 300 Pet Care Tools' : $cat_info['label'] . ' Tools';
+$page_title = $show_all ? 'Pet Care Tools & Guides' : $cat_info['label'] . ' Tools & Guides';
 $page_desc  = $show_all
-    ? 'Browse all 300 free pet care tools — calculators, guides, checkers, and trackers for dogs, cats, birds, rabbits, fish, reptiles, and more.'
-    : 'Free ' . strtolower($cat_info['label']) . ' tools — calculators, guides, checkers, and trackers. 100% free, no sign-up needed.';
+    ? 'Browse free pet care calculators, checkers, and written guides for dogs, cats, birds, rabbits, fish, reptiles, and more.'
+    : 'Browse free ' . strtolower($cat_info['label']) . ' tools and guides. No sign-up needed.';
 
 $type_icons  = ['calculator'=>'🔢','guide'=>'📖','checker'=>'✅','tracker'=>'📊'];
 $type_labels = ['calculator'=>'Calculator','guide'=>'Guide','checker'=>'Checker','tracker'=>'Tracker'];
 $cat_counts  = array_count_values( array_column($all_tools,'cat') );
+$available_types = array_fill_keys( array_column( $tools_in_cat, 'type' ), true );
 
 
 get_header();
@@ -131,21 +132,20 @@ get_header();
 <section class="pzc-hero">
   <?php if ( $show_all ) : ?>
     <span class="pzc-hero-icon">🐾</span>
-    <h1>All <span>300</span> Free Pet Care Tools</h1>
+    <h1>Free Pet Care <span>Tools &amp; Guides</span></h1>
     <p><?php echo esc_html($page_desc); ?></p>
     <div class="pzc-hero-stats">
-      <div class="pzc-stat"><strong>300</strong><span>Free Tools</span></div>
-      <div class="pzc-stat"><strong>15</strong><span>Categories</span></div>
+      <div class="pzc-stat"><strong><?php echo count( $all_tools ); ?></strong><span>Tools &amp; Guides</span></div>
+      <div class="pzc-stat"><strong><?php echo count( $cat_counts ); ?></strong><span>Categories</span></div>
       <div class="pzc-stat"><strong>0</strong><span>Sign-Up</span></div>
       <div class="pzc-stat"><strong>100%</strong><span>Free</span></div>
     </div>
   <?php else : ?>
     <span class="pzc-hero-icon"><?php echo $cat_info['icon']; ?></span>
-    <h1><?php echo esc_html($cat_info['label']); ?> <span>Tools</span></h1>
+    <h1><?php echo esc_html($cat_info['label']); ?> <span>Tools &amp; Guides</span></h1>
     <p><?php echo esc_html($page_desc); ?></p>
     <div class="pzc-hero-stats">
-      <div class="pzc-stat"><strong><?php echo count($tools_in_cat); ?></strong><span>Free Tools</span></div>
-      <div class="pzc-stat"><strong>Instant</strong><span>Results</span></div>
+      <div class="pzc-stat"><strong><?php echo count($tools_in_cat); ?></strong><span>Tools &amp; Guides</span></div>
       <div class="pzc-stat"><strong>100%</strong><span>Free</span></div>
       <div class="pzc-stat"><strong>0</strong><span>Sign-Up</span></div>
     </div>
@@ -203,13 +203,12 @@ get_header();
     </div>
     <div class="pzc-type-filter">
       <button class="pzc-type-btn active" data-type="all"><span class="pzc-type-label">All Types</span></button>
-      <button class="pzc-type-btn" data-type="calculator"><span class="pzc-type-icon">🔢</span><span class="pzc-type-label">Calculators</span></button>
-      <button class="pzc-type-btn" data-type="guide"><span class="pzc-type-icon">📖</span><span class="pzc-type-label">Guides</span></button>
-      <button class="pzc-type-btn" data-type="checker"><span class="pzc-type-icon">✅</span><span class="pzc-type-label">Checkers</span></button>
-      <button class="pzc-type-btn" data-type="tracker"><span class="pzc-type-icon">📊</span><span class="pzc-type-label">Trackers</span></button>
+      <?php foreach ( $type_labels as $type => $type_label ) : if ( empty( $available_types[ $type ] ) ) continue; ?>
+        <button class="pzc-type-btn" data-type="<?php echo esc_attr( $type ); ?>"><span class="pzc-type-icon"><?php echo esc_html( $type_icons[ $type ] ); ?></span><span class="pzc-type-label"><?php echo esc_html( $type_label . 's' ); ?></span></button>
+      <?php endforeach; ?>
     </div>
     <div class="pzc-count">
-      Showing <strong id="pzc-visible-count"><?php echo count($tools_in_cat); ?></strong> tools
+      Showing <strong id="pzc-visible-count"><?php echo count($tools_in_cat); ?></strong> results
     </div>
   </div>
 

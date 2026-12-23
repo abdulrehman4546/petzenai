@@ -65,7 +65,7 @@ $why_img  = pz_url( 'petzenai_why_image'  ) ?: 'https://images.unsplash.com/phot
       <div class="hero-stats">
         <div class="hero-stat">
           <span class="hero-stat-num"><?php echo (int) $pz_stat_tools; ?></span>
-          <span class="hero-stat-label">Free Tools</span>
+          <span class="hero-stat-label">Tools &amp; Guides</span>
         </div>
         <div class="hero-stat-divider" aria-hidden="true"></div>
         <div class="hero-stat">
@@ -173,7 +173,7 @@ $why_img  = pz_url( 'petzenai_why_image'  ) ?: 'https://images.unsplash.com/phot
   <div class="container">
     <div class="section-header" data-aos>
       <span class="section-tag">Browse by Category</span>
-      <h2 class="section-title"><?php echo (int) $pz_stat_tools; ?> Tools Across <span><?php echo (int) $pz_stat_cats; ?> Categories</span></h2>
+      <h2 class="section-title"><?php echo (int) $pz_stat_tools; ?> Tools &amp; Guides Across <span><?php echo (int) $pz_stat_cats; ?> Categories</span></h2>
       <p class="section-desc">Find the perfect care guide for every pet — dogs, cats, birds, fish, reptiles and more.</p>
     </div>
     <?php
@@ -217,7 +217,7 @@ $why_img  = pz_url( 'petzenai_why_image'  ) ?: 'https://images.unsplash.com/phot
           <span class="pz-cat-card-icon"><?php echo $cat['icon']; ?></span>
           <div>
             <div class="pz-cat-card-name"><?php echo esc_html($cat['label']); ?></div>
-            <div class="pz-cat-card-count"><?php echo $count; ?> Free Tools</div>
+            <div class="pz-cat-card-count"><?php echo $count; ?> Tools &amp; Guides</div>
           </div>
           <span class="pz-cat-card-arrow">→</span>
         </div>
@@ -350,7 +350,7 @@ $why_img  = pz_url( 'petzenai_why_image'  ) ?: 'https://images.unsplash.com/phot
       <?php
       $trust_stats = [
         ['📚', '30+', 'Blog Articles', 'Pet care guides covering nutrition, health, grooming, and training.'],
-        ['🛠️', $pz_stat_tools, 'Free Tools',         'Calculators, trackers, and guides covering nutrition, health, grooming, training, and more.'],
+        ['🛠️', $pz_stat_tools, 'Tools & Guides',     'Calculators and written guides for nutrition, health, grooming, and training.'],
         ['🐶', $pz_stat_pets, 'Pet Types Covered', 'Including dogs, cats, birds, rabbits, fish, and reptiles.'],
         ['✅', '100%',    'Free, Always',        'No subscriptions, no hidden fees, no sign-up required. Every tool on PetZenAI is completely free.'],
       ];

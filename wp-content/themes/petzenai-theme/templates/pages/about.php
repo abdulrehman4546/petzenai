@@ -57,7 +57,7 @@ get_header();
         require_once get_template_directory() . '/inc/tool-registry.php';
         $pz_all  = pz_get_published_tools();
         $stats = [
-          [ (string) count( $pz_all ), 'Free Tools' ],
+          [ (string) count( $pz_all ), 'Tools & Guides' ],
           [ (string) count( array_unique( array_column( $pz_all, 'cat' ) ) ), 'Tool Categories' ],
           [ (string) count( array_diff( array_unique( array_column( $pz_all, 'animal' ) ), [ 'all', 'small' ] ) ), 'Pet Types' ],
           [ '30+', 'Blog Guides' ],
@@ -102,13 +102,13 @@ get_header();
         <p>PetZenAI has free tools and guides for dogs, cats, birds, rabbits, fish, reptiles and small pets, grouped into categories you can browse:</p>
         <ul style="margin:0 0 16px 22px">
           <?php foreach ( $pz_about_cats as $pz_slug => $pz_c ) : if ( empty( $pz_about_counts[ $pz_slug ] ) ) continue; ?>
-          <li><a href="<?php echo esc_url( home_url( '/tools/' . $pz_slug . '/' ) ); ?>" style="color:var(--orange);font-weight:600"><?php echo esc_html( $pz_c['label'] ); ?></a>: <?php echo (int) $pz_about_counts[ $pz_slug ]; ?> tools</li>
+          <li><a href="<?php echo esc_url( home_url( '/tools/' . $pz_slug . '/' ) ); ?>" style="color:var(--orange);font-weight:600"><?php echo esc_html( $pz_c['label'] ); ?></a>: <?php echo (int) $pz_about_counts[ $pz_slug ]; ?> tools and guides</li>
           <?php endforeach; ?>
         </ul>
         <p>Our <a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" style="color:var(--orange);font-weight:600">blog</a> adds longer guides on grooming, feeding and everyday pet care.</p>
 
         <h3 style="font-size:20px;margin:28px 0 8px;color:#0D0D0D">How our tools work</h3>
-        <p>Our calculators use standard, widely published formulas, for example the Resting Energy Requirement (70 × body weight in kg<sup>0.75</sup>) for calorie estimates, and then adjust for life stage, neuter status and activity. Each tool page explains the method it uses, shows the result as a range because every pet is different, and runs in your browser. What you type into a calculator is not sent to our servers.</p>
+        <p>Each calculator explains the inputs it uses and what its result can tell you. For example, the <a href="<?php echo esc_url( home_url( '/tools/pet-food-portion-calculator/' ) ); ?>">Pet Food Portion Calculator</a> uses body weight, species and neuter status to estimate calories and portions for a healthy adult dog or cat. It provides a starting estimate you can discuss with your veterinarian. The calculator performs the calculation in your browser.</p>
 
         <h3 style="font-size:20px;margin:28px 0 8px;color:#0D0D0D">Our editorial approach</h3>
         <p>Our guides are written by the PetZenAI team from published pet-care information. Each tool page ends with links to veterinary and animal-welfare organisations such as the AVMA, the Merck Veterinary Manual, the ASPCA and WSAVA, so you can read the original guidance. We do not claim that pages are reviewed by veterinarians.</p>
