@@ -5,7 +5,7 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 function pz_hero_quickanswer_cockatiel_care_guide() { ?>
-    <div class="pz-hero-quickanswer"><strong>Quick answer:</strong> The Merck Veterinary Manual lists 20 × 20 × 30 inches as a minimum cage size for one cockatiel. Offer a bowl built mainly from pellets and fresh vegetables rather than seed, and enough out-of-cage time to stretch its long tail feathers and fly. Watch the crest for mood cues, and expect whistling long before any talking.</div>
+    <div class="pz-hero-quickanswer"><strong>Quick answer:</strong> The Merck Veterinary Manual lists 20 × 20 × 30 in (about 51 × 51 × 76 cm) as a minimum cage size for one cockatiel. Choose a larger cage if the perches and bowls leave little room to turn or stretch. Offer a species-appropriate diet based on pellets, with fresh vegetables and supervised activity.</div>
 <?php }
 
 function pz_what_is_cockatiel_care_guide() {
@@ -13,7 +13,10 @@ function pz_what_is_cockatiel_care_guide() {
     <p>The cockatiel (Nymphicus hollandicus) is a crested, long-tailed parrot from the cockatoo family, bred in many color mutations — grey, lutino, pied, pearl, and whiteface among them — but all sharing the same core housing and diet needs regardless of coloring.</p>
     <p>Its tail alone can run close to half the bird's total length, which is why a cockatiel's enclosure needs to be judged on floor footprint and depth, not just height the way a taller cage for a smaller bird might be. Use the <a href="/tools/bird-cage-size-calculator/">bird cage size calculator</a> to compare cage dimensions and bar spacing for cockatiels.</p>
     <p>Owners sometimes pick a cockatiel expecting a quieter version of a larger parrot, and that's broadly fair on noise — but the trade-off is a bird that leans on whistled contact calls and crest signals instead of words, so reading those cues matters more here than it does with chattier species.</p>
-    <p><strong>Day-to-day, caring for a cockatiel comes down to a short daily routine:</strong> fresh water and a pellet-and-vegetable bowl each morning, a crest-and-posture check so you catch illness early, supervised out-of-cage time most days, and a consistent lights-out schedule each evening. None of it takes long individually — it's the consistency that a cockatiel actually needs, more than any single task being complicated.</p>
+    <p><strong>Daily care:</strong> refresh food and water, check appetite and activity, supervise time out of the cage, and keep a consistent lights-out routine. A crest position makes sense only alongside the bird's posture, activity and surroundings.</p>
+    <h3>Check the furnished cage before bringing your bird home</h3>
+    <p>Once the perches and bowls are in, look at how a cockatiel would get from its usual perch to food and water. Leave space to turn and stretch without brushing the bars or a toy. The <a href="https://www.merckvetmanual.com/multimedia/table/minimum-and-bar-spacing-recommendations">Merck cage table</a> gives ½ in (about 13 mm) bar spacing as a reference. Measure the gaps near gates and feeding doors as well as the sides.</p>
+    <p>For the next step, use the <a href="/blog/cockatiel-cage-placement/">cockatiel cage placement guide</a> to compare rooms. If someone else will care for the bird, use the <a href="/blog/bird-sitter-handover-checklist/">bird-sitter handover checklist</a> to write down its routine.</p>
     <?php return ob_get_clean();
 }
 
@@ -48,7 +51,7 @@ function pz_steps_cockatiel_care_guide() {
         ['title' => 'Mix perch thickness across the cage', 'desc' => 'Swap at least one factory dowel perch for a natural branch of a different width, so the feet aren\'t gripping the same diameter every time they land.'],
         ['title' => 'Scout the room before any out-of-cage time', 'desc' => 'Shut windows, switch off fans, and tuck away anything chewable within reach, since a cockatiel loose in an unfamiliar room will land on and test whatever it can reach.'],
         ['title' => 'Build in daily one-on-one attention', 'desc' => 'A cockatiel housed alone leans more on its owner for company than a budgie typically would, so a consistent daily routine of handling or simply being nearby matters more here.'],
-        ['title' => 'Treat a drooping crest or fluffed stillness as urgent', 'desc' => 'A cockatiel that goes quiet, stops perching normally, or shows a flattened crest for an extended stretch is worth an avian vet visit the same day, since this species tends to hide illness until it is fairly advanced.'],
+        ['title' => 'Call an avian vet for changes in eating or activity', 'desc' => 'Reduced appetite, persistent fluffed stillness, or trouble perching warrant prompt veterinary advice. Read the crest alongside other behavior.'],
     ];
 }
 
@@ -75,11 +78,11 @@ function pz_mistakes_cockatiel_care_guide() {
 
 function pz_faq_cockatiel_care_guide() {
     return [
-        ['What size cage does a cockatiel need?', 'Merck lists 20 × 20 × 30 inches with 1/2-inch bar spacing. Choose a larger cage when possible so the bird can turn and stretch without brushing the bars.'],
+        ['What size cage does a cockatiel need?', 'Merck lists 20 × 20 × 30 in (about 51 × 51 × 76 cm) with ½ in (about 13 mm) bar spacing. Choose a larger cage when possible and check the clear space after adding perches and bowls.'],
         ['What should I feed a cockatiel?', 'Lead with pellets, add fresh vegetables most days, and keep seed to occasional amounts rather than the main event — a seed-heavy bowl is easy to fall into with this species since they\'ll eat it happily either way.'],
         ['Do cockatiels learn to talk?', 'Rarely, and not as readily as some other parrot species — whistling tunes is the far more common vocal skill, and a bird that whistles freely is usually a comfortable one.'],
         ['Can a cockatiel live alone without another bird?', 'Yes, more comfortably than many parrot species, provided its owner supplies the daily attention a second bird would otherwise have provided.'],
-        ['How can I tell if my cockatiel is unwell?', 'A crest held flat for long stretches, fluffed stillness, reduced activity, or any sudden change in droppings are all reasons to get an avian vet opinion rather than wait it out — this species is known for masking illness.'],
+        ['How can I tell if my cockatiel is unwell?', 'Call an avian vet promptly for persistent fluffed stillness, reduced appetite or activity, trouble perching, or a noticeable change in droppings. Crest position on its own cannot tell you whether the bird is ill.'],
         ['What does the crest position mean?', 'Loosely upright usually reads as settled; held flat and tight against the head more often signals fear, stress, or discomfort, especially paired with other behavior changes.'],
         ['Is a cockatiel a good choice as a first parrot?', 'Often recommended for that reason, but the flight space, varied diet, and daily attention requirements don\'t shrink to match the calmer temperament — plan for the same baseline care a more demanding species would need.'],
         ['How do you take care of a cockatiel day to day?', 'Fresh water and a pellet-and-vegetable bowl each morning, a quick crest-and-posture check, supervised time out of the cage most days, and a consistent evening lights-out routine. The individual tasks are simple — what matters is doing them consistently.'],

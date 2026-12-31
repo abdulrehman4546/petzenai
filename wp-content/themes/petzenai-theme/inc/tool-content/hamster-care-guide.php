@@ -58,7 +58,7 @@ function pz_steps_hamster_care_guide() {
 function pz_tips_hamster_care_guide() {
     return [
         ['Measure before you buy a cage', 'Pet store packaging labeled "hamster cage" isn\'t a reliable guide to whether the floor space is actually adequate.'],
-        ['Never assume a hamster wants a cage-mate', 'For the most popular pet hamster species, a companion is a welfare and safety risk rather than a kindness.'],
+        ['Confirm your hamster’s species before choosing housing', 'Set up one enclosure for a Syrian hamster. For advice on a different species, ask an experienced rescue or a vet that sees hamsters.'],
         ['Check wheel fit by watching your hamster run', 'A flat back while running is the clearest sign of a properly sized wheel; an arched back means it\'s time to size up.'],
         ['Let your hamster settle in before handling', 'A new hamster generally needs a week or two to adjust to a new home and your scent before handling begins.'],
         ['Use our other hamster tools for specifics', 'The cage size calculator, wheel size guide, and lifespan guide each cover one topic in more depth than this checklist.'],

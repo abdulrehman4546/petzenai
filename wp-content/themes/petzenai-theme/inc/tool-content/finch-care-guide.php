@@ -5,7 +5,7 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 function pz_hero_quickanswer_finch_care_guide() { ?>
-    <div class="pz-hero-quickanswer"><strong>Quick answer:</strong> Finches such as zebra finches and society finches are small, flock-oriented birds best kept in pairs or small groups rather than alone, which is the opposite of a solitary-friendly canary. They're a watch-and-enjoy pet rather than a hands-on one; finches rarely tame down to handling and do best left to their own activity in a spacious flight cage. Their diet is a simple finch seed mix plus occasional greens, and commonly kept species like zebra finches have a relatively short lifespan, often cited around 5 to 10 years.</div>
+    <div class="pz-hero-quickanswer"><strong>Quick answer:</strong> Pet finches such as zebra and society finches need compatible companions and a wide flight cage. Provide a species-appropriate formulated diet and enough feeding stations that each bird can reach food.</div>
 <?php }
 
 function pz_what_is_finch_care_guide() {
@@ -13,7 +13,9 @@ function pz_what_is_finch_care_guide() {
     <p>This guide covers finches as a pet category, which includes species like zebra finches and society finches that are commonly kept in home aviaries or flight cages. Finch care is built around a different relationship with the bird than most other pet birds offer.</p>
     <p>Finches are social with their own kind but not typically with people. Where parrots thrive on direct interaction and canaries do fine solo, finches fall into a third category: keep them in pairs or small groups of their own species, and expect to observe and enjoy them rather than handle them. Most finches never become comfortable being picked up or perched on a hand, and attempting to force that kind of interaction usually just stresses the bird.</p>
     <p>Because finches are kept in groups and are highly active flyers, cage space and flock composition matter more for this species than training or one-on-one bonding time. A lone finch, unlike a lone canary, is generally considered a less appropriate setup since finches look to each other for the social contact that canaries don't need and parrots usually get from their owner.</p>
-    <p><strong>Can you train a finch at all?</strong> Not the way you'd train a parrot to step up onto a hand — but hands-off target training does genuinely work with finches. The method: hold out a chopstick or similar target stick with a treat at the tip, close enough that the bird can reach it without leaving its comfort zone, and pair a touch of the stick with a click or marker word plus the treat. Over several short sessions, move the stick a little farther each time. This teaches the finch to follow a target and move where you want it to go — useful for guiding it back into a cage or between enclosures — without ever needing to pick it up. It's a slower, more hands-off kind of "training" than most pet owners expect, but it's a real one.</p>
+    <h3>Check that both finches can reach food</h3>
+    <p>In a cage for a compatible pair, try separate food dishes in different locations and leave the center clear for flight. Watch from a distance during a regular feeding period. Note whether both birds can land, eat and leave without one blocking the other. If a finch is repeatedly chased off, check the cage layout and consult an avian vet about the pair.</p>
+    <p><a href="https://vcahospitals.com/know-your-pet/finches-feeding">VCA's finch feeding guide</a> explains why a formulated food is the main part of a pet finch's diet and why a seed-based diet should be changed gradually.</p>
     <?php return ob_get_clean();
 }
 
@@ -46,7 +48,7 @@ function pz_steps_finch_care_guide() {
         ['title' => 'Get at least a pair, not a single finch', 'desc' => 'Finches are social with their own species and generally should not be kept alone; a pair or small same-species group is the standard setup.'],
         ['title' => 'Choose a wide flight cage sized for the group, not just one bird', 'desc' => 'Finches are constant, active flyers, so cage width and the number of birds sharing it both factor into how much space is actually needed.'],
         ['title' => 'Plan to watch rather than handle', 'desc' => 'Set expectations for an observation-based pet from the start; most finches don\'t become comfortable being picked up, and that\'s normal for the species.'],
-        ['title' => 'Feed a finch-specific seed mix with occasional greens', 'desc' => 'A finch seed blend covers most of their diet, with small amounts of leafy greens or vegetables added a few times a week.'],
+        ['title' => 'Use a formulated finch food', 'desc' => 'Offer a nutritionally complete food suited to the species, with fresh produce and a small amount of seed. Ask an avian vet how to change an established seed diet gradually.'],
         ['title' => 'Keep the group composition stable once established', 'desc' => 'Finches form their own social order within a group; repeatedly adding and removing birds can create stress that a stable group avoids.'],
         ['title' => 'Watch the group for one bird being excluded or picked on', 'desc' => 'Occasional pecking order behavior is normal, but one bird being consistently chased from food or perches is worth addressing with more space or a calmer mix of birds.'],
     ];
@@ -78,7 +80,7 @@ function pz_faq_finch_care_guide() {
         ['Do finches like to be held?', 'Generally no. Most finches don\'t tame to handling the way parrots can, and this is a pet meant to be watched and enjoyed rather than handled.'],
         ['What\'s the difference between finch care and canary care?', 'Canaries generally do well living alone, while finches are social with their own species and are typically kept in pairs or small groups instead.'],
         ['How long do pet finches live?', 'Commonly kept species like zebra finches are often cited around 5 to 10 years, shorter than canaries and much shorter than larger parrots.'],
-        ['What do finches eat?', 'A finch-specific seed mix as the base diet, with occasional leafy greens or vegetables added a few times a week.'],
+        ['What do finches eat?', 'Use a formulated food for finches as the base, with fresh produce and a small amount of seed. An avian vet can help tailor the diet to your birds.'],
         ['How big should a finch cage be?', 'Wide and horizontal rather than tall, with enough room for the whole group to fly back and forth, not just perch.'],
         ['Is it normal for finches to squabble in a group?', 'Some pecking-order behavior is normal, but one bird being consistently excluded from food or perches is worth addressing with more space.'],
         ['How do you train a finch?', 'Not by hand-taming — target training is the realistic option. Hold a target stick with a treat at the tip near the bird, pair a touch with a click or marker and the treat, then gradually move the stick farther away over several sessions. It teaches the finch to follow and move on cue without ever being picked up.'],

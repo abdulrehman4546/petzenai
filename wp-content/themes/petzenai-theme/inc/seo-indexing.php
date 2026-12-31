@@ -350,7 +350,7 @@ function pz_tool_description( $tool ) {
         'cat-bathing-guide' => 'How to bathe a cat step by step: when a bath is actually needed, safe shampoo, and how to keep the process calm.',
         'parrot-feeding-guide' => 'Parrot feeding guide: why pellets and fresh vegetables should anchor the diet, why seed should stay a treat, and foods parrots should never eat.',
         'budgie-care-guide' => 'Budgie care guide: cage size, flock needs, and daily diet basics for keeping a happy, healthy pet budgie or parakeet.',
-        'cockatiel-care-guide' => 'Cockatiel care guide: cage size, daily diet, and reading crest and behavior cues for a calmer, healthier pet cockatiel.',
+        'cockatiel-care-guide' => 'Check cockatiel cage dimensions in inches and centimeters, test the space around perches, and plan feeding and daily care.',
         'bird-food-portion-calculator' => 'Plan pet bird food portions by species, track weight and leftovers, and know when to ask an avian veterinarian about diet changes.',
         'rabbit-food-portion-calculator' => 'Plan an adult rabbit’s meals around unlimited grass hay, leafy greens and measured pellets. Learn what to track when changing the diet.',
         'cat-lifespan-calculator' => 'Learn what affects a cat’s lifespan, why individual cats vary, and what to discuss with your vet as your cat ages.',
@@ -364,12 +364,12 @@ function pz_tool_description( $tool ) {
         'african-grey-parrot-care' => 'African grey parrot care: meeting their above-average intelligence with enrichment, plus diet, cage, and bonding basics.',
         'lovebird-care-guide' => 'Lovebird care guide: their intense pair-bonding instinct, cage size, daily diet, and handling a nippy, bold temperament.',
         'cockatoo-care-guide' => 'Cockatoo care guide: their constant need for physical contact, high volume, and avoiding feather-destructive behavior.',
-        'canary-care-guide' => 'Canary care guide: why males sing and females mostly don\'t, solo housing, simple diet, and realistic lifespan.',
+        'canary-care-guide' => 'Set up a canary cage, choose a formulated diet, and learn what to watch when your canary sings less or changes its routine.',
         'bird-egg-incubation-guide' => 'Bird egg incubation guide: temperature, humidity, turning eggs, and checking fertility by candling.',
         'bird-sleep-requirements-guide' => 'How much sleep pet birds need, why 10-12 hours of darkness matters, and signs of sleep deprivation.',
         'bird-feather-plucking-guide' => 'Bird feather plucking causes: behavioral, medical, and environmental triggers, and when to see an avian vet.',
-        'finch-care-guide' => 'Finch care guide: why finches need their own flock, aren\'t a handling pet, diet, cage size, and lifespan.',
-        'corn-snake-care-guide' => 'Help your corn snake get used to gentle handling. Learn how to pick it up, spot stress, and choose when to wait, plus feeding and enclosure basics.',
+        'finch-care-guide' => 'Plan a flight cage for pet finches, check that each bird can reach food, and learn the basics of a formulated finch diet.',
+        'corn-snake-care-guide' => 'Learn how to handle a corn snake gently, when to wait, and how to use a three-session handling log to record its response.',
     ];
     if ( isset( $custom[ $tool['slug'] ] ) ) return $custom[ $tool['slug'] ];
     $title  = trim( preg_replace( '/\s*[:|—-]\s*(Complete|Step[- ]by[- ]Step)?.*$/u', '', $tool['title'] ) ) ?: $tool['title'];

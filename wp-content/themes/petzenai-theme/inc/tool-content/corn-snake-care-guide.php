@@ -20,10 +20,17 @@ function pz_what_is_corn_snake_care_guide() {
       <li><strong>Let a new snake settle.</strong> Give it about a week in its enclosure before you start routine handling. Set up a secure hiding place so it can retreat.</li>
       <li><strong>Lift gently with both hands.</strong> Wash your hands, keep other pets out of the room, and scoop from underneath. Support the snake in two places as it moves through your hands.</li>
       <li><strong>Keep the first sessions short.</strong> Start with a few minutes in a warm room. Put your snake back if it starts struggling or pulls its head back into a tight S-shape.</li>
-      <li><strong>Choose the right time.</strong> Leave at least 48 hours after a meal and postpone handling while your snake is shedding.</li>
+      <li><strong>Choose the right time.</strong> The RSPCA advises waiting at least 48 hours after a meal and avoiding handling while your snake is shedding.</li>
     </ol>
     <p>For more on handling and enclosure setup, see the <a href="https://www.rspca.org.uk/adviceandwelfare/pets/other/cornsnake">RSPCA's corn snake care guide</a>.</p>
-    <h4>What to feed a corn snake</h4>
+    <h3>Keep a three-session handling log</h3>
+    <p>For each attempt, note the date, last meal, whether your snake is shedding, and what it did as you approached. Record the sessions you postponed too. That helps distinguish a response to handling from a day when the snake needed quiet.</p>
+    <ul>
+      <li><strong>First attempt:</strong> The snake drew its neck back into an S-shape. Close the enclosure and record that you skipped handling.</li>
+      <li><strong>Next suitable day:</strong> The snake moved steadily across both hands with its body supported. Note the short session and how it settled after returning to the enclosure.</li>
+      <li><strong>Third check:</strong> Compare the notes before trying again. If the response is different, leave the session short or postpone it.</li>
+    </ul>
+    <h3>What to feed a corn snake</h3>
     <p>Corn snakes eat whole rodent prey — there's no separate "snake food" to shop for. Getting the size and schedule right matters more than the species of rodent.</p>
     <ul>
       <li><strong>Prey size:</strong> match the prey's width to the widest part of your snake's body, not its length. A snake with a 1-inch-wide midsection should get prey around 1 inch wide — going noticeably bigger doesn't speed up growth, it just raises the risk of regurgitation.</li>

@@ -5,15 +5,17 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 function pz_hero_quickanswer_canary_care_guide() { ?>
-    <div class="pz-hero-quickanswer"><strong>Quick answer:</strong> Canaries are kept mainly for their song rather than for hands-on interaction, and male canaries sing far more than females, which is worth knowing before picking a bird if singing is the point. Unlike parrots and other flock birds, a single canary generally does fine alone and often does better that way, since two canaries housed together can become aggressive rather than bonded. Their care centers on a simple seed-and-pellet diet with fresh greens, a cage with horizontal room to fly, and a lifespan commonly cited around 10 to 15 years.</div>
+    <div class="pz-hero-quickanswer"><strong>Quick answer:</strong> A pet canary needs a cage with horizontal flight space, a stable daily routine and a formulated canary food. Song varies by individual and can change during a molt. Watch changes in appetite, posture and activity alongside changes in song.</div>
 <?php }
 
 function pz_what_is_canary_care_guide() {
     ob_start(); ?>
     <p>This guide covers what makes canary care different from the parrot-family birds most pet bird advice is written for. Canaries aren't parrots at all; they're finches bred for centuries primarily for their singing voice, and that history shapes almost everything about how they're kept.</p>
     <p>The biggest difference is temperament and social structure. Parrots and parrot-family birds like lovebirds or budgies are flock animals that generally need company, whether from another bird or from frequent interaction with their owner. Canaries don't share that need. A canary kept alone in a suitably sized cage typically does fine, and in many cases prefers solitude, since canaries can be territorial and two canaries sharing a cage sometimes fight rather than keep each other company.</p>
-    <p>The other defining trait is song. Male canaries are the singers; their song is the whole reason the species became popular as a pet, and a male in good health will sing regularly, especially in the morning. Females typically make simple calls rather than full song. Canaries also aren't talkers or mimics the way parrots can be, so anyone expecting words or tricks from a canary is thinking of the wrong type of bird entirely.</p>
-    <p>However you phrase the search — caring for canaries, looking after a canary, or canary bird care — it all comes back to the same short list: a wide cage, a simple seed-and-pellet diet with fresh greens, a stable light and routine schedule, and, if you want song, a male rather than a female.</p>
+    <p>Canaries vary in how often and how loudly they sing. Males are usually the more frequent singers. Song can slow or stop during a molt, so it helps to know the usual behavior of your own bird.</p>
+    <h3>Learn your canary’s normal song pattern</h3>
+    <p>While your bird is well, note when it usually sings, how much it eats, and where it likes to perch. Add a quick note about activity and droppings. If its song changes, those observations give you something specific to describe to the clinic. Contact an avian vet promptly if the bird is quieter and also eating less, sitting fluffed, or showing other changes.</p>
+    <p>For daily food choices and a gradual transition from seed, see <a href="https://vcacanada.com/know-your-pet/canaries-feeding">VCA Canada's canary feeding guide</a>.</p>
     <?php return ob_get_clean();
 }
 
@@ -23,11 +25,11 @@ function pz_why_important_canary_care_guide() {
     <div class="pz-why-grid">
       <div class="pz-why-item">
         <span class="pz-why-icon">🎵</span>
-        <div><strong>Song is the reason to have a canary at all</strong><p>If the goal is a singing bird, a male canary is the right choice; females generally don't sing, so sex matters a lot more here than with most other pet birds.</p></div>
+        <div><strong>Listen for changes in song</strong><p>Frequency and volume vary. Record changes alongside appetite and activity so you can explain what is different.</p></div>
       </div>
       <div class="pz-why-item">
         <span class="pz-why-icon">🧍</span>
-        <div><strong>Solo housing is normal, not a compromise</strong><p>Unlike flock-dependent parrots, a single canary in a properly sized cage generally does well on its own, and pairing two canaries can lead to territorial aggression rather than companionship.</p></div>
+        <div><strong>Plan housing around the individual bird</strong><p>A single canary can have a suitable enclosure on its own. Adding another canary calls for space, supervision, and a plan to separate them if they fight.</p></div>
       </div>
       <div class="pz-why-item">
         <span class="pz-why-icon">↔️</span>
@@ -35,7 +37,7 @@ function pz_why_important_canary_care_guide() {
       </div>
       <div class="pz-why-item">
         <span class="pz-why-icon">🥗</span>
-        <div><strong>Diet is simple compared with larger parrots</strong><p>A canary-specific seed mix or pellet blend with regular fresh greens covers most of their nutritional needs, without the variety-heavy diet planning larger parrots require.</p></div>
+        <div><strong>Choose a formulated canary food</strong><p>Use a nutritionally complete canary food as the base. Fresh greens and a small amount of seed can complement it.</p></div>
       </div>
     </div>
     <?php return ob_get_clean();
@@ -43,10 +45,10 @@ function pz_why_important_canary_care_guide() {
 
 function pz_steps_canary_care_guide() {
     return [
-        ['title' => 'Decide if you want a singer, and pick a male if so', 'desc' => 'Male canaries sing; females generally don\'t, so confirm the sex of the bird you\'re getting if song is the reason for keeping one.'],
+        ['title' => 'Set expectations for song', 'desc' => 'Ask the rescue or breeder about the individual bird. Males generally sing more often, but song changes with season and molt.'],
         ['title' => 'Choose a cage that\'s wide rather than tall', 'desc' => 'Canaries fly horizontally more than they climb, so a long, wide cage suits them better than a tall narrow one built for climbing parrots.'],
-        ['title' => 'House your canary alone unless you have a specific breeding setup', 'desc' => 'A single canary in an appropriately sized cage typically does well on its own; housing two together risks territorial conflict rather than bonding.'],
-        ['title' => 'Feed a canary-specific seed or pellet mix plus fresh greens', 'desc' => 'Canary feed blends are formulated for this species\' smaller size and needs; add leafy greens and small amounts of vegetables a few times a week.'],
+        ['title' => 'Plan separate housing if needed', 'desc' => 'Ask an avian vet or experienced rescue before pairing canaries. Prepare enough space and an alternate enclosure in case the birds cannot share safely.'],
+        ['title' => 'Offer a formulated canary diet', 'desc' => 'Use a complete canary food with fresh greens and a small amount of seed. Discuss gradual food changes with an avian vet.'],
         ['title' => 'Place the cage somewhere with a stable routine and light cycle', 'desc' => 'Canaries do best with a predictable daily schedule, consistent light and darkness hours, and a location away from drafts or constant disruption.'],
         ['title' => 'Watch for stopped singing or appetite changes', 'desc' => 'A male that suddenly stops singing, or any canary that stops eating normally, is a signal worth checking into rather than waiting out.'],
     ];
@@ -74,12 +76,11 @@ function pz_mistakes_canary_care_guide() {
 
 function pz_faq_canary_care_guide() {
     return [
-        ['Do canaries need a companion bird?', 'No. Unlike parrots, a single canary in a suitably sized cage typically does fine alone, and often prefers it, since two canaries together can become territorial.'],
-        ['Why won\'t my canary sing?', 'Only males sing as a rule, and even males sing less during molting or when stressed, unwell, or kept on an inconsistent routine.'],
+        ['Do canaries need a companion bird?', 'A canary can live in an appropriate enclosure on its own. Consult an avian vet or experienced rescue if you are considering a pair.'],
+        ['Why is my canary singing less?', 'Song can change during a molt or when a bird is stressed or unwell. Contact an avian vet promptly if the change comes with reduced appetite, persistent fluffed stillness, or other changes.'],
         ['Can canaries learn to talk like parrots?', 'No, canaries don\'t mimic speech or sounds the way some parrots do; their vocal repertoire is song and simple calls.'],
-        ['How long do canaries typically live?', 'Owners commonly report a lifespan around 10 to 15 years for a well-kept canary, noticeably shorter than many larger parrot species.'],
+        ['How long do canaries typically live?', 'A canary can be a long-term commitment. Lifespan varies with the bird and its health, so ask about its history when adopting.'],
         ['What should a canary cage look like?', 'Wider and longer rather than tall, since canaries fly horizontally rather than climbing, with enough room for short flights between perches.'],
-        ['What do canaries eat day to day?', 'A canary-formulated seed or pellet mix as the base, with fresh leafy greens and small amounts of vegetables added regularly.'],
-        ['Is it cruel to keep just one canary?', 'No. This species is naturally more solitary than flock birds like parrots, so a single canary with proper cage size and care is a normal, appropriate setup.'],
+        ['What do canaries eat day to day?', 'Offer a complete canary food as the base, with fresh greens and a small amount of seed. Ask an avian vet about the needs of your bird.'],
     ];
 }

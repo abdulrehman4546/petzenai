@@ -5,11 +5,11 @@ return [
     'slug'        => 'hamster-care-guide-beginners',
     'title'       => 'Hamster Care Guide for Beginners: Setup to Vet Signs',
     'status'      => 'publish',
-    'revision'    => 4,   // bumped: added cage cleaning/maintenance section + FAQ (GSC keyword-gap fix)
+    'revision'    => 5,
     'featured'    => [ 'file' => 'assets/img/blog/hamster-care-guide-beginners.jpg', 'alt' => 'Syrian hamster holding a piece of lettuce in a clean cage' ],
     'category'    => 'Small Pets',
     'keyword'     => 'hamster care guide for beginners',
-    'description' => "New to hamsters? This beginner's guide covers true cage and wheel sizing, diet, taming, wet tail warning signs, and an FAQ to help your hamster thrive.",
+    'description' => 'Set up a hamster cage with floor measurements in inches and centimeters. Learn how to plan bedding, choose a wheel, and start a daily care routine.',
     'excerpt'     => 'Most pet-store hamster cages are far too small, and species differences most new owners are never told can mean the difference between a thriving hamster and a dangerous mistake. Here is the complete setup, diet, taming, and health picture.',
     'content'     => <<<'HTML'
 <p>Myth: two hamsters are happier than one because “hamsters like company.” For the most commonly kept pet hamster species, this is not just wrong but genuinely dangerous — housing the wrong combination together can end in a fight to the death. Hamsters are one of the most popular small pets in the world, and unfortunately one of the most commonly mistreated through ignorance rather than intention, precisely because so much conventional wisdom about them is species-specific in ways new owners aren’t told.</p>
@@ -27,11 +27,15 @@ return [
 <p>Slender, mouse-like appearance (3–4 inches). Generally kept alone, similar to Syrians. Known for their long tails and curious personalities. Lifespan: 2–3 years.</p>
 <p>The takeaway: <strong>never assume a hamster wants or needs a cage-mate</strong> — for the most popular pet hamster species, a companion is a serious welfare and safety risk, not a kindness. If you specifically want a pair, research dwarf species carefully, buy same-sex littermates, and be prepared to separate them permanently at the first sign of real aggression.</p>
 <figure class="pz-blog-img"><img src="/wp-content/themes/petzenai-theme/assets/img/blog/hamster-cage-setup.webp" srcset="/wp-content/themes/petzenai-theme/assets/img/blog/hamster-cage-setup-768.webp 768w, /wp-content/themes/petzenai-theme/assets/img/blog/hamster-cage-setup.webp 1200w" sizes="auto, (max-width: 820px) 100vw, 820px" alt="Syrian hamster in a large cage with deep bedding, a solid running wheel and a hideout" width="1200" height="675" loading="lazy" decoding="async"><figcaption>Deep bedding, a solid wheel and hideouts make a good hamster setup. (AI-generated image)</figcaption></figure>
-<h2>Housing: Size Matters Enormously</h2>
-<p>The single biggest welfare issue in hamster keeping is inadequate cage size. Most cages sold in pet stores are <strong>far too small</strong>. Research and welfare organizations have transformed understanding of how much space these animals need over the past decade.</p>
-<h3>Minimum Space Requirements</h3>
-<p>The current evidence-based minimum for a Syrian hamster is <strong>775 square inches (5,000 cm²) of unbroken floor space</strong> — UK welfare organizations including Blue Cross and PDSA now specifically recommend a minimum footprint of around 100cm x 50cm for hamsters of any species. For perspective, a typical pet store starter cage offers 200–400 sq inches — roughly a quarter of what is needed.</p>
-<p>Hamsters in the wild travel several miles per night foraging. They can’t do this in a small cage. Insufficient space leads to stereotypic bar-chewing behavior (a sign of chronic stress), aggression, and reduced lifespan.</p>
+<h2>How to Measure a Hamster Cage</h2>
+<p>Measure the inside length and width of the main floor before buying an enclosure. If the walls flare out, use the dimensions at the base. Shelves and connecting tubes do not add to that continuous footprint.</p>
+<h3>Compare the Floor Footprint</h3>
+<p><a href="https://www.bluecross.org.uk/advice/hamster/hamster-care">Blue Cross in the UK</a> recommends at least <strong>100 × 50 cm of floor space and 50 cm of height</strong> for a hamster enclosure. That floor area is 5,000 cm², or about 775 in². The <a href="https://spca.bc.ca/get-help/pet-care/caring-for-small-animals/hamster/">BC SPCA in Canada</a> recommends a large, deep, solid-bottom enclosure. The <a href="https://www.merckvetmanual.com/all-other-pets/hamsters/providing-a-home-for-a-hamster">Merck Veterinary Manual</a> also emphasizes a solid floor, deep bedding, good airflow, and room for nesting, eating, and exercise.</p>
+<p><strong>Example:</strong> If a tank measures 36 × 18 in on the inside, its floor is 648 in² (about 4,181 cm²). Even if the tank is tall, its footprint is still smaller than the Blue Cross benchmark. Measure the room above the planned bedding separately to see whether the wheel can stand upright. For an irregular enclosure, sketch the usable floor before comparing it with a rectangular model.</p>
+<figure class="pz-blog-img">
+<img src="/wp-content/themes/petzenai-theme/assets/img/blog/hamster-cage-footprint-example.webp" width="1200" height="780" loading="lazy" decoding="async" alt="Hamster cage floor diagram. Inside floor measurements of 36 by 18 inches give 648 square inches, or about 4,181 square centimeters.">
+<figcaption>Use the clear floor at the base. Record floor area and usable height separately.</figcaption>
+</figure>
 <h3>Best Cage Types</h3>
 <ul>
 <li><strong>Large glass or plastic storage bins:</strong> Modified storage containers (40-gallon equivalent or larger) with ventilated lids are popular in the hamster-keeping community for their low cost and generous size</li>
@@ -39,7 +43,7 @@ return [
 <li><strong>Properly sized wire cages:</strong> 1/2 inch bar spacing for Syrians, 1/4 inch for dwarfs to prevent escape and injury. Must be large enough.</li>
 </ul>
 <h3>Substrate: The Most Important Element</h3>
-<p>Hamsters are burrowing animals. Access to deep substrate where they can construct complex burrow systems is one of the most important enrichment opportunities. Substrate should be <strong>at least 6 inches deep</strong>, ideally 8–12 inches.</p>
+<p>Hamsters need enough bedding to dig and maintain tunnels. Blue Cross recommends at least <strong>20 cm (about 8 in)</strong> of suitable digging bedding. Before buying the enclosure, check that it can accommodate deep bedding as well as an upright wheel, a hide, and access to food and water.</p>
 <ul>
 <li>✅ <strong>Paper-based bedding</strong> (Carefresh, unbleached paper pulp) — excellent, highly absorbent, low dust</li>
 <li>✅ <strong>Aspen shavings</strong> — safe hardwood bedding with no aromatic oils, good for burrowing</li>
@@ -126,7 +130,7 @@ return [
 <h2>Frequently Asked Questions</h2>
 
 <h3>How much space does a hamster cage need?</h3>
-<p>At least 775 square inches (about 5,000 cm²) of unbroken floor space for a Syrian hamster, which is roughly a 100cm x 50cm footprint. Most starter cages sold in pet stores offer only 200–400 square inches, around a quarter of what welfare organizations now recommend.</p>
+<p>Blue Cross recommends a floor at least 100 × 50 cm, or about 775 in², plus 50 cm (about 20 in) of height. Measure the inside base and look for room above the bedding to fit an upright wheel.</p>
 
 <h3>Can two hamsters live together?</h3>
 <p>Syrian hamsters cannot. They are strictly solitary and will fight, sometimes fatally, once they reach sexual maturity, even if they are siblings from the same litter. Some dwarf species, such as Roborovskis or Campbell's, can sometimes be kept in same-sex pairs if introduced as littermates and watched closely, but this is never guaranteed to work and any sign of chasing or cornering means separating them immediately.</p>
