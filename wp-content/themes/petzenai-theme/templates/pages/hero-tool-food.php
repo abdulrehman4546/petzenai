@@ -110,7 +110,14 @@ get_header();
 </main>
 
 <script>
-document.getElementById('ht-food-form').addEventListener('submit', function (event) {
+const foodForm = document.getElementById('ht-food-form');
+const foodResult = document.getElementById('ht-result');
+
+foodForm.addEventListener('input', function () {
+  foodResult.replaceChildren();
+});
+
+foodForm.addEventListener('submit', function (event) {
   event.preventDefault();
   const species = document.getElementById('ht_species').value;
   const status = document.getElementById('ht_status').value;
@@ -118,7 +125,6 @@ document.getElementById('ht-food-form').addEventListener('submit', function (eve
   const unit = document.getElementById('ht_weight_unit').value;
   const foodCalories = document.getElementById('ht_food_calories').valueAsNumber;
   const foodUnit = document.getElementById('ht_food_unit').value;
-  const result = document.getElementById('ht-result');
   const factors = {
     dog: { neutered: 1.6, intact: 1.8 },
     cat: { neutered: 1.2, intact: 1.4 }
@@ -138,7 +144,7 @@ document.getElementById('ht-food-form').addEventListener('submit', function (eve
       + ' ' + label.unit + ' per day if all calories come from this food.</p>'
     : '';
 
-  result.innerHTML = '<div class="ht-result-box">'
+  foodResult.innerHTML = '<div class="ht-result-box">'
     + '<div class="ht-result-top"><div class="ht-result-num">' + Math.round(maintenanceCalories)
     + '<span class="ht-result-unit"> kcal/day</span></div><div class="ht-result-label">Estimated maintenance calories</div></div>'
     + amount
