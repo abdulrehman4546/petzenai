@@ -8,13 +8,15 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 function pz_hero_quickanswer_goldfish_care_guide() { ?>
-    <div class="pz-hero-quickanswer"><strong>Quick answer:</strong> Goldfish are a coldwater species, commonly kept around 65-72°F without needing a heater. They produce far more waste relative to their size than most keepers expect, so they need larger tanks and stronger filtration than their small starting size suggests. Well-cared-for goldfish are often cited as living 10-15+ years or longer, a lifespan frequently cut short by undersized bowl-style keeping.</div>
+    <div class="pz-hero-quickanswer"><strong>Quick answer:</strong> Plan a goldfish tank around the adult fish’s swimming space, waste output and filtration. Measure the actual water temperature before deciding whether it needs a heater.</div>
 <?php }
 
 function pz_what_is_goldfish_care_guide() {
     ob_start(); ?>
-    <p>Goldfish care differs in a few key ways from the assumptions many new keepers start with. As a coldwater species, goldfish are commonly kept around 65-72°F, a different category from tropical fish that need a heater — the point here is simply that goldfish fall in that cooler category, not the warmer tropical range.</p>
-    <p>What surprises most new keepers is bioload: goldfish produce a lot more waste relative to their body size than many other common aquarium fish, which means they typically need bigger tanks and more filtration capacity than their initial small size would suggest. This guide also covers why goldfish can live a long time — commonly cited as 10-15+ years or more with good care — and why that long potential lifespan is so often cut short by small-bowl keeping, plus how fancy and common/comet varieties differ enough to affect care.</p>
+    <p>Goldfish generally suit cooler water than many tropical species. Check the needs of your variety and measure the water rather than assuming the aquarium stays at room temperature.</p>
+    <h3>Compare tank capacity and filter fit</h3>
+    <p>Read the model’s stated volume and check which gallon the label uses. A tank sold as 40 US gal is about 151 L. A label of 40 Imperial gal means about 182 L. These examples explain the units without suggesting a tank size for every goldfish.</p>
+    <p>Write down the estimated adult size and whether you have a fancy or single-tail goldfish, then check the swimming space and the filter manufacturer’s rating. The <a href="https://www.rvc.ac.uk/Media/Default/Beaumont%20Sainsbury%20Animal%20Hospital/EXOTICS/Animal%20Care%20Factsheets/Goldfish%20care%20sheet%202024%20jh.pdf">Royal Veterinary College goldfish care sheet</a> explains why a large tank and suitable filtration matter.</p>
     <?php return ob_get_clean();
 }
 
@@ -24,7 +26,7 @@ function pz_why_important_goldfish_care_guide() {
     <div class="pz-why-grid">
       <div class="pz-why-item">
         <span class="pz-why-icon">❄️</span>
-        <div><strong>Goldfish are coldwater, not tropical</strong><p>They're commonly kept around 65-72°F, a cooler category than tropical species, generally without needing supplemental heating in most homes.</p></div>
+        <div><strong>Check winter temperature swings</strong><p>Read the tank thermometer before dawn and in the evening, especially in a room that cools overnight. Ask what temperature range suits the fish you keep.</p></div>
       </div>
       <div class="pz-why-item">
         <span class="pz-why-icon">💩</span>
@@ -44,7 +46,7 @@ function pz_why_important_goldfish_care_guide() {
 
 function pz_steps_goldfish_care_guide() {
     return [
-        ['title' => 'Confirm goldfish fall in the coldwater category for your setup', 'desc' => 'Most homes don\'t need a heater for goldfish, since they\'re commonly kept around 65-72°F.'],
+        ['title' => 'Check water temperature before buying a heater', 'desc' => 'A room that cools at night can change the tank temperature. Compare thermometer readings with guidance for your goldfish variety.'],
         ['title' => 'Size the tank for bioload, not just current fish length', 'desc' => 'Because goldfish produce more waste than their size implies, plan for a larger tank and stronger filtration than you might for a similarly sized tropical fish.'],
         ['title' => 'Identify whether you have a fancy or common/comet variety', 'desc' => 'Fancy body shapes generally swim less efficiently, which can affect how you feed and what swimming changes are worth watching for.'],
         ['title' => 'Plan filtration with goldfish\'s waste output in mind', 'desc' => 'Stronger filtration than the tank size alone would suggest is a common recommendation specifically because of goldfish bioload.'],
@@ -69,13 +71,13 @@ function pz_mistakes_goldfish_care_guide() {
         ['❌ Sizing the tank only to the goldfish\'s current length', 'Goldfish bioload and growth mean a tank sized for the young fish often becomes inadequate as it matures.'],
         ['❌ Under-filtering because the tank "looks" big enough', 'Goldfish produce more waste than many similarly sized fish, so filtration needs often exceed what the tank size alone would suggest.'],
         ['❌ Assuming all goldfish varieties swim and behave the same', 'Fancy body types can have different swimming ability and care needs compared to common or comet goldfish.'],
-        ['❌ Adding a heater goldfish don\'t need', 'As a coldwater species, goldfish are commonly kept around 65-72°F, generally without supplemental heating in most home environments.'],
+        ['❌ Assuming room temperature stays constant', 'Use tank readings to spot overnight and seasonal shifts. Choose equipment based on the fish and actual conditions.'],
     ];
 }
 
 function pz_faq_goldfish_care_guide() {
     return [
-        ['Do goldfish need a heater?', 'Usually not — goldfish are a coldwater species commonly kept around 65-72°F, which most homes reach without supplemental heating.'],
+        ['Do goldfish need a heater?', 'It depends on the variety, the room and how steady the water temperature stays. Check actual tank readings and ask a knowledgeable aquatic veterinarian or specialist if you are unsure.'],
         ['Why do goldfish need such a big tank?', 'Goldfish produce a lot more waste relative to their size than many other aquarium fish, so tank size and filtration need to account for that bioload, not just the fish\'s length.'],
         ['How long do goldfish live?', 'Well-cared-for goldfish are commonly cited as living 10-15+ years or more, though that lifespan is often cut short by small-bowl keeping.'],
         ['Are fancy goldfish harder to care for than common goldfish?', 'In some ways yes — fancy body shapes often swim less efficiently than sleeker common or comet types, which can affect feeding and the physical issues worth watching for.'],

@@ -8,12 +8,18 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 function pz_hero_quickanswer_saltwater_aquarium_guide() { ?>
-    <div class="pz-hero-quickanswer"><strong>Quick answer:</strong> A saltwater, or marine, tank differs from a freshwater one mainly in needing a salinity measurement (specific gravity), generally higher equipment and maintenance demands, and often live rock that needs to be "cured" before fish are added. Marine fish and invertebrates also tend to be more sensitive to swings in water parameters than most freshwater community fish.</div>
+    <div class="pz-hero-quickanswer"><strong>Quick answer:</strong> Set up a marine tank with the equipment and test kits for the livestock you plan to keep. Measure salinity regularly. Replace evaporated water with suitable freshwater and refill after a water change with prepared saltwater matched to the aquarium.</div>
 <?php }
 
 function pz_what_is_saltwater_aquarium_guide() {
     ob_start(); ?>
-    <p>A saltwater (marine) aquarium is fundamentally different from a freshwater setup, not just a freshwater tank with salt added. The core new concept is salinity, usually measured as specific gravity, which needs regular testing alongside the water quality checks any aquarium requires.</p>
+    <p>Salinity describes dissolved salt in the water. Specific gravity is a density ratio that can be used to estimate salinity. Check which scale the instrument shows and follow its calibration instructions.</p>
+    <h3>Top-up or water change?</h3>
+    <ul>
+    <li><strong>The water level dropped through evaporation:</strong> salt remains in the aquarium. Top up with suitable freshwater, following your system’s water preparation routine.</li>
+    <li><strong>You removed water for a scheduled change:</strong> both water and salt left the aquarium. Refill with prepared marine water matched to the system’s salinity and temperature.</li>
+    </ul>
+    <p>Mark your usual full water line and test after routine maintenance. See the <a href="https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-marine-fish/how-to-test-for-water-quality-in-a-marine-tank-aquarium/">OATA guide to marine water testing</a>.</p>
     <p>Saltwater setups generally come with higher equipment, cost, and maintenance demands than freshwater tanks, partly because marine fish and invertebrates tend to be more sensitive to swings in water parameters. Many saltwater tanks also use live rock, porous rock colonized by beneficial organisms, which typically needs a "curing" period to let organic matter die off and stabilize before fish are introduced. This guide focuses on what's different about the marine side rather than repeating general freshwater water-quality basics.</p>
     <?php return ob_get_clean();
 }
@@ -24,7 +30,7 @@ function pz_why_important_saltwater_aquarium_guide() {
     <div class="pz-why-grid">
       <div class="pz-why-item">
         <span class="pz-why-icon">🧂</span>
-        <div><strong>Salinity (specific gravity) is a new measurement to track</strong><p>Freshwater tanks don't require this at all, but marine tanks need regular salinity testing alongside standard water quality checks.</p></div>
+        <div><strong>Record the instrument scale</strong><p>Use the same units in your records and follow the instrument instructions. Check salinity needs for the animals you plan to keep.</p></div>
       </div>
       <div class="pz-why-item">
         <span class="pz-why-icon">💰</span>
@@ -44,7 +50,7 @@ function pz_why_important_saltwater_aquarium_guide() {
 
 function pz_steps_saltwater_aquarium_guide() {
     return [
-        ['title' => 'Learn to test and maintain salinity (specific gravity)', 'desc' => 'This is the core new measurement a marine tank requires that a freshwater setup doesn\'t involve at all.'],
+        ['title' => 'Learn to measure salinity', 'desc' => 'Check whether your instrument displays salinity or specific gravity. Compare readings on the same scale and follow the manufacturer’s calibration instructions.'],
         ['title' => 'Budget for generally higher equipment and maintenance needs', 'desc' => 'Saltwater setups commonly cost more and require more consistent upkeep than an equivalent freshwater tank.'],
         ['title' => 'Cure live rock before adding fish, if your setup uses it', 'desc' => 'Letting organic matter on the rock die off and stabilize during curing helps avoid a rough start for the tank\'s water quality.'],
         ['title' => 'Research your specific marine species\' sensitivity', 'desc' => 'Many saltwater species tolerate less parameter fluctuation than freshwater community fish, so stability matters even more here.'],
@@ -75,7 +81,7 @@ function pz_mistakes_saltwater_aquarium_guide() {
 
 function pz_faq_saltwater_aquarium_guide() {
     return [
-        ['What\'s the main difference between saltwater and freshwater tanks?', 'Salinity (specific gravity) is the core new concept, along with generally higher equipment and maintenance demands and often more sensitive species.'],
+        ['What is the main difference between marine and freshwater tank setup?', 'A marine aquarium requires suitable saltwater and routine salinity checks in addition to other tank and equipment requirements.'],
         ['Do saltwater tanks need more maintenance than freshwater tanks?', 'Generally yes — saltwater setups commonly require more consistent upkeep and more specialized equipment than an equivalent freshwater tank.'],
         ['What is live rock curing?', 'It\'s a stabilization period for live rock that lets organic matter die off before fish are added, reducing the risk of poor water conditions early on.'],
         ['Are saltwater fish more sensitive than freshwater fish?', 'Many marine species tolerate less fluctuation in water parameters than common freshwater community fish, making stability especially important.'],

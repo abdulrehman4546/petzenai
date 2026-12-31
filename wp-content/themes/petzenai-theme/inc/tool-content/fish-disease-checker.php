@@ -8,13 +8,20 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 function pz_hero_quickanswer_fish_disease_checker() { ?>
-    <div class="pz-hero-quickanswer"><strong>Quick answer:</strong> White spots (commonly called ich), ragged or deteriorating fins (fin rot), cottony or fuzzy patches (fungal infections), and trouble swimming upright (swim bladder issues) are among the most frequently recognized signs of fish illness. Many of these trace back to poor water quality, so testing your water is a useful first step alongside watching for these signs.</div>
+    <div class="pz-hero-quickanswer"><strong>Quick answer:</strong> Changes in appetite, swimming, fins or skin may signal a problem. Record what changed, test the water and contact an aquatic veterinarian for fish showing signs of illness. Several conditions can look alike.</div>
 <?php }
 
 function pz_what_is_fish_disease_checker() {
     ob_start(); ?>
     <p>This guide walks through common recognizable signs of fish illness — changes in eating, swimming, appearance, droppings, and water quality — to help you spot when something looks off. It's built around recognition, not diagnosis or treatment: the goal is helping you notice a pattern worth acting on, not telling you what medication to use.</p>
-    <p>A recurring theme among recognizable fish health issues, including white spots, fin rot, fungal patches, and swimming trouble, is that they frequently trace back to underlying water quality problems. Because of that, checking your water parameters is a useful companion step whenever a fish is showing signs of illness, not just a separate maintenance task.</p>
+    <h3>What to record before calling an aquatic vet</h3>
+    <ul>
+    <li>When you first noticed the change and whether it affects one fish or several.</li>
+    <li>Recent additions, maintenance, water changes or equipment interruptions.</li>
+    <li>The temperature, ammonia and nitrite readings, with units and time tested.</li>
+    <li>A clear photo or video of the affected fish, if you can take it without disturbing the tank.</li>
+    </ul>
+    <p>For example, two fish suddenly spending more time at the surface after a filter stoppage is useful context. Report the timing, affected fish and water readings together. The <a href="https://www.avma.org/resources/pet-owners/petcare/got-sick-fish">American Veterinary Medical Association’s fish illness guide</a> explains why many conditions can look similar.</p>
     <?php return ob_get_clean();
 }
 
@@ -24,7 +31,7 @@ function pz_why_important_fish_disease_checker() {
     <div class="pz-why-grid">
       <div class="pz-why-item">
         <span class="pz-why-icon">⚪</span>
-        <div><strong>White spots are among the most commonly cited beginner fish disease signs</strong><p>Often referred to as ich, small white spots scattered over the body and fins are one of the more recognizable and frequently discussed symptoms in community aquariums.</p></div>
+        <div><strong>Describe the spots you see</strong><p>Note where the spots appear and whether they are also visible on other fish. White spots can have more than one cause.</p></div>
       </div>
       <div class="pz-why-item">
         <span class="pz-why-icon">🪶</span>
@@ -45,11 +52,11 @@ function pz_why_important_fish_disease_checker() {
 function pz_steps_fish_disease_checker() {
     return [
         ['title' => 'Observe eating behavior first', 'desc' => 'A fish eating less than usual or refusing food entirely is often one of the earliest noticeable changes.'],
-        ['title' => 'Watch how the fish is swimming', 'desc' => 'Sluggish movement, floating, sinking, spinning, or staying at the bottom or surface can point to a swim bladder issue or other underlying problem.'],
+        ['title' => 'Describe how the fish is swimming', 'desc' => 'Record floating, sinking, spinning, gasping at the surface or reduced activity, and note whether the change is intermittent or continuous.'],
         ['title' => 'Check for visible physical changes', 'desc' => 'Look for white spots, discoloration, fin damage, fuzzy or cottony patches, or unusual bloating.'],
         ['title' => 'Note any changes in droppings', 'desc' => 'White, stringy, or otherwise unusual-looking droppings can be an additional clue worth tracking alongside other signs.'],
         ['title' => 'Test your water parameters', 'desc' => 'Since many fish health issues trace back to water quality, testing helps identify whether that\'s a likely contributing factor.'],
-        ['title' => 'Quarantine a fish showing signs when possible', 'desc' => 'Separating an affected fish can help limit the signs from spreading to tankmates while you address water quality and observe further changes.'],
+        ['title' => 'Ask about safe separation', 'desc' => 'Ask an aquatic veterinarian whether moving the fish would help. A separate tank needs suitable water and equipment for that species.'],
     ];
 }
 
@@ -75,11 +82,11 @@ function pz_mistakes_fish_disease_checker() {
 
 function pz_faq_fish_disease_checker() {
     return [
-        ['What are white spots on fish usually a sign of?', 'Small white spots scattered over the body and fins are commonly referred to as ich and are among the most frequently cited beginner fish disease signs.'],
+        ['What can white spots on fish mean?', 'White spots can have several causes, including parasites. Appearance alone is insufficient to identify the condition or choose a treatment.'],
         ['What does fin rot look like?', 'Fin rot commonly shows up as ragged, shortening, or discolored fin edges, often linked to underlying water quality issues.'],
         ['Why does water quality matter for fish disease?', 'Many recognizable fish health issues trace back to water conditions, so testing water alongside watching for symptoms addresses a likely root cause, not just the visible sign.'],
-        ['Should I quarantine a sick fish?', 'When possible, yes — separating an affected fish can help limit signs from spreading to tankmates while you investigate water quality and watch for changes.'],
-        ['What does trouble swimming upright usually indicate?', 'Floating, sinking, or struggling to stay upright is often associated with swim bladder issues, which are worth noting alongside other signs like appetite and appearance.'],
+        ['Should I move a sick fish to a separate tank?', 'Ask an aquatic veterinarian based on the signs, water readings and whether you have a suitable separate tank.'],
+        ['What should I note if a fish cannot swim normally?', 'Record when the change started, what the fish does, whether other fish are affected and the latest water readings. Share a video with an aquatic veterinarian if possible.'],
         ['Can this guide tell me exactly what disease my fish has or how to treat it?', 'No — this guide is built around recognizing common signs, not diagnosing a specific disease or providing treatment instructions. Testing your water and observing the fuller pattern of signs is the practical next step.'],
     ];
 }

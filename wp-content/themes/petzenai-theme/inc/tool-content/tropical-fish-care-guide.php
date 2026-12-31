@@ -8,13 +8,19 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 function pz_hero_quickanswer_tropical_fish_care_guide() { ?>
-    <div class="pz-hero-quickanswer"><strong>Quick answer:</strong> "Tropical fish" is a broad category defined mainly by needing warm, heated water, commonly cited around 75-80°F, rather than a single species. This page covers what the category has in common — heating needs and basic community-tank compatibility — as a starting point before researching a specific species in depth.</div>
+    <div class="pz-hero-quickanswer"><strong>Quick answer:</strong> Plan a freshwater tropical tank around the fish you want to keep. Compare adult size, shared water conditions and group needs before buying. Prepare and cycle the tank before adding fish.</div>
 <?php }
 
 function pz_what_is_tropical_fish_care_guide() {
     ob_start(); ?>
-    <p>Tropical fish is a broad category covering many different species that share one defining trait: they need warm, heated water, commonly cited around 75-80°F, rather than the cooler conditions a coldwater species like goldfish is kept in. Beyond that shared temperature need, tropical species vary enormously in size, temperament, and specific care requirements.</p>
-    <p>This guide is intended as a category-level starting point rather than a deep dive into any single fish. It covers what "tropical" actually means for setup purposes and the basics of building a compatible community tank, so you have a foundation before researching the specific needs of whichever species you choose to keep.</p>
+    <p>Tropical freshwater fish come from different habitats. Check each species for temperature, pH, water hardness and adult size before choosing tankmates or equipment.</p>
+    <h3>Compare two species before choosing tankmates</h3>
+    <ol>
+    <li>Write down each species’ adult size, group size, usual swimming zone and temperament.</li>
+    <li>Compare temperature ranges in °F and °C, then check pH and water hardness. Mark any range that has little or no overlap.</li>
+    <li>Check that the adult groups will have enough room and that the tank can maintain the shared conditions.</li>
+    </ol>
+    <p>For example, two species can prefer similar temperatures and still be a poor fit when one needs a larger group or distinctly different water hardness. Use the <a href="https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-set-up-and-look-after-a-freshwater-tank-aquarium/">OATA freshwater setup guide</a> and the <a href="/tools/fish-tank-cycling-guide/">fish tank cycling guide</a> before stocking.</p>
     <?php return ob_get_clean();
 }
 
@@ -24,7 +30,7 @@ function pz_why_important_tropical_fish_care_guide() {
     <div class="pz-why-grid">
       <div class="pz-why-item">
         <span class="pz-why-icon">🌡️</span>
-        <div><strong>The shared trait is warm water, not a single species</strong><p>Tropical species are commonly kept around 75-80°F — that shared heating need is what defines the category, not any particular look or size.</p></div>
+        <div><strong>Different fish need different water conditions</strong><p>Check the species’ care ranges and measure the aquarium’s water. The word tropical alone cannot tell you which fish are compatible.</p></div>
       </div>
       <div class="pz-why-item">
         <span class="pz-why-icon">🧩</span>
@@ -44,7 +50,7 @@ function pz_why_important_tropical_fish_care_guide() {
 
 function pz_steps_tropical_fish_care_guide() {
     return [
-        ['title' => 'Confirm your chosen species actually falls in the tropical category', 'desc' => 'Check whether it needs the warmer, heated range commonly cited around 75-80°F before assuming standard tropical setup applies.'],
+        ['title' => 'Record the needs of each species', 'desc' => 'Check the species’ temperature, water hardness, group size and adult swimming space before deciding if it suits your tank.'],
         ['title' => 'Set up a heater and thermometer as the category baseline', 'desc' => 'Since warm water is what defines the tropical category, reliable heating equipment is the first piece of equipment to get right.'],
         ['title' => 'Research compatibility beyond just shared temperature needs', 'desc' => 'Two tropical species sharing the same temperature range can still clash on temperament, size, or activity level in a community tank.'],
         ['title' => 'Start researching your specific species in depth', 'desc' => 'Use this category overview as a baseline, then move to species-specific feeding, tank size, and behavior details for the fish you actually choose.'],
@@ -66,7 +72,7 @@ function pz_tips_tropical_fish_care_guide() {
 function pz_mistakes_tropical_fish_care_guide() {
     return [
         ['❌ Assuming "tropical fish" means one specific care routine', 'The category spans many species with different temperaments, sizes, and specific needs beyond the shared warm-water requirement.'],
-        ['❌ Stopping research at the category level', 'Knowing the general 75-80°F range is a starting point, not a substitute for researching your specific chosen species.'],
+        ['❌ Assuming all tropical fish share one temperature range', 'Use species-specific guidance and compare the ranges for the fish you want to keep together.'],
         ['❌ Assuming shared temperature needs mean good compatibility', 'Two tropical species can need the same water temperature yet still be a poor match for the same community tank.'],
         ['❌ Mixing tropical and coldwater species in the same tank', 'Coldwater species like goldfish don\'t share the tropical category\'s warm-water needs, making the pairing generally unsuitable.'],
         ['❌ Buying fish one at a time without a stocking plan', 'Adding species individually without considering overall compatibility can lead to a mismatched community tank.'],
@@ -75,11 +81,11 @@ function pz_mistakes_tropical_fish_care_guide() {
 
 function pz_faq_tropical_fish_care_guide() {
     return [
-        ['What does "tropical fish" actually mean?', 'It\'s a broad category of species that need warm, heated water, commonly cited around 75-80°F, rather than a description of any single fish.'],
+        ['What does tropical freshwater fish mean?', 'It describes fish from warm regions. Individual species still differ in the temperature and water conditions they need.'],
         ['Do all tropical fish have the same care needs?', 'No — beyond sharing a warm-water temperature need, tropical species vary widely in size, temperament, and specific care requirements.'],
         ['Can any tropical fish live together?', 'Not necessarily — shared temperature needs don\'t guarantee compatibility, so temperament and size still need separate research before combining species.'],
         ['Can tropical fish live with goldfish?', 'Generally not recommended, since goldfish are a coldwater species and don\'t share the tropical category\'s warm-water needs.'],
         ['Where should I go after reading a general tropical fish guide?', 'Move on to researching your specific chosen species in depth, since this type of overview is a starting point rather than complete species-specific care.'],
-        ['Do tropical fish need a heater?', 'Yes — needing warm, heated water around the commonly cited 75-80°F range is the defining trait of the tropical category.'],
+        ['Do tropical freshwater fish need a heater?', 'Many tanks need a thermostatic heater to maintain a stable range. Compare actual water readings with the requirements of the species you are keeping.'],
     ];
 }

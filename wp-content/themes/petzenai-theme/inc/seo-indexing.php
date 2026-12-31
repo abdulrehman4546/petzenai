@@ -370,6 +370,11 @@ function pz_tool_description( $tool ) {
         'bird-feather-plucking-guide' => 'Bird feather plucking causes: behavioral, medical, and environmental triggers, and when to see an avian vet.',
         'finch-care-guide' => 'Plan a flight cage for pet finches, check that each bird can reach food, and learn the basics of a formulated finch diet.',
         'corn-snake-care-guide' => 'Learn how to handle a corn snake gently, when to wait, and how to use a three-session handling log to record its response.',
+        'fish-disease-checker' => 'Know which changes in swimming, breathing, appetite, and skin to record when aquarium fish look unwell, and when to ask an aquatic vet.',
+        'goldfish-care-guide' => 'Set up a goldfish tank with room to swim, suitable filtration, and a feeding routine. Learn what to watch as your goldfish grows.',
+        'reptile-uvb-lighting-guide' => 'Learn how reptile UVB bulb type, distance, mesh, and the basking area affect exposure, and what to check before replacing a bulb.',
+        'saltwater-aquarium-guide' => 'Plan a first saltwater aquarium with the right equipment, a way to measure salinity, and time to cycle the tank before adding fish.',
+        'tropical-fish-care-guide' => 'Plan a freshwater tropical tank, cycle the filter, choose compatible fish, and build a routine for feeding and water changes.',
     ];
     if ( isset( $custom[ $tool['slug'] ] ) ) return $custom[ $tool['slug'] ];
     $title  = trim( preg_replace( '/\s*[:|—-]\s*(Complete|Step[- ]by[- ]Step)?.*$/u', '', $tool['title'] ) ) ?: $tool['title'];
