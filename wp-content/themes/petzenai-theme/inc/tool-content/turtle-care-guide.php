@@ -9,10 +9,28 @@ function pz_hero_quickanswer_turtle_care_guide() { ?>
     <div class="pz-hero-quickanswer"><strong>Quick answer:</strong> Most pet turtles are aquatic or semi-aquatic, so their housing needs both a water area for swimming and a dry basking area to climb out onto, unlike the fully terrestrial setups used for lizards and snakes. Diet varies a lot by species and shifts with age, with many turtles being omnivorous and the balance of plant-to-animal food changing as they mature. A healthy, intact shell is a turtle-specific thing to watch for, and many commonly kept pet turtles live for decades, often outliving their owners.</div>
 <?php }
 
+function pz_what_is_heading_turtle_care_guide() {
+    return 'Set Up an Aquatic Turtle Habitat';
+}
+
 function pz_what_is_turtle_care_guide() {
     ob_start(); ?>
     <p>A pet turtle is an aquatic or semi-aquatic reptile, which sets its housing apart from the terrestrial lizards and snakes covered in other guides. Rather than a single land-based enclosure, a turtle's habitat generally needs both a water area it can swim in and a dry basking area it can climb onto.</p>
     <p>This guide covers that water-and-land housing setup, how diet varies by species and shifts with age, shell health as a turtle-specific concept distinct from the skin-shedding concerns of lizards, and the long, often decades-long lifespan many pet turtles have.</p>
+    <p>This setup is for an aquatic or semi-aquatic pet turtle such as a red-eared slider, also called a terrapin in the UK. Species with different swimming abilities or terrestrial habits need a different setup. Confirm the species before buying a tank or lamp.</p>
+    <h3>Check the route from the water to the basking platform</h3>
+    <ol>
+      <li><strong>Water:</strong> Plan clear swimming space, with equipment and décor placed so the turtle can move around them.</li>
+      <li><strong>Ramp:</strong> At the normal water level, make sure the turtle can reach the ramp and climb it without being pinched between the platform and tank wall.</li>
+      <li><strong>Dry platform:</strong> Check that the entire turtle can rest clear of the water. Measure from the lamp to the turtle’s basking position, accounting for the cover or mesh.</li>
+      <li><strong>Access:</strong> Leave room to maintain the filter and remove debris without dismantling the platform.</li>
+    </ol>
+    <figure>
+      <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/tools/aquatic-turtle-habitat-check.webp' ); ?>" width="1200" height="740" loading="lazy" decoding="async" alt="Aquatic turtle enclosure shown from the side, with open swimming water, a submerged ramp and a dry basking platform above the waterline.">
+      <figcaption>A layout check for an aquatic turtle. Use species-specific guidance for dimensions and equipment placement.</figcaption>
+    </figure>
+    <h4>Recheck the route after maintenance</h4>
+    <p>Look at the access ramp after refilling the tank or adjusting the platform. The water may look deep enough while the start of the ramp is still out of reach. Use the <a href="/tools/reptile-uvb-lighting-guide/">reptile UVB setup guide</a> to record the lamp model and installation. For species-specific housing, compare the <a href="https://www.rspca.org.uk/adviceandwelfare/pets/other/terrapin">RSPCA terrapin guide</a> and <a href="https://vcacanada.com/know-your-pet/turtles-aquatic-housing">VCA Canada’s aquatic turtle housing guide</a>.</p>
     <?php return ob_get_clean();
 }
 

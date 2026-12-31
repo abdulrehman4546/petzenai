@@ -375,6 +375,7 @@ function pz_tool_description( $tool ) {
         'reptile-uvb-lighting-guide' => 'Learn how reptile UVB bulb type, distance, mesh, and the basking area affect exposure, and what to check before replacing a bulb.',
         'saltwater-aquarium-guide' => 'Plan a first saltwater aquarium with the right equipment, a way to measure salinity, and time to cycle the tank before adding fish.',
         'tropical-fish-care-guide' => 'Plan a freshwater tropical tank, cycle the filter, choose compatible fish, and build a routine for feeding and water changes.',
+        'turtle-care-guide' => 'Plan an aquatic pet turtle enclosure with swimming space, filtration, and a dry basking area. Learn the basics of diet and daily care.',
     ];
     if ( isset( $custom[ $tool['slug'] ] ) ) return $custom[ $tool['slug'] ];
     $title  = trim( preg_replace( '/\s*[:|—-]\s*(Complete|Step[- ]by[- ]Step)?.*$/u', '', $tool['title'] ) ) ?: $tool['title'];
