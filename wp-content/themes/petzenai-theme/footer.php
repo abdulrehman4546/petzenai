@@ -6,7 +6,7 @@
         <div class="footer-brand-logo">
           <span class="logo-icon">🐾</span> PetZen<span>AI</span>
         </div>
-        <p class="footer-brand-desc">Free diet planning and pet care tools for healthier, happier pets across America. Your trusted partner in pet wellness.</p>
+        <p class="footer-brand-desc">Free pet care guides, feeding calculators, and everyday planners for pet owners.</p>
         <div class="footer-socials">
           <?php $fb = get_theme_mod('petzenai_social_facebook',''); ?>
           <?php if($fb): ?><a href="<?php echo esc_url($fb); ?>" class="footer-social" aria-label="Facebook" target="_blank" rel="noopener">📘</a><?php endif; ?>
@@ -33,7 +33,7 @@
         <ul class="footer-links">
           <li><a href="<?php echo home_url('/tools/pet-food-portion-calculator/'); ?>">Food Calculator</a></li>
           <li><a href="<?php echo home_url('/tools/pet-age-calculator/'); ?>">Age Calculator</a></li>
-          <li><a href="<?php echo home_url('/tools/pet-vaccination-schedule/'); ?>">Vaccine Tracker</a></li>
+          <li><a href="<?php echo home_url('/tools/pet-vaccination-schedule/'); ?>">Vaccination Record Planner</a></li>
           <li><a href="<?php echo home_url('/tools/ai-pet-name-generator/'); ?>">Name Generator</a></li>
           <li><a href="<?php echo home_url('/tools/pet-exercise-calculator/'); ?>">Exercise Planner</a></li>
         </ul>

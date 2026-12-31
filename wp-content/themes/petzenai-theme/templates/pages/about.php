@@ -99,7 +99,7 @@ get_header();
         foreach ( $pz_all as $pz_t ) { $pz_about_counts[ $pz_t['cat'] ] = ( $pz_about_counts[ $pz_t['cat'] ] ?? 0 ) + 1; }
         $pz_about_cats = pz_get_tool_categories();
         ?>
-        <p>PetZenAI has free tools and guides for dogs, cats, birds, rabbits, fish, reptiles and small pets, grouped into categories you can browse:</p>
+        <p>PetZenAI publishes free tools and guides for pet owners in the United States, United Kingdom, and Canada. Browse by animal or by the task you need to do:</p>
         <ul style="margin:0 0 16px 22px">
           <?php foreach ( $pz_about_cats as $pz_slug => $pz_c ) : if ( empty( $pz_about_counts[ $pz_slug ] ) ) continue; ?>
           <li><a href="<?php echo esc_url( home_url( '/tools/' . $pz_slug . '/' ) ); ?>" style="color:var(--orange);font-weight:600"><?php echo esc_html( $pz_c['label'] ); ?></a>: <?php echo (int) $pz_about_counts[ $pz_slug ]; ?> tools and guides</li>
@@ -111,7 +111,7 @@ get_header();
         <p>Each calculator explains the inputs it uses and what its result can tell you. For example, the <a href="<?php echo esc_url( home_url( '/tools/pet-food-portion-calculator/' ) ); ?>">Pet Food Portion Calculator</a> uses body weight, species and neuter status to estimate calories and portions for a healthy adult dog or cat. It provides a starting estimate you can discuss with your veterinarian. The calculator performs the calculation in your browser.</p>
 
         <h3 style="font-size:20px;margin:28px 0 8px;color:#0D0D0D">Our editorial approach</h3>
-        <p>Our guides are written by the PetZenAI team from published pet-care information. Each tool page ends with links to veterinary and animal-welfare organisations such as the AVMA, the Merck Veterinary Manual, the ASPCA and WSAVA, so you can read the original guidance. We do not claim that pages are reviewed by veterinarians.</p>
+        <p>The PetZenAI editorial team writes these guides using published pet-care information. Where a page relies on specific guidance, check its links for the source and the pets it applies to. We use references such as the Merck Veterinary Manual, AVMA, RSPCA and BC SPCA. PetZenAI guides do not carry an independent veterinary review by default.</p>
         <p>PetZenAI is an educational resource, not a veterinary practice. Nothing on this site is veterinary advice, diagnosis or treatment. If your pet is unwell, or you are unsure, contact a licensed veterinarian. In an emergency, call your nearest emergency clinic or a poison helpline.</p>
 
         <h3 style="font-size:20px;margin:28px 0 8px;color:#0D0D0D">Corrections and updates</h3>
@@ -137,7 +137,7 @@ get_header();
           ['🔬','Science First','Our tools use standard, widely published formulas and we link to veterinary organisations so you can read more.'],
           ['💚','Pet Welfare','We put the health and happiness of animals above everything else.'],
           ['🆓','Always Free','Quality pet care information should be accessible to everyone, regardless of budget.'],
-          ['🤝','Community','We are building a community of informed, caring pet owners across America.'],
+          ['🤝','Reader Feedback','Tell us when a guide misses a step or a tool result is hard to use.'],
           ['🔒','Privacy','We never sell your data. No accounts required to use any of our tools.'],
           ['⚡','Accuracy','We review and update our tools regularly.'],
         ];
