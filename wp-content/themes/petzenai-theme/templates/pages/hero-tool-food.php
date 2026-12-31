@@ -53,14 +53,17 @@ get_header();
             </select>
           </div>
           <div class="ht-field">
-            <label for="ht_food_calories">Food calories per cup or can (optional)</label>
-            <input type="number" id="ht_food_calories" class="ht-input" placeholder="e.g. 360" min="1" step="any">
+            <label for="ht_food_calories">Calories from the food label (optional)</label>
+            <input type="number" id="ht_food_calories" class="ht-input" placeholder="e.g. 360" min="1" step="any" aria-describedby="ht_food_calories_help">
+            <small id="ht_food_calories_help">Enter the kcal number and select the same unit printed next to it.</small>
           </div>
           <div class="ht-field">
             <label for="ht_food_unit">Food label unit</label>
             <select id="ht_food_unit" class="ht-select">
               <option value="cups">Per cup</option>
               <option value="cans">Per can</option>
+              <option value="per100g">Per 100 g</option>
+              <option value="perkg">Per kg</option>
             </select>
           </div>
         </div>
@@ -79,12 +82,22 @@ get_header();
       <div class="ht-info-card">
         <h3>Using the food label</h3>
         <ol>
-          <li>Find the kcal per cup or per can on the food label. Match that unit in the calculator.</li>
-          <li>If your pet also eats treats or another food, subtract those calories before dividing the remainder by the kcal per cup or can.</li>
+          <li>Find the food’s energy in kcal per cup, per can, per 100 g, or per kg. Match the unit beside the kcal number. A figure for the bag’s total weight is a different measurement.</li>
+          <li>If your pet also eats treats or another food, account for that energy before using the full daily estimate for one food.</li>
           <li>Use the estimate as a starting point. Track weight and body condition with your veterinary team.</li>
         </ol>
         <p>Ask your veterinarian for a feeding plan if your pet is growing, pregnant, nursing, changing weight, on a therapeutic diet, or has a medical condition. Other species need species-specific feeding guidance.</p>
         <p><a href="https://wsava.org/global-guidelines/global-nutrition-guidelines/">WSAVA nutrition and body condition resources</a></p>
+      </div>
+      <div class="ht-info-card">
+        <h3>Worked example with a metric food label</h3>
+        <p>Suppose a food label says <strong>380 kcal per 100 g</strong>. That is 3.8 kcal per gram. For the example dog above, 794 ÷ 3.8 is about 209 g per day if all energy comes from that food. If a label gives 3,800 kcal per kg instead, the calculator returns the same portion. This is an example conversion, not a universal serving size.</p>
+        <figure>
+          <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/tools/pet-food-metric-label-example.webp' ); ?>" width="1200" height="700" loading="lazy" decoding="async" alt="Example food labels showing 380 kilocalories per 100 grams and 3,800 kilocalories per kilogram. Both equal 3.8 kilocalories per gram." style="height:auto;width:100%">
+          <figcaption>Match the unit on the label before calculating the portion.</figcaption>
+        </figure>
+        <h4>When to measure grams instead of cups</h4>
+        <p>If the label gives energy by weight, use a kitchen scale. Put the empty bowl on the scale, zero it, and then add the food. If the label only gives kcal per cup or can, use that option, or look for a manufacturer-supplied weight per serving to make a weight-based conversion.</p>
       </div>
       <div class="ht-related"><h3>🔗 Related Tools</h3>
         <a href="<?php echo home_url('/tools/pet-age-calculator/'); ?>" class="ht-rel-link">🎂 Pet Age Calculator →</a>
@@ -113,8 +126,16 @@ document.getElementById('ht-food-form').addEventListener('submit', function (eve
   const kilograms = unit === 'kg' ? weight : weight * 0.45359237;
   const restingCalories = 70 * Math.pow(kilograms, 0.75);
   const maintenanceCalories = restingCalories * factors[species][status];
-  const amount = foodCalories > 0
-    ? '<p>' + (maintenanceCalories / foodCalories).toFixed(2) + ' ' + foodUnit + ' per day if all calories come from this food.</p>'
+  const foodUnits = {
+    cups: { amountPerLabel: 1, unit: 'cups', decimals: 2 },
+    cans: { amountPerLabel: 1, unit: 'cans', decimals: 2 },
+    per100g: { amountPerLabel: 100, unit: 'g', decimals: 1 },
+    perkg: { amountPerLabel: 1000, unit: 'g', decimals: 1 }
+  };
+  const label = foodUnits[foodUnit];
+  const amount = foodCalories > 0 && label
+    ? '<p>' + (maintenanceCalories * label.amountPerLabel / foodCalories).toFixed(label.decimals)
+      + ' ' + label.unit + ' per day if all calories come from this food.</p>'
     : '';
 
   result.innerHTML = '<div class="ht-result-box">'
