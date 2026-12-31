@@ -18,7 +18,7 @@
         <div class="ht-field">
           <label for="ht_species">Pet type</label>
           <select id="ht_species" class="ht-select">
-            <option value="dog">Medium-sized dog (21–50 lb adult weight)</option>
+            <option value="dog">Medium-sized dog (21–50 lb / about 9.5–22.7 kg as an adult)</option>
             <option value="cat">Cat</option>
           </select>
         </div>
@@ -42,6 +42,8 @@
     <div class="ht-info-card">
       <h2>Use Life Stage to Plan Care</h2>
       <p>AAHA describes a cat as senior after age 10. A dog’s senior stage varies by breed and size. Use your pet’s actual age and medical history when discussing preventive care with your veterinarian.</p>
+      <h3>What to bring to a senior-pet visit</h3>
+      <p>Write down your pet’s actual age or an estimated birth year, recent weight changes, and anything new you’ve noticed about eating, drinking or movement. If you adopted an adult pet and only know an age range, share that range with the clinic.</p>
       <ul>
         <li><a href="https://www.aaha.org/resources/2021-aaha-aafp-feline-life-stage-guidelines/feline-life-stage-definitions/">AAHA feline life stages</a></li>
         <li><a href="https://www.aaha.org/resources/life-stage-canine-2019/canine-life-stage-definitions/">AAHA canine life stages</a></li>
